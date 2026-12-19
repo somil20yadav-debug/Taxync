@@ -18,10 +18,15 @@ img, svg, canvas, video { max-width: 100%; }
 
 body {
   margin: 0;
+  background-color: #F5F2EB;
   font-size: 1rem;
   line-height: 1.55;
   transition: background-color 500ms ease, color 500ms ease;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html.dark body {
+  background-color: #06120C;
 }
 
 /* Hide number spinner arrows across browsers */
