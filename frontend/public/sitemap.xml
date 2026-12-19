@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://taxync.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://taxync.vercel.app/salary-tax/10-lakh</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://taxync.vercel.app/salary-tax/15-lakh</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://taxync.vercel.app/salary-tax/18-lakh</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://taxync.vercel.app/salary-tax/25-lakh</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://taxync.vercel.app/deductions/section-80c</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://taxync.vercel.app/deductions/hra-exemption</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://taxync.vercel.app/deductions/section-80d</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://taxync.vercel.app/tax-faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

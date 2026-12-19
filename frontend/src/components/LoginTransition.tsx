@@ -29,16 +29,20 @@ export function LoginTransition() {
       clearTimers();
       setPhase('morph');
 
-      const morphMs = reduce ? 350 : 1500;
-      const revealMs = reduce ? 250 : 850;
-      // Dashboard overlay ke neeche khulta hai — cut dikhta hi nahi
-      timers.current.push(window.setTimeout(() => navigate('/'), morphMs));
-      timers.current.push(window.setTimeout(() => setPhase('reveal'), morphMs + 250));
+      // Tez timing: overlay poora opaque hote hi (~450ms) dashboard
+      // uske neeche mount ho jata hai — heavy render + entrance
+      // animations morph ke peeche hi settle ho jaate hain, reveal
+      // par koi jank/atak nahi. Kul ~1.7s (pehle ~2.6s tha).
+      const navigateMs = reduce ? 120 : 450;
+      const morphMs = reduce ? 300 : 1150;
+      const revealMs = reduce ? 250 : 550;
+      timers.current.push(window.setTimeout(() => navigate('/'), navigateMs));
+      timers.current.push(window.setTimeout(() => setPhase('reveal'), morphMs));
       timers.current.push(
         window.setTimeout(() => {
           setPhase('hidden');
           busy.current = false;
-        }, morphMs + 250 + revealMs)
+        }, morphMs + revealMs)
       );
     };
 
@@ -57,13 +61,14 @@ export function LoginTransition() {
           animate={{ opacity: phase === 'reveal' ? 0 : 1, y: phase === 'reveal' ? -26 : 0 }}
           exit={{ opacity: 0 }}
           transition={{
-            duration: phase === 'reveal' ? 0.85 : 0.4,
+            duration: phase === 'reveal' ? 0.55 : 0.4,
             ease: [0.22, 1, 0.36, 1],
           }}
           className={`fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] p-4 ${
             phase === 'reveal' ? 'pointer-events-none' : ''
           }`}
           aria-hidden="true"
+          style={{ willChange: 'opacity, transform' }}
         >
           <div className="relative h-[220px] w-[360px] max-w-[94vw] [container-type:size]">
             <svg className="h-full w-full overflow-visible" viewBox="0 0 360 220" fill="none">
@@ -79,31 +84,31 @@ export function LoginTransition() {
                 <motion.line key={y} x1="24" x2="340" y1={y} y2={y}
                   stroke="#1E4D3B" strokeOpacity="0.14" strokeWidth="1" strokeDasharray="3 5"
                   initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                  transition={{ delay: 0.65, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
+                  transition={{ delay: 0.42, duration: 0.55, ease: [0.22, 1, 0.36, 1] }} />
               ))}
               <motion.line x1="24" x2="340" y1="196" y2="196"
                 stroke="#1E4D3B" strokeOpacity="0.35" strokeWidth="1.5" strokeLinecap="round"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                transition={{ delay: 0.65, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
+                transition={{ delay: 0.42, duration: 0.55, ease: [0.22, 1, 0.36, 1] }} />
               {[70, 130, 190, 250].map((x, i) => (
                 <motion.rect key={x} x={x} y={196 - (34 + i * 26)} width="26" height={34 + i * 26} rx="5" fill="#1E4D3B" fillOpacity="0.16"
                   initial={{ scaleY: 0 }}
                   animate={{ scaleY: 1 }}
                   style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
-                  transition={{ delay: 0.75 + i * 0.14, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+                  transition={{ delay: 0.5 + i * 0.09, duration: 0.65, ease: [0.22, 1, 0.36, 1] }} />
               ))}
               {/* Login arc -> tax graph curve (ek hi path, morph) */}
               <motion.path
                 initial={{ d: 'M -6 118 C 58 48, 168 8, 246 26 C 322 44, 352 104, 320 156 C 300 188, 258 206, 208 212' }}
                 animate={{ d: 'M 24 188 C 90 178, 140 150, 190 118 C 240 86, 290 58, 336 34 C 344 30, 348 28, 352 27' }}
-                transition={{ delay: 0.2, duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: 0.12, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
                 stroke="url(#taxync-arc-graph)" strokeWidth="3.5" strokeLinecap="round" />
             </svg>
             {/* Wahi amber bindu: bada hota hai, graph ki choti par ja baithta hai */}
             <motion.span
               initial={{ x: 0, y: 0, scale: 1 }}
               animate={{ x: '25.5cqw', y: '3cqh', scale: [1, 1.55, 1.25] }}
-              transition={{ delay: 0.2, duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ delay: 0.12, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
               style={{ left: '65.5%', top: '4%', willChange: 'transform' }}
               className="absolute block h-6 w-6 shrink-0 rounded-full bg-[#D97706]"
             />
@@ -111,16 +116,16 @@ export function LoginTransition() {
           <motion.span aria-hidden="true"
             initial={{ scale: 0.4, opacity: 0.55 }}
             animate={{ scale: 2.6, opacity: 0 }}
-            transition={{ delay: 1.05, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.72, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             style={{ willChange: 'transform, opacity' }}
             className="pointer-events-none absolute left-1/2 top-[38%] -ml-8 -mt-8 block h-16 w-16 rounded-full border-2 border-[#D97706]" />
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.95, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.62, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="mt-2 font-serif text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">
             Taxync<span className="text-[#D97706]">.</span>
           </motion.p>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-            transition={{ delay: 1.2, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.8, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="mt-2 text-sm text-[#1E4D3B]/70 dark:text-[#F5F2EB]/70">Opening your dashboard…</motion.p>
         </motion.div>
       )}

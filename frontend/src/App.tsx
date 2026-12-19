@@ -11,6 +11,7 @@ import { Signup } from './pages/Signup';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
 import { Splash } from './components/Splash';
 import { LoginTransition } from './components/LoginTransition';
+import { SalaryTaxPage, Section80CPage, HraPage, Section80DPage, TaxFaqPage } from './pages/SeoPages';
 import { Toaster } from 'sonner';
 import { MotionConfig } from 'framer-motion';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
@@ -30,6 +31,15 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/shared-report/:reportId" element={<SharedReport />} />
+              {/* Public SEO guides (no login) */}
+              <Route path="/salary-tax/10-lakh" element={<SalaryTaxPage lakh={10} />} />
+              <Route path="/salary-tax/15-lakh" element={<SalaryTaxPage lakh={15} />} />
+              <Route path="/salary-tax/18-lakh" element={<SalaryTaxPage lakh={18} />} />
+              <Route path="/salary-tax/25-lakh" element={<SalaryTaxPage lakh={25} />} />
+              <Route path="/deductions/section-80c" element={<Section80CPage />} />
+              <Route path="/deductions/hra-exemption" element={<HraPage />} />
+              <Route path="/deductions/section-80d" element={<Section80DPage />} />
+              <Route path="/tax-faq" element={<TaxFaqPage />} />
 
               {/* Protected pages: flat routes + Outlet (descendant Routes
                   AnimatePresence ke saath atak sakta tha, page khulta nahi tha) */}

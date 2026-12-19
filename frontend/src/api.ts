@@ -1,4 +1,6 @@
 // Centralized API service for Tax Dashboard
+import { calculateTaxLocally, isPlausibleTaxResult, sanitizeTaxFormData } from './utils/taxCalculations';
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export interface TaxFormData {
@@ -37,14 +39,18 @@ export interface CalculationData {
   timestamp: string;
 }
 
-// Calculate tax with form data
-export const calculateTax = async (formData: TaxFormData): Promise<TaxResult> => {
+// Calculate tax with form data.
+// Bug fix (both regimes ₹0 at ₹18L): inputs are sanitised/clamped before
+// sending, the API response is validated for plausibility, and any failure
+// (API down, SPA rewrite answering /api/* with HTML, impossible result)
+// falls back to the local engine instead of leaving a stale/zero result.
+export const calculateTax = async (rawFormData: TaxFormData): Promise<TaxResult> => {
+  const formData = sanitizeTaxFormData(rawFormData) as TaxFormData;
+  let result: TaxResult;
   try {
     const response = await fetch(`${API_BASE_URL}/calculate-tax`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         income: formData.income,
         section80C: formData.section80C,
@@ -60,36 +66,25 @@ export const calculateTax = async (formData: TaxFormData): Promise<TaxResult> =>
         evLoanInterest: formData.evLoanInterest || 0,
       }),
     });
-
-    if (!response.ok) {
-      let detail = '';
-      try {
-        const err = await response.json();
-        detail = err?.detail || JSON.stringify(err);
-      } catch (_) {
-        try {
-          detail = await response.text();
-        } catch (_) {
-          detail = response.statusText;
-        }
-      }
-      throw new Error(`API ${response.status}: ${detail}`);
+    if (!response.ok) throw new Error(`API ${response.status}`);
+    const data = await response.json();
+    if (!isPlausibleTaxResult(data, formData.income)) {
+      throw new Error('Implausible tax result from API');
     }
-
-    const result = await response.json();
-
+    result = data;
+  } catch (error) {
+    console.warn('Tax API unavailable/implausible, computing locally:', error);
+    result = calculateTaxLocally(formData) as unknown as TaxResult;
+  }
+  try {
     const calculationData: CalculationData = {
       formData,
       result,
       timestamp: new Date().toISOString(),
     };
     localStorage.setItem('lastTaxCalculation', JSON.stringify(calculationData));
-
-    return result;
-  } catch (error) {
-    console.error('Calculate tax error:', error);
-    throw error;
-  }
+  } catch (_) {}
+  return result;
 };
 
 // Get last calculation

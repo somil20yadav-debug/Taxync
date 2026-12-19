@@ -1,19 +1,17 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { CurveMark, LivingCurve, MiniBars, ProgressRing } from '../components/motion';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
-import { OnboardingWizard } from '../components/OnboardingWizard';
+import { sanitizeTaxFormData } from '../utils/taxCalculations';
 import { TaxForm } from '../components/Dashboard/TaxForm';
 import { TaxSummaryCards } from '../components/Dashboard/TaxSummaryCards';
 import { TaxAnalytics } from '../components/Dashboard/TaxAnalytics';
 import { animateResultBeats } from '../components/Dashboard/gsapMotion';
 import { TaxAdvisor } from '../components/Dashboard/TaxAdvisor';
 import { TaxSimulator } from '../components/Dashboard/TaxSimulator';
-import { PayslipScannerDrawer } from '../components/Dashboard/PayslipScannerDrawer';
 import { WealthCompoundingCard } from '../components/Dashboard/WealthCompoundingCard';
 import { March31ActionPlan } from '../components/Dashboard/March31ActionPlan';
-import { TaxInsightsDrawer } from '../components/Dashboard/TaxInsightsDrawer';
 import { InHandWaterfall, RegimeBattle, SavingsJourney, VerdictShareCard } from '../components/Dashboard/ResultStories';
 import { ResultCarousel } from '../components/Dashboard/ResultCarousel';
 import { 
@@ -30,6 +28,13 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
+
+// Band rehne wale heavy overlays lazy: scanner ka pdfjs aur onboarding
+// dashboard ke pehle render/main bundle mein nahi aate — pehli baar
+// khulne par load hote hain, phir mounted rehte hain (exit animation bhi).
+const OnboardingWizard = lazy(() => import('../components/OnboardingWizard').then(m => ({ default: m.OnboardingWizard })));
+const PayslipScannerDrawer = lazy(() => import('../components/Dashboard/PayslipScannerDrawer').then(m => ({ default: m.PayslipScannerDrawer })));
+const TaxInsightsDrawer = lazy(() => import('../components/Dashboard/TaxInsightsDrawer').then(m => ({ default: m.TaxInsightsDrawer })));
 
 const INITIAL_FORM: TaxFormData = {
   income: 1200000,
@@ -82,7 +87,9 @@ export const Dashboard: React.FC = () => {
   const [formData, setFormData] = useState<TaxFormData>(() => {
     try {
       const saved = localStorage.getItem('taxync_saved_form');
-      if (saved) return JSON.parse(saved);
+      // Merge over defaults + sanitise: raw saved state (missing/corrupt
+      // fields) previously flowed into the calculation and could zero it.
+      if (saved) return { ...INITIAL_FORM, ...sanitizeTaxFormData(JSON.parse(saved)) };
     } catch (e) {}
     return INITIAL_FORM;
   });
@@ -97,6 +104,26 @@ export const Dashboard: React.FC = () => {
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [activeDrawer, setActiveDrawer] = useState<'advisor' | 'march31' | null>(null);
   const [showResult, setShowResult] = useState(false);
+  // Lazy overlays: pehli baar khulne par mount, phir rehte hain
+  const [scannerMounted, setScannerMounted] = useState(false);
+  const [insightsMounted, setInsightsMounted] = useState(false);
+  const [onboardingMounted, setOnboardingMounted] = useState(false);
+  useEffect(() => { if (isScannerOpen) setScannerMounted(true); }, [isScannerOpen]);
+  useEffect(() => { if (activeDrawer !== null) setInsightsMounted(true); }, [activeDrawer]);
+  useEffect(() => { if (showOnboarding) setOnboardingMounted(true); }, [showOnboarding]);
+  // Dashboard settle hone ke baad idle mein chhote overlay chunks taiyaar
+  // (scanner ka bada pdfjs nahi — wo sirf khulne par aayega)
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const idle = (window as any).requestIdleCallback as ((cb: () => void) => void) | undefined;
+      const load = () => {
+        import('../components/OnboardingWizard');
+        import('../components/Dashboard/TaxInsightsDrawer');
+      };
+      if (idle) idle(load); else load();
+    }, 1600);
+    return () => clearTimeout(t);
+  }, []);
   const [calcRun, setCalcRun] = useState(0);
   const resultRef = useRef<HTMLDivElement>(null);
   // Login ke turant baad aaye hain to cards stagger se uthenge
@@ -274,7 +301,8 @@ export const Dashboard: React.FC = () => {
 
   useEffect(() => {
     if (!hasSeenOnboarding) {
-      const timer = setTimeout(() => setShowOnboarding(true), 1400);
+      // Overlay reveal ke turant baad popup = atakna lagta tha; ab dashboard settle hone ke baad
+      const timer = setTimeout(() => setShowOnboarding(true), 2800);
       return () => clearTimeout(timer);
     }
   }, [hasSeenOnboarding]);
@@ -313,7 +341,7 @@ export const Dashboard: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, y: justLoggedIn ? 36 : 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: justLoggedIn ? 1.15 : 0.95, delay: justLoggedIn ? 0.15 : 0.08, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: justLoggedIn ? 0.85 : 0.95, delay: justLoggedIn ? 0.05 : 0.08, ease: [0.22, 1, 0.36, 1] }}
          style={{ transform: `scale(${1 - heroShrink * 0.09}) translateY(${-heroShrink * 14}px)`, opacity: 1 - heroShrink * 0.45, transformOrigin: 'top center' }}
         className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300"
       >
@@ -404,7 +432,7 @@ export const Dashboard: React.FC = () => {
       {/* 3. Linear Full-Width Narrative Flow: One Section After Another (Zero Side Gaps) */}
       <div className="max-w-5xl mx-auto space-y-5 sm:space-y-7">
         {/* Zinda hero: curve saans leti hai, bindu chalta hai, March 31 ring */}
-        <motion.section initial={{opacity:0,y:32}} animate={{opacity:1,y:0}} transition={{duration:1.1,delay:justLoggedIn?0.28:0.16,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}
+        <motion.section initial={{opacity:0,y:32}} animate={{opacity:1,y:0}} transition={{duration:justLoggedIn?0.85:1.1,delay:justLoggedIn?0.12:0.16,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}
           className="relative overflow-hidden rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#F5F2EB] dark:bg-[#0B1F16] px-4 pt-4 sm:px-6 sm:pt-5 shadow-sm">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
@@ -419,7 +447,7 @@ export const Dashboard: React.FC = () => {
         </motion.section>
 
         {/* Step 1: Input Parameters & Auto-Scan */}
-        <motion.section initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:1.1,delay:justLoggedIn?0.38:0.24,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}>
+        <motion.section initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:justLoggedIn?0.85:1.1,delay:justLoggedIn?0.2:0.24,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}>
           <TaxForm
             formData={formData}
             onChange={handleFormChange}
@@ -612,6 +640,8 @@ export const Dashboard: React.FC = () => {
       </div>
 
       {/* Slide-Over Dedicated Tax Insights & Planning Drawer */}
+      {insightsMounted && (
+      <Suspense fallback={null}>
       <TaxInsightsDrawer
         isOpen={activeDrawer !== null}
         onClose={() => setActiveDrawer(null)}
@@ -620,19 +650,29 @@ export const Dashboard: React.FC = () => {
         taxResult={taxResult}
         onUpdateField={(field, val) => handleFormChange(field, val)}
       />
+      </Suspense>
+      )}
 
       {/* Slide-Over Payslip Scanner Drawer */}
+      {scannerMounted && (
+      <Suspense fallback={null}>
       <PayslipScannerDrawer
         isOpen={isScannerOpen}
         onClose={() => setIsScannerOpen(false)}
         onApplyExtracted={handleApplyExtracted}
       />
+      </Suspense>
+      )}
 
+      {onboardingMounted && (
+      <Suspense fallback={null}>
       <OnboardingWizard
         isOpen={showOnboarding}
         onComplete={handleOnboardingComplete}
         onSkip={handleOnboardingSkip}
       />
+      </Suspense>
+      )}
     </div>
   );
 };

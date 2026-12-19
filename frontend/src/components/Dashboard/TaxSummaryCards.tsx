@@ -56,7 +56,8 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
   const monthlyTakeHome = Math.max(0, monthlyGross - monthlyTax);
 
   // Section 87A Full Rebate Flag
-  const isZeroTax = winningTax === 0 && income > 0;
+  // 87A badge only when it can legally apply (taxable <= 12L after 75k std ded)
+  const isZeroTax = newTax === 0 && income > 0 && income <= 1275000;
 
   const handleShare = async () => {
     try {
