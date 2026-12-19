@@ -18,7 +18,7 @@ export function Layout({ children }: LayoutProps) {
 
   // Scroll progress: patli amber line, bindu aage badhta hua
   const { scrollYProgress } = useScroll({ container: mainRef });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
+  const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 28, mass: 0.5 });
 
   useEffect(() => {
     if (reduce || !mainRef.current || !contentRef.current) return;
@@ -26,13 +26,13 @@ export function Layout({ children }: LayoutProps) {
     const lenis = new Lenis({
       wrapper: mainRef.current,
       content: contentRef.current,
-      duration: 1.1,
+      duration: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.15,
     });
 
     let animationFrameId: number;
@@ -64,7 +64,7 @@ export function Layout({ children }: LayoutProps) {
       <CommandPalette />
       <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
         <div ref={contentRef} className="w-full max-w-full min-h-full pb-28 md:pb-10">
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="popLayout" initial={false}>
             <PageShell key={location.pathname}>{children}</PageShell>
           </AnimatePresence>
         </div>

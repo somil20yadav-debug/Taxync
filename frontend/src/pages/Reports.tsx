@@ -153,8 +153,9 @@ ${taxpayerId}`;
     <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: -10 }}
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.95, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#173A2B] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm"
       >
         <div>
@@ -356,6 +357,7 @@ ${taxpayerId}`;
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   data-lenis-prevent
                   onWheel={(e) => e.stopPropagation()}
                   className="bg-white dark:bg-[#173A2B] rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-2xl max-w-xl w-full p-4 sm:p-6 space-y-4"

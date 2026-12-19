@@ -37,12 +37,12 @@ export function Login() {
         setIsLoading(false);
         try { sessionStorage.setItem('taxync_just_logged_in', '1'); } catch (e) {}
         setShowSuccess(true);
-        setTimeout(() => navigate('/'), 1150);
+        setTimeout(() => navigate('/'), 1900);
       } else {
         setError('Please enter valid credentials');
         setIsLoading(false);
       }
-    }, 800);
+    }, 600);
   };
 
   const handleLogin = (e: React.FormEvent) => { e.preventDefault(); performLogin(email, password); };
@@ -187,9 +187,9 @@ export function Login() {
       <AnimatePresence>
         {showSuccess && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] p-4">
-            <div className="relative h-[220px] w-[360px] max-w-[94vw]" aria-hidden="true">
+            <div className="relative h-[220px] w-[360px] max-w-[94vw] [container-type:size]" aria-hidden="true">
               <svg className="h-full w-full overflow-visible" viewBox="0 0 360 220" fill="none">
                 <defs>
                   <linearGradient id="taxync-arc-graph" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
@@ -204,41 +204,42 @@ export function Login() {
                   <motion.line key={y} x1="24" x2="340" y1={y} y2={y}
                     stroke="#1E4D3B" strokeOpacity="0.14" strokeWidth="1" strokeDasharray="3 5"
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                    transition={{ delay: 0.45, duration: 0.5 }} />
+                    transition={{ delay: 0.65, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
                 ))}
                 <motion.line x1="24" x2="340" y1="196" y2="196"
                   stroke="#1E4D3B" strokeOpacity="0.35" strokeWidth="1.5" strokeLinecap="round"
                   initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                  transition={{ delay: 0.45, duration: 0.5 }} />
+                  transition={{ delay: 0.65, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
                 {/* Chhote bars neeche se uthte hain, graph wali feeling */}
                 {[70, 130, 190, 250].map((x, i) => (
-                  <motion.rect key={x} x={x} width="26" rx="5" fill="#1E4D3B" fillOpacity="0.16"
-                    initial={{ y: 196, height: 0 }}
-                    animate={{ y: 196 - (34 + i * 26), height: 34 + i * 26 }}
-                    transition={{ delay: 0.5 + i * 0.09, duration: 0.55, ease: [0.16, 1, 0.3, 1] }} />
+                  <motion.rect key={x} x={x} y={196 - (34 + i * 26)} width="26" height={34 + i * 26} rx="5" fill="#1E4D3B" fillOpacity="0.16"
+                    initial={{ scaleY: 0 }}
+                    animate={{ scaleY: 1 }}
+                    style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
+                    transition={{ delay: 0.75 + i * 0.14, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
                 ))}
                 {/* Login arc -> tax graph curve (ek hi path, morph) */}
                 <motion.path
                   initial={{ d: 'M -6 118 C 58 48, 168 8, 246 26 C 322 44, 352 104, 320 156 C 300 188, 258 206, 208 212' }}
                   animate={{ d: 'M 24 188 C 90 178, 140 150, 190 118 C 240 86, 290 58, 336 34 C 344 30, 348 28, 352 27' }}
-                  transition={{ delay: 0.15, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: 0.2, duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
                   stroke="url(#taxync-arc-graph)" strokeWidth="3.5" strokeLinecap="round" />
               </svg>
               {/* Wahi amber bindu: bada hota hai, graph ki choti par ja baithta hai */}
               <motion.span
-                initial={{ left: '65.5%', top: '4%', scale: 1 }}
-                animate={{ left: '91%', top: '7%', scale: [1, 1.9, 1.35] }}
-                transition={{ delay: 0.15, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute block h-6 w-6 shrink-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D97706]"
+                initial={{ x: 0, y: 0, scale: 1 }}
+                animate={{ x: '25.5cqw', y: '3cqh', scale: [1, 1.55, 1.25] }}
+                transition={{ delay: 0.2, duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+                style={{ left: '65.5%', top: '4%', willChange: 'transform' }} className="absolute block h-6 w-6 shrink-0 rounded-full bg-[#D97706]"
               />
             </div>
             <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.5, ease: 'easeOut' }}
+              transition={{ delay: 0.95, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="mt-2 font-serif text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">
               Taxync<span className="text-[#D97706]">.</span>
             </motion.p>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              transition={{ delay: 0.7, duration: 0.45 }}
+              transition={{ delay: 1.2, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="mt-2 text-sm text-[#1E4D3B]/70 dark:text-[#F5F2EB]/70">Opening your dashboard…</motion.p>
           </motion.div>
         )}

@@ -129,15 +129,21 @@ export const Dashboard: React.FC = () => {
   // Listen for scroll in main container to toggle signature floating HUD
   useEffect(() => {
     const mainEl = document.querySelector('main');
+    let frame = 0;
     const handleScroll = (e: any) => {
-      const scrollPos = e.target.scrollTop || window.scrollY || 0;
-      setShowFloatingHUD(scrollPos > 280);
-      setHeroShrink(Math.min(1, scrollPos / 180));
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const scrollPos = e.target.scrollTop || window.scrollY || 0;
+        setShowFloatingHUD((prev) => (prev === scrollPos > 280 ? prev : scrollPos > 280));
+        const next = Math.min(1, scrollPos / 180);
+        setHeroShrink((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
+      });
     };
 
     if (mainEl) {
       mainEl.addEventListener('scroll', handleScroll);
-      return () => mainEl.removeEventListener('scroll', handleScroll);
+      return () => { mainEl.removeEventListener('scroll', handleScroll); if (frame) cancelAnimationFrame(frame); };
     }
   }, []);
 
@@ -156,7 +162,7 @@ export const Dashboard: React.FC = () => {
     setCalcRun((n) => n + 1);
     setShowResult(true);
     requestAnimationFrame(() => {
-      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 420);
     });
   };
 
@@ -252,7 +258,7 @@ export const Dashboard: React.FC = () => {
 
   useEffect(() => {
     if (!hasSeenOnboarding) {
-      const timer = setTimeout(() => setShowOnboarding(true), 600);
+      const timer = setTimeout(() => setShowOnboarding(true), 1400);
       return () => clearTimeout(timer);
     }
   }, [hasSeenOnboarding]);
@@ -289,7 +295,7 @@ export const Dashboard: React.FC = () => {
             initial={{ y: -60, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -60, opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="fixed top-[4.25rem] sm:top-20 left-3 right-3 sm:left-4 sm:right-4 z-30 max-w-3xl mx-auto bg-white/95 dark:bg-[#173A2B]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-xl flex items-center justify-between gap-3 text-xs"
           >
             <div className="flex items-center gap-3">
@@ -331,9 +337,9 @@ export const Dashboard: React.FC = () => {
 
       {/* 2. Top Header with Custom Animated Scenario Switcher (No OS select) */}
       <motion.div
-        initial={{ opacity: 0, y: justLoggedIn ? 44 : -10 }}
+        initial={{ opacity: 0, y: justLoggedIn ? 36 : 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: justLoggedIn ? 0.9 : 0.3, delay: justLoggedIn ? 0.05 : 0, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: justLoggedIn ? 1.15 : 0.95, delay: justLoggedIn ? 0.15 : 0.08, ease: [0.22, 1, 0.36, 1] }}
          style={{ transform: `scale(${1 - heroShrink * 0.09}) translateY(${-heroShrink * 14}px)`, opacity: 1 - heroShrink * 0.45, transformOrigin: 'top center' }}
         className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300"
       >
@@ -378,7 +384,7 @@ export const Dashboard: React.FC = () => {
                   initial={{ opacity: 0, scale: 0.95, y: 8 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 8 }}
-                  transition={{ duration: 0.18, ease: 'easeOut' }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute left-0 sm:left-auto right-0 top-full mt-2 w-full min-w-[260px] sm:w-80 bg-white dark:bg-[#173A2B] rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-2xl p-1.5 z-50 divide-y divide-slate-100 dark:divide-slate-800/80"
                 >
                   <div className="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
@@ -424,7 +430,7 @@ export const Dashboard: React.FC = () => {
       {/* 3. Linear Full-Width Narrative Flow: One Section After Another (Zero Side Gaps) */}
       <div className="max-w-5xl mx-auto space-y-5 sm:space-y-7">
         {/* Step 1: Input Parameters & Auto-Scan */}
-        <motion.section initial={{opacity:0,y:56}} animate={{opacity:1,y:0}} transition={{duration:0.95,delay:justLoggedIn?0.22:0.08,ease:[0.16,1,0.3,1]}}>
+        <motion.section initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:1.1,delay:justLoggedIn?0.38:0.24,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}>
           <TaxForm
             formData={formData}
             onChange={handleFormChange}
@@ -442,38 +448,39 @@ export const Dashboard: React.FC = () => {
             <motion.div
               key={calcRun}
               ref={resultRef}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 16 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: 14, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
+              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+              style={{ willChange: 'transform, opacity' }}
               className="space-y-5 sm:space-y-7 scroll-mt-24"
             >
           {/* 'What If?' Salary Appraisal Simulator (Directly below calculator) */}
-          <motion.section initial={{opacity:0,y:48}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:0.7,delay:0.08,ease:[0.16,1,0.3,1]}}>
+          <motion.section initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:1.0,delay:0.1,ease:[0.22,1,0.36,1]}}>
             <TaxSimulator formData={formData} taxResult={taxResult} />
           </motion.section>
 
           {/* Step 2: The Tax Verdict & Regime Slabs */}
-          <motion.section initial={{opacity:0,y:48}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:0.8,ease:[0.16,1,0.3,1]}}>
+          <motion.section initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:1.05,delay:0.25,ease:[0.22,1,0.36,1]}}>
             <TaxSummaryCards taxResult={taxResult} formData={formData} />
           </motion.section>
 
           {/* Step 3: Visual Analytics (Comparison Bars, Deductions Donut, Slabs) - Right below Verdict */}
           <motion.section
-            initial={{ opacity: 0, y: 56 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-30px' }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.1, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <TaxAnalytics taxResult={taxResult} formData={formData} />
           </motion.section>
 
           {/* Step 4: Strategic Optimization & Deadlines (Two Eye-Catching Side-by-Side Hero Cards) */}
-          <motion.section initial={{opacity:0,y:48}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:0.8,ease:[0.16,1,0.3,1]}} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <motion.section initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:1.05,delay:0.55,ease:[0.22,1,0.36,1]}} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Card 1: Strategic Tax Advisor */}
             <motion.div
-              initial={{opacity:0,y:48}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={{ y: -6 }} whileTap={{scale:0.98}}
-              transition={{ duration: 0.7, ease: [0.16,1,0.3,1] }}
+              initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={{ y: -4 }} whileTap={{scale:0.99}}
+              transition={{ duration: 1.0, ease: [0.22,1,0.36,1] }}
               onClick={() => openDrawer('advisor')}
               className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#1E4D3B]/50 shadow-sm hover:shadow-lg hover:shadow-[#1E4D3B]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
             >
@@ -528,8 +535,8 @@ export const Dashboard: React.FC = () => {
 
             {/* Card 2: March 31 Action Plan */}
             <motion.div
-              initial={{opacity:0,y:48}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={{ y: -6 }} whileTap={{scale:0.98}}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.16,1,0.3,1] }}
+              initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={{ y: -4 }} whileTap={{scale:0.99}}
+              transition={{ duration: 1.0, delay: 0.18, ease: [0.22,1,0.36,1] }}
               onClick={() => openDrawer('march31')}
               className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#D97706]/50 shadow-sm hover:shadow-lg hover:shadow-[#D97706]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
             >
@@ -579,10 +586,10 @@ export const Dashboard: React.FC = () => {
 
           {/* Step 5: The Silent Wealth Gap (Compounding Opportunity Cost) */}
           <motion.section
-            initial={{ opacity: 0, y: 56 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-30px' }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.1, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <WealthCompoundingCard annualSavings={taxResult?.savings || 0} />
           </motion.section>

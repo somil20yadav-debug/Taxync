@@ -315,9 +315,9 @@ export function Library() {
     <div className="mx-auto w-full max-w-5xl px-4 pb-10 pt-6 sm:px-8 sm:pt-10">
       {/* Header — khula, bada, saaf */}
       <motion.header
-        initial={{ opacity: 0, y: 32 }}
+        initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 1.0, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
       >
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D97706]">Taxync Library</p>
         <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] text-[#1E4D3B] dark:text-[#F5F2EB] sm:text-6xl">
@@ -375,11 +375,11 @@ export function Library() {
             return (
               <motion.article
                 key={item.id}
-                initial={{ opacity: 0, y: 48 }}
+                initial={{ opacity: 0, y: 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.7, delay: (i % 2) * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -6 }}
+                transition={{ duration: 1.0, delay: (i % 2) * 0.16, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.985 }}
                 className="flex flex-col rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-7"
               >
@@ -428,10 +428,10 @@ export function Library() {
                 <AnimatePresence>
                   {isExpanded && (
                     <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
                       <p className="mt-4 rounded-2xl border-l-4 border-[#D97706] bg-[#D97706]/5 p-4 text-sm leading-7 text-slate-700 dark:text-slate-200">

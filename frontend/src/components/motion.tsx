@@ -2,8 +2,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 /** Shared motion language: one dot, one curve. 0.6–1.2s, spring, stagger. */
-export const EASE = [0.16, 1, 0.3, 1] as const;
-export const SPRING = { type: 'spring', stiffness: 260, damping: 22 } as const;
+export const EASE = [0.22, 1, 0.36, 1] as const;
+export const SPRING = { type: 'spring', stiffness: 170, damping: 26, mass: 0.9 } as const;
 
 /**
  * Splash gate: login ke buttons splash ke peeche chhupkar pehle se
@@ -40,14 +40,14 @@ export function CurveMark({ className = 'h-10 w-28', delay = 0.15 }: { className
           initial={{ pathLength: reduce ? 1 : 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: reduce ? 0 : 1.1, delay, ease: 'easeInOut' }}
+          transition={{ duration: reduce ? 0 : 1.45, delay, ease: EASE }}
         />
       </svg>
       <motion.span
         initial={{ scale: reduce ? 1 : 0 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
-        transition={{ delay: reduce ? 0 : delay + 0.8, ...SPRING }}
+        transition={{ delay: reduce ? 0 : delay + 1.05, ...SPRING }}
         className="absolute left-[65.5%] top-[2%] block h-2.5 w-2.5 rounded-full bg-[#D97706]"
       />
     </span>
@@ -60,10 +60,10 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : 36 }}
+      initial={{ opacity: 0, y: reduce ? 0 : 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: reduce ? 0.2 : 0.75, delay, ease: EASE }}
+      transition={{ duration: reduce ? 0.2 : 1.0, delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -75,10 +75,11 @@ export function PageShell({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: reduce ? 0 : 22 }}
+      initial={{ opacity: 0, y: reduce ? 0 : 26 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: reduce ? 0 : -14 }}
-      transition={{ duration: reduce ? 0.15 : 0.55, ease: EASE }}
+      exit={{ opacity: 0, y: reduce ? 0 : -12, transition: { duration: reduce ? 0.15 : 0.5, ease: EASE } }}
+      transition={{ duration: reduce ? 0.15 : 0.95, ease: EASE }}
+      style={{ willChange: 'transform, opacity' }}
     >
       {children}
     </motion.div>

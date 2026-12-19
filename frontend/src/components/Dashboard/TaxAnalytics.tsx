@@ -124,11 +124,12 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               </span>
 
               <motion.div
-                initial={{ height: 0 }}
-                whileInView={{ height: `${oldHeightPct}%` }}
-                viewport={{ once: false, margin: '-40px' }}
-                transition={{ duration: 1.0, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className={`w-full rounded-t-xl transition-all ${
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 1.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                style={{ height: `${oldHeightPct}%`, transformOrigin: '50% 100%', willChange: 'transform' }}
+                className={`w-full rounded-t-xl ${
                   isOldWinner
                     ? 'bg-[#D97706] shadow-[0_0_20px_rgba(45,212,191,0.45)]'
                     : 'bg-[#E07856]'
@@ -161,11 +162,12 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               </span>
 
               <motion.div
-                initial={{ height: 0 }}
-                whileInView={{ height: `${newHeightPct}%` }}
-                viewport={{ once: false, margin: '-40px' }}
-                transition={{ duration: 1.0, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className={`w-full rounded-t-xl transition-all ${
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 1.45, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                style={{ height: `${newHeightPct}%`, transformOrigin: '50% 100%', willChange: 'transform' }}
+                className={`w-full rounded-t-xl ${
                   isNewWinner
                     ? 'bg-[#D97706] shadow-[0_0_20px_rgba(45,212,191,0.45)]'
                     : 'bg-[#E07856]'
@@ -213,7 +215,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeDasharray="238.7"
                 initial={{ strokeDashoffset: 238.7 }}
                 animate={{ strokeDashoffset: 238.7 * (1 - Math.min(1, totalDeductions / (formData.income || 1))) }}
-                transition={{ duration: 1.1, ease: [0.16,1,0.3,1] }}
+                transition={{ duration: 1.5, delay: 0.15, ease: [0.22,1,0.36,1] }}
                 fill="transparent"
                 strokeLinecap="round"
               />
@@ -291,8 +293,8 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeWidth="2.5"
                 initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
-                viewport={{ once: false, margin: '-40px' }}
-                transition={{ duration: 1.2, ease: 'easeInOut' }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 1.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               />
 
               {/* New Regime Curve (Mint - flat up to 12L due to 87A rebate, then climbs gentler) */}
@@ -304,16 +306,16 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeWidth="2.5"
                 initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
-                viewport={{ once: false, margin: '-40px' }}
-                transition={{ duration: 1.2, ease: 'easeInOut', delay: 0.2 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 1.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
               />
 
               {/* Amber bindu line ke sire par daudta hai */}
-              <circle r="7" fill="#D97706" stroke="#FFFFFF" strokeWidth="2.5">
-                <animateMotion dur="2.6s" begin="0.35s" fill="freeze">
-                  <mpath href="#newCurvePath" />
-                </animateMotion>
-              </circle>
+              <motion.circle cx="500" cy="45" r="7" fill="#D97706" stroke="#FFFFFF" strokeWidth="2.5"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: 1.9, ease: [0.22, 1, 0.36, 1] }} />
 
               {/* ₹12L Zero-Tax Horizon Marker */}
               <line x1="187" y1="10" x2="187" y2="150" stroke="#F5A524" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />

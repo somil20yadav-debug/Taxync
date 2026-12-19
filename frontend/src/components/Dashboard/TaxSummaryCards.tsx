@@ -22,13 +22,7 @@ interface TaxSummaryCardsProps {
 export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, formData }) => {
   const [copied, setCopied] = useState(false);
   const [sharing, setSharing] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [showSalaryModal, setShowSalaryModal] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
 
   if (!taxResult) {
     return (
@@ -82,10 +76,10 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
       {/* 1. HIERARCHY: VERDICT IS THE BIGGEST (Gradient used strictly here) */}
       <motion.div
         key={`verdict-${isNewWinner ? 'new' : 'old'}-${savings}`}
-        initial={{ opacity: 0, scale: 1.12, rotate: -1, y: 16 }}
+        initial={{ opacity: 0, scale: 1.06, rotate: -0.5, y: 20 }}
         whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
-        viewport={{ once: false, margin: '-40px' }}
-        transition={{ type: 'spring', stiffness: 160, damping: 18, mass: 0.8 }}
+        viewport={{ once: true, margin: '-20px' }}
+        transition={{ type: 'spring', stiffness: 110, damping: 22, mass: 1 }}
         className="relative overflow-hidden rounded-2xl p-4 sm:p-6 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white shadow-lg shadow-[#1E4D3B]/15"
       >
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -107,7 +101,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                 'Equal Tax Liability'
               ) : (
                 <>
-                  Save <AnimatedCounter value={savings} className="font-mono" /> with {isNewWinner ? 'New Regime' : 'Old Regime'}
+                  Save <AnimatedCounter value={savings} durationMs={1700} delayMs={250} className="font-mono" /> with {isNewWinner ? 'New Regime' : 'Old Regime'}
                 </>
               )}
             </div>
@@ -156,24 +150,16 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Old Regime Card */}
         <motion.div
-          initial={{ opacity: 0, y: 48 }}
+          initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-30px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          onMouseMove={handleMouseMove}
+          transition={{ duration: 1.05, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#173A2B] shadow-sm relative overflow-hidden group ${
             isOldWinner 
               ? 'border-[#D97706] ring-2 ring-[#D97706]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
               : 'border-[#E7E2D7] dark:border-[#2F5D46]'
           }`}
         >
-          {/* Subtle Ambient Mouse Spotlight */}
-          <div 
-            className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"
-            style={{
-              background: `radial-gradient(220px circle at ${mousePos.x}px ${mousePos.y}px, rgba(30, 77, 59, 0.08), transparent 70%)`
-            }}
-          />
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-slate-500 dark:text-[#B9CFC0] uppercase tracking-wider">
               Old Regime
@@ -181,9 +167,9 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             <AnimatePresence>
               {isOldWinner && (
                 <motion.span
-                  initial={{ scale: 0.5, opacity: 0 }}
+                  initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 160, damping: 11, delay: 0.55 }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.95 }}
                   className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30 flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" /> WINNER
@@ -194,7 +180,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
           <div className="text-2xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
-              value={oldTax} 
+              value={oldTax} durationMs={1500} delayMs={350} 
               className={isOldWinner ? 'text-[#1E4D3B] dark:text-[#F5A524]' : 'text-[#E07856]'}
             />
           </div>
@@ -208,24 +194,16 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
         {/* New Regime Card */}
         <motion.div
-          initial={{ opacity: 0, y: 48 }}
+          initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-30px' }}
-          transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          onMouseMove={handleMouseMove}
+          transition={{ duration: 1.05, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
           className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#173A2B] shadow-sm relative overflow-hidden group ${
             isNewWinner 
               ? 'border-[#D97706] ring-2 ring-[#D97706]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
               : 'border-[#E7E2D7] dark:border-[#2F5D46]'
           }`}
         >
-          {/* Subtle Ambient Mouse Spotlight */}
-          <div 
-            className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"
-            style={{
-              background: `radial-gradient(220px circle at ${mousePos.x}px ${mousePos.y}px, rgba(45, 212, 191, 0.08), transparent 70%)`
-            }}
-          />
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-slate-500 dark:text-[#B9CFC0] uppercase tracking-wider">
               New Regime (FY 2025-26)
@@ -233,9 +211,9 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             <AnimatePresence>
               {isNewWinner && (
                 <motion.span
-                  initial={{ scale: 0.5, opacity: 0 }}
+                  initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 160, damping: 11, delay: 0.55 }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 1.1 }}
                   className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30 flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" /> WINNER
@@ -246,7 +224,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
           <div className="text-2xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
-              value={newTax} 
+              value={newTax} durationMs={1500} delayMs={500} 
               className={isNewWinner ? 'text-[#1E4D3B] dark:text-[#F5A524]' : 'text-[#E07856]'}
             />
           </div>
@@ -273,11 +251,12 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
           </div>
         </div>
         <div className="w-28 bg-slate-100 dark:bg-[#06120C] h-2.5 rounded-full overflow-hidden border border-[#E7E2D7] dark:border-[#2F5D46]">
-          <motion.div 
-            initial={{ width: 0 }}
-            animate={{ width: `${Math.min(100, Math.max(5, taxResult.optimization_score || 0))}%` }}
-            transition={{ duration: 1.0, ease: [0.16,1,0.3,1] }}
-            className="bg-[#D97706] h-full rounded-full"
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: Math.min(100, Math.max(5, taxResult.optimization_score || 0)) / 100 }}
+            transition={{ duration: 1.4, delay: 0.5, ease: [0.22,1,0.36,1] }}
+            style={{ transformOrigin: 'left center', willChange: 'transform' }}
+            className="bg-[#D97706] h-full w-full rounded-full"
           />
         </div>
       </div>
