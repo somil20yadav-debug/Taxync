@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { TaxResult, TaxFormData, createShareableLink } from '../../api';
 import { AnimatedCounter } from '../AnimatedCounter';
+import { LivingCurve, MiniBars } from '../motion';
 import { SalaryBreakdownModal } from './SalaryBreakdownModal';
 
 interface TaxSummaryCardsProps {
@@ -82,6 +83,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         transition={{ type: 'spring', stiffness: 110, damping: 22, mass: 1 }}
         className="relative overflow-hidden rounded-2xl p-4 sm:p-6 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white shadow-lg shadow-[#1E4D3B]/15"
       >
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 opacity-35" aria-hidden="true"><LivingCurve className="h-20 w-full" /></div>
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -96,7 +98,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             </div>
 
             {/* Verdict Number */}
-            <div className="text-[32px] leading-tight sm:text-5xl font-black tracking-tight leading-tight">
+            <div className="font-serif text-4xl leading-tight sm:text-6xl font-semibold tracking-tight">
               {isTie ? (
                 'Equal Tax Liability'
               ) : (
@@ -190,6 +192,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             <span className="mx-1.5">•</span>
             Std Ded: <span className="font-mono">₹50,000</span>
           </div>
+          <MiniBars className="mt-3 h-8" />
         </motion.div>
 
         {/* New Regime Card */}
@@ -234,6 +237,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             <span className="mx-1.5">•</span>
             Std Ded: <span className="font-mono">₹75,000</span>
           </div>
+          <MiniBars className="mt-3 h-8" />
         </motion.div>
       </div>
 

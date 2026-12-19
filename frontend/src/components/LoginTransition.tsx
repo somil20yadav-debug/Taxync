@@ -29,8 +29,8 @@ export function LoginTransition() {
       clearTimers();
       setPhase('morph');
 
-      const morphMs = reduce ? 350 : 1750;
-      const revealMs = reduce ? 250 : 950;
+      const morphMs = reduce ? 350 : 1500;
+      const revealMs = reduce ? 250 : 850;
       // Dashboard overlay ke neeche khulta hai — cut dikhta hi nahi
       timers.current.push(window.setTimeout(() => navigate('/'), morphMs));
       timers.current.push(window.setTimeout(() => setPhase('reveal'), morphMs + 250));
@@ -54,10 +54,10 @@ export function LoginTransition() {
       {phase !== 'hidden' && (
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: phase === 'reveal' ? 0 : 1 }}
+          animate={{ opacity: phase === 'reveal' ? 0 : 1, y: phase === 'reveal' ? -26 : 0 }}
           exit={{ opacity: 0 }}
           transition={{
-            duration: phase === 'reveal' ? 0.95 : 0.45,
+            duration: phase === 'reveal' ? 0.85 : 0.4,
             ease: [0.22, 1, 0.36, 1],
           }}
           className={`fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] p-4 ${
@@ -108,6 +108,12 @@ export function LoginTransition() {
               className="absolute block h-6 w-6 shrink-0 rounded-full bg-[#D97706]"
             />
           </div>
+          <motion.span aria-hidden="true"
+            initial={{ scale: 0.4, opacity: 0.55 }}
+            animate={{ scale: 2.6, opacity: 0 }}
+            transition={{ delay: 1.05, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            style={{ willChange: 'transform, opacity' }}
+            className="pointer-events-none absolute left-1/2 top-[38%] -ml-8 -mt-8 block h-16 w-16 rounded-full border-2 border-[#D97706]" />
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.95, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mt-2 font-serif text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">

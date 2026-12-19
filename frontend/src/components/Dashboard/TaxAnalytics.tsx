@@ -311,11 +311,12 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               />
 
               {/* Amber bindu line ke sire par daudta hai */}
-              <motion.circle cx="500" cy="45" r="7" fill="#D97706" stroke="#FFFFFF" strokeWidth="2.5"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+              <motion.circle r="7" fill="#D97706" stroke="#FFFFFF" strokeWidth="2.5"
+                initial={{ x: 187, y: 150, opacity: 0 }}
+                whileInView={{ x: [187, 300, 420, 500, 420, 300, 187], y: [150, 122, 78, 45, 78, 122, 150], opacity: 1 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.5, delay: 1.9, ease: [0.22, 1, 0.36, 1] }} />
+                transition={{ duration: 8, delay: 1.2, repeat: Infinity, ease: 'easeInOut', opacity: { duration: 0.5, delay: 1.2 } }}
+                style={{ willChange: 'transform' }} />
 
               {/* ₹12L Zero-Tax Horizon Marker */}
               <line x1="187" y1="10" x2="187" y2="150" stroke="#F5A524" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />

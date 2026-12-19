@@ -14,6 +14,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { TaxFormData } from '../../api';
+import { AnimatedCounter } from '../AnimatedCounter';
 
 interface TaxFormProps {
   formData: TaxFormData;
@@ -96,9 +97,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
           <div className="sm:col-span-2 lg:col-span-1">
             <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5 flex items-center justify-between">
               <span>Annual Gross Income (CTC)</span>
-              <span className="text-xs text-[#1E4D3B] dark:text-[#F5A524] font-mono font-bold">
-                ₹{formData.income.toLocaleString('en-IN')}
-              </span>
+              <AnimatedCounter value={formData.income} durationMs={450} className="text-xs text-[#1E4D3B] dark:text-[#F5A524] font-mono font-bold" />
             </label>
             <div className="relative">
               <span className="absolute left-3.5 top-2.5 text-slate-400 font-mono">₹</span>
@@ -110,6 +109,14 @@ export const TaxForm: React.FC<TaxFormProps> = ({
                 placeholder="e.g. 1200000"
               />
             </div>
+            <input
+              type="range" min={300000} max={5000000} step={10000}
+              value={Math.min(5000000, Math.max(300000, formData.income || 300000))}
+              onChange={(e) => onChange('income', Number(e.target.value))}
+              aria-label="Annual income slider"
+              className="mt-3 w-full accent-[#D97706] cursor-pointer"
+            />
+            <div className="flex justify-between text-[10px] font-mono text-slate-400"><span>₹3L</span><span>₹50L</span></div>
           </div>
 
           {/* Section 80C */}
@@ -277,7 +284,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 text-[11px] text-[#1E4D3B] dark:text-[#F5A524] font-semibold">
             <Check className="h-3.5 w-3.5" />
-            <span>Details bharo, phir Calculate dabao</span>
+            <span>Fill your details, then hit Calculate</span>
           </div>
 
           <button

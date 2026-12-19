@@ -85,3 +85,102 @@ export function PageShell({ children }: { children: ReactNode }) {
     </motion.div>
   );
 }
+
+/** Zinda tax curve: halki saans, bindu curve par dheere chalta hai. Sirf transform/opacity. */
+export function LivingCurve({ className = 'h-24 w-full' }: { className?: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className={`relative overflow-hidden [container-type:size] ${className}`} aria-hidden="true">
+      <motion.svg
+        className="h-full w-full"
+        viewBox="0 0 360 120"
+        fill="none"
+        preserveAspectRatio="none"
+        animate={reduce ? undefined : { scaleY: [1, 1.035, 1] }}
+        transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ transformOrigin: '50% 100%', willChange: 'transform' }}
+      >
+        <defs>
+          <linearGradient id="taxync-living-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#D97706" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {[30, 60, 90].map((y) => (
+          <line key={y} x1="0" x2="360" y1={y} y2={y} stroke="#1E4D3B" strokeOpacity="0.1" strokeDasharray="3 5" />
+        ))}
+        <motion.path
+          d="M 4 104 L 120 104 C 180 100, 230 74, 282 44 C 312 27, 338 16, 356 10 L 356 120 L 4 120 Z"
+          fill="url(#taxync-living-fill)"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, delay: 0.5, ease: EASE }}
+        />
+        <motion.path
+          d="M 4 104 L 120 104 C 180 100, 230 74, 282 44 C 312 27, 338 16, 356 10"
+          stroke="#1E4D3B" strokeWidth="3" strokeLinecap="round"
+          className="dark:stroke-[#7FC8A4]"
+          initial={{ pathLength: reduce ? 1 : 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: reduce ? 0 : 1.6, ease: EASE }}
+        />
+      </motion.svg>
+      <motion.span
+        className="absolute left-0 top-0 block h-3.5 w-3.5 rounded-full border-2 border-[#F5F2EB] bg-[#D97706]"
+        initial={{ x: '33cqw', y: '80cqh', opacity: 0 }}
+        animate={reduce
+          ? { x: '76cqw', y: '30cqh', opacity: 1 }
+          : { x: ['33cqw', '55cqw', '76cqw', '92cqw', '76cqw', '55cqw', '33cqw'], y: ['80cqh', '66cqh', '30cqh', '7cqh', '30cqh', '66cqh', '80cqh'], opacity: 1 }}
+        transition={reduce
+          ? { duration: 0.3 }
+          : { duration: 9, repeat: Infinity, ease: 'easeInOut', times: [0, 0.22, 0.42, 0.55, 0.68, 0.85, 1], opacity: { duration: 0.5, delay: 0.4 } }}
+        style={{ willChange: 'transform' }}
+      />
+    </div>
+  );
+}
+
+/** March 31 progress ring — saal ka kitna hissa bacha. */
+export function ProgressRing({ fraction, size = 64, children }: { fraction: number; size?: number; children?: ReactNode }) {
+  const reduce = useReducedMotion();
+  const r = 26;
+  const c = 2 * Math.PI * r;
+  const clamped = Math.min(1, Math.max(0, fraction));
+  return (
+    <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }} aria-hidden="true">
+      <svg viewBox="0 0 64 64" className="h-full w-full -rotate-90">
+        <circle cx="32" cy="32" r={r} fill="none" stroke="#1E4D3B" strokeOpacity="0.14" strokeWidth="6" />
+        <motion.circle
+          cx="32" cy="32" r={r} fill="none" stroke="#D97706" strokeWidth="6" strokeLinecap="round"
+          strokeDasharray={c}
+          initial={{ strokeDashoffset: reduce ? c * (1 - clamped) : c }}
+          whileInView={{ strokeDashoffset: c * (1 - clamped) }}
+          viewport={{ once: true, margin: '-30px' }}
+          transition={{ duration: reduce ? 0 : 1.5, ease: EASE }}
+        />
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center text-center">{children}</span>
+    </span>
+  );
+}
+
+/** Card ke andar chhota zinda graph — stagger bars. */
+export function MiniBars({ tone = '#1E4D3B', className = 'h-10' }: { tone?: string; className?: string }) {
+  const reduce = useReducedMotion();
+  const heights = [0.35, 0.5, 0.42, 0.68, 0.6, 0.85, 1];
+  return (
+    <span className={`flex items-end gap-1.5 ${className}`} aria-hidden="true">
+      {heights.map((h, i) => (
+        <motion.span
+          key={i}
+          className="w-2 rounded-t-md"
+          style={{ height: `${h * 100}%`, backgroundColor: i === heights.length - 1 ? '#D97706' : tone, opacity: 0.35 + h * 0.6, transformOrigin: '50% 100%', willChange: 'transform' }}
+          initial={{ scaleY: reduce ? 1 : 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={{ once: true, margin: '-30px' }}
+          transition={{ duration: reduce ? 0 : 0.9, delay: i * 0.09, ease: EASE }}
+        />
+      ))}
+    </span>
+  );
+}

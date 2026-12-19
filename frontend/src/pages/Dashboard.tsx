@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { CurveMark } from '../components/motion';
+import { CurveMark, LivingCurve, MiniBars, ProgressRing } from '../components/motion';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
 import { OnboardingWizard } from '../components/OnboardingWizard';
@@ -285,6 +286,10 @@ export const Dashboard: React.FC = () => {
   const savingsAbs = taxResult ? Math.abs(taxResult.old_regime_tax - taxResult.new_regime_tax) : 0;
   const bestTax = taxResult ? Math.min(taxResult.old_regime_tax, taxResult.new_regime_tax) : 0;
   const monthlyInHand = Math.max(0, Math.round((formData.income - bestTax) / 12));
+  // March 31 tak asli din (stale number nahi)
+  const march31 = (() => { const now = new Date(); const y = now.getFullYear(); const target = new Date(y, 2, 31); if (now > target) target.setFullYear(y + 1); return target; })();
+  const daysToMarch31 = Math.max(0, Math.ceil((march31.getTime() - Date.now()) / 86400000));
+  const yearFractionLeft = daysToMarch31 / 365;
 
   return (
     <div className="w-full max-w-full px-3.5 sm:px-8 lg:px-10 py-4 sm:py-6 space-y-6 relative overflow-x-hidden">
@@ -429,6 +434,21 @@ export const Dashboard: React.FC = () => {
 
       {/* 3. Linear Full-Width Narrative Flow: One Section After Another (Zero Side Gaps) */}
       <div className="max-w-5xl mx-auto space-y-5 sm:space-y-7">
+        {/* Zinda hero: curve saans leti hai, bindu chalta hai, March 31 ring */}
+        <motion.section initial={{opacity:0,y:32}} animate={{opacity:1,y:0}} transition={{duration:1.1,delay:justLoggedIn?0.28:0.16,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}
+          className="relative overflow-hidden rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#F5F2EB] dark:bg-[#0B1F16] px-4 pt-4 sm:px-6 sm:pt-5 shadow-sm">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-serif text-2xl sm:text-4xl font-semibold leading-tight text-[#1E4D3B] dark:text-[#F5F2EB]">Your tax, finally clear<span className="text-[#D97706]">.</span></p>
+              <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-[#B9CFC0]">Income <AnimatedCounter value={formData.income} durationMs={500} className="font-mono font-bold text-[#1E4D3B] dark:text-[#F5A524]" /> — move the slider, watch it morph</p>
+            </div>
+            <ProgressRing fraction={yearFractionLeft} size={62}>
+              <span className="leading-none"><span className="block text-sm font-black font-mono text-[#1E4D3B] dark:text-[#F5A524]">{daysToMarch31}</span><span className="block text-[8px] font-bold uppercase tracking-wide text-slate-400">days to<br/>Mar 31</span></span>
+            </ProgressRing>
+          </div>
+          <LivingCurve className="mt-1 h-20 sm:h-28 w-full" />
+        </motion.section>
+
         {/* Step 1: Input Parameters & Auto-Scan */}
         <motion.section initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:1.1,delay:justLoggedIn?0.38:0.24,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}>
           <TaxForm
@@ -527,6 +547,7 @@ export const Dashboard: React.FC = () => {
                 </div>
               </div>
 
+              <MiniBars className="h-9" />
               <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between text-xs font-bold text-[#173D2E] dark:text-[#7FC8A4]">
                 <span>Open Full Strategy</span>
                 <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -556,7 +577,7 @@ export const Dashboard: React.FC = () => {
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-                    139 Days Left
+                    {daysToMarch31} Days Left
                   </span>
                 </div>
 
