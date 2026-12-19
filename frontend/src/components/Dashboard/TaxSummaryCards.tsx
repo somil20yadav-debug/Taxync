@@ -101,7 +101,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             </div>
 
             {/* Verdict Number */}
-            <div className="text-3xl sm:text-4xl font-black tracking-tight">
+            <div className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
               {isTie ? (
                 'Equal Tax Liability'
               ) : (
@@ -111,7 +111,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
               )}
             </div>
 
-            <p className="text-xs text-white/90 max-w-lg leading-relaxed">
+            <p className="text-sm sm:text-base text-white/90 max-w-lg leading-relaxed">
               {isTie && 'Both regimes result in the exact same tax output based on your deduction entries.'}
               {isNewWinner && (
                 isZeroTax 
@@ -188,7 +188,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             </AnimatePresence>
           </div>
 
-          <div className="text-2xl font-black font-mono mb-1 text-slate-900 dark:text-white">
+          <div className="text-3xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
               value={oldTax} 
               className={isOldWinner ? 'text-[#1E4D3B] dark:text-[#D97706]' : 'text-[#E07856]'}
@@ -237,7 +237,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             </AnimatePresence>
           </div>
 
-          <div className="text-2xl font-black font-mono mb-1 text-slate-900 dark:text-white">
+          <div className="text-3xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
               value={newTax} 
               className={isNewWinner ? 'text-[#1E4D3B] dark:text-[#D97706]' : 'text-[#E07856]'}

@@ -3,28 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AnimatedLogo } from './Logo';
 
 /**
- * 0.8s splash: amber bindu pehle, phir logo uske chaaron or banta hai.
- * Tap par skip, sirf pehli baar (sessionStorage).
+ * 1.8s splash: bada amber bindu pehle, phir bada logo dheere banta hai.
+ * Tap par skip. Demo ke liye har load par dikhta hai taaki test ho sake.
  */
 export function Splash() {
-  const [visible, setVisible] = useState(() => {
-    try {
-      return sessionStorage.getItem('taxync_splash_seen') !== 'true';
-    } catch {
-      return true;
-    }
-  });
-
-  const dismiss = () => {
-    try {
-      sessionStorage.setItem('taxync_splash_seen', 'true');
-    } catch {}
-    setVisible(false);
-  };
+  const [visible, setVisible] = useState(true);
+  const dismiss = () => setVisible(false);
 
   useEffect(() => {
     if (!visible) return;
-    const t = setTimeout(dismiss, 800);
+    const t = setTimeout(dismiss, 1800);
     return () => clearTimeout(t);
   }, [visible]);
 
@@ -36,16 +24,16 @@ export function Splash() {
           aria-label="Skip intro"
           onClick={dismiss}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.45 }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F5F2EB] dark:bg-[#0B1F16] cursor-pointer"
         >
           <motion.span
             initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: [0, 1.6, 1], opacity: 1 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="mb-5 block h-4 w-4 rounded-full bg-[#D97706]"
+            animate={{ scale: [0, 2.4, 1], opacity: 1 }}
+            transition={{ duration: 0.9, ease: 'easeOut' }}
+            className="mb-7 block h-7 w-7 rounded-full bg-[#D97706] shadow-lg shadow-[#D97706]/40"
           />
-          <AnimatedLogo />
+          <AnimatedLogo className="text-6xl sm:text-7xl" />
         </motion.button>
       )}
     </AnimatePresence>

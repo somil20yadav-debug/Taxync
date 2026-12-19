@@ -57,7 +57,7 @@ export function Login() {
         setShowSuccess(true);
         setTimeout(() => {
           navigate('/');
-        }, 1200);
+        }, 2000);
       } else {
         setError('Please enter valid credentials');
         setIsLoading(false);
@@ -95,25 +95,25 @@ export function Login() {
       <div className="relative w-full max-w-md z-10 my-8">
         {/* Brand Header */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-6"
+          transition={{ duration: 0.8 }}
+          className="text-center mb-8"
         >
           <AnimatedLogo />
-          <h1 className="mt-3 font-serif text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">
+          <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">
             Your tax, finally clear.
           </h1>
-          <p className="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-[#A8BCAE] max-w-xs mx-auto">
+          <p className="mt-3 text-base sm:text-lg text-slate-500 dark:text-[#A8BCAE] max-w-xs mx-auto">
             Old vs New regime, decided in seconds — FY 2025–26 ready.
           </p>
 
           {/* Micro Feature Pills */}
           <div className="flex items-center justify-center gap-2 mt-3 flex-wrap">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/70 dark:bg-[#122A20]/70 border border-[#E7E2D7] dark:border-[#274435] text-slate-600 dark:text-[#A8BCAE] shadow-xs">
+            <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-[#122A20]/70 border border-[#E7E2D7] dark:border-[#274435] text-slate-600 dark:text-[#A8BCAE] shadow-xs">
               <ShieldCheck className="h-3 w-3 text-[#D97706]" /> Section 87A: ₹12L Zero-Tax
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/70 dark:bg-[#122A20]/70 border border-[#E7E2D7] dark:border-[#274435] text-slate-600 dark:text-[#A8BCAE] shadow-xs">
+            <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-[#122A20]/70 border border-[#E7E2D7] dark:border-[#274435] text-slate-600 dark:text-[#A8BCAE] shadow-xs">
               <TrendingUp className="h-3 w-3 text-[#1E4D3B]" /> SIP & SWP Lab
             </span>
           </div>
@@ -121,9 +121,9 @@ export function Login() {
 
         {/* Login Card */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, duration: 0.5 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
           className="bg-white/90 dark:bg-[#122A20]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#274435] p-6 sm:p-8"
         >
           {/* Quick Demo Login Action */}
@@ -132,7 +132,7 @@ export function Login() {
               type="button"
               onClick={() => setError('Google login jald aa raha hai — abhi Try Demo se andar jao.')}
               disabled={isLoading}
-              className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#1E4D3B]/15 via-[#D97706]/15 to-[#1E4D3B]/15 hover:from-[#1E4D3B]/25 hover:to-[#D97706]/25 border border-[#1E4D3B]/30 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.98] group"
+              className="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-[#1E4D3B]/15 via-[#D97706]/15 to-[#1E4D3B]/15 hover:from-[#1E4D3B]/25 hover:to-[#D97706]/25 border border-[#1E4D3B]/30 text-slate-900 dark:text-white font-bold text-base flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.98] group"
             >
               <Zap className="h-4 w-4 text-[#173D2E] dark:text-[#1E4D3B] group-hover:scale-110 transition-transform" />
               <span>Continue with Google</span>
@@ -144,7 +144,7 @@ export function Login() {
               type="button"
               onClick={() => { playCoinTan(); handleOneClickDemo(); }}
               disabled={isLoading}
-              className="mt-3 w-full text-center text-xs font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] underline decoration-[#D97706] decoration-2 underline-offset-4 hover:opacity-80 transition-opacity disabled:opacity-50"
+              className="mt-4 w-full py-2 text-center text-base font-bold text-[#1E4D3B] dark:text-[#F5F2EB] underline decoration-[#D97706] decoration-2 underline-offset-4 hover:opacity-80 transition-opacity disabled:opacity-50"
             >
               Try Demo — bina login ke dekho
             </button>
@@ -159,7 +159,7 @@ export function Login() {
           <form onSubmit={handleLogin} className="space-y-4">
             {/* Email Field */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                 Email Address
               </label>
               <div className="relative">
@@ -172,7 +172,7 @@ export function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="name@company.com"
-                  className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
+                  className="w-full pl-11 pr-4 py-4 text-base bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
                 />
               </div>
             </div>
@@ -180,7 +180,7 @@ export function Login() {
             {/* Password Field */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300">
                   Password
                 </label>
                 <button
@@ -204,7 +204,7 @@ export function Login() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-11 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
+                  className="w-full pl-11 pr-11 py-4 text-base bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
                 />
                 <button
                   type="button"
@@ -233,7 +233,7 @@ export function Login() {
               disabled={isLoading}
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.99 }}
-              className="w-full mt-2 bg-gradient-to-r from-[#1E4D3B] to-[#173D2E] hover:from-[#173D2E] hover:to-[#0F2E22] text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-[#1E4D3B]/20 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm disabled:opacity-50"
+              className="w-full mt-2 bg-gradient-to-r from-[#1E4D3B] to-[#173D2E] hover:from-[#173D2E] hover:to-[#0F2E22] text-white font-bold py-4 px-4 rounded-xl shadow-lg shadow-[#1E4D3B]/20 transition-all flex items-center justify-center gap-2 text-base disabled:opacity-50"
             >
               {isLoading ? (
                 <>
@@ -274,20 +274,20 @@ export function Login() {
             initial={{ clipPath: 'circle(0% at 50% 50%)' }}
             animate={{ clipPath: 'circle(150% at 50% 50%)' }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.7, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1E4D3B] p-4"
           >
             <CoinRain />
             <motion.span
               initial={{ scale: 0 }}
-              animate={{ scale: [0, 1.5, 1] }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="mb-4 block h-4 w-4 rounded-full bg-[#D97706]"
+              animate={{ scale: [0, 2.6, 1] }}
+              transition={{ duration: 1.0, ease: 'easeOut' }}
+              className="mb-6 block h-7 w-7 rounded-full bg-[#D97706]"
             />
-            <p className="font-serif text-2xl font-semibold text-[#F5F2EB]">
+            <p className="font-serif text-5xl font-semibold text-[#F5F2EB]">
               Taxync<span className="text-[#D97706]">.</span>
             </p>
-            <p className="mt-1 text-xs text-[#F5F2EB]/80">Dashboard khul raha hai…</p>
+            <p className="mt-3 text-base text-[#F5F2EB]/85">Dashboard khul raha hai…</p>
           </motion.div>
         )}
       </AnimatePresence>

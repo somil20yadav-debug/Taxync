@@ -321,14 +321,14 @@ export const Dashboard: React.FC = () => {
         {/* Title & Badge (Zero clipping, fully padded) */}
         <div className="space-y-0.5">
           <div className="flex items-center gap-2.5">
-            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] tracking-tight">
+            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] tracking-tight">
               Taxync Dashboard
             </h1>
             <span className="px-2 py-0.5 text-[10px] font-bold bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] border border-[#D97706]/30 rounded-md">
               FY 2025-26
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
+          <p className="text-sm text-slate-500 dark:text-[#A8BCAE]">
             Real-time tax regime optimization & take-home analyzer
           </p>
         </div>

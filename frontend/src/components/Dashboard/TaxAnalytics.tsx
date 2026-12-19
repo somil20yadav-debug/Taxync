@@ -126,7 +126,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               <motion.div
                 initial={{ height: 0 }}
                 animate={{ height: `${oldHeightPct}%` }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
                 className={`w-full rounded-t-xl transition-all ${
                   isOldWinner
                     ? 'bg-[#D97706] shadow-[0_0_20px_rgba(45,212,191,0.45)]'
@@ -162,7 +162,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               <motion.div
                 initial={{ height: 0 }}
                 animate={{ height: `${newHeightPct}%` }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
+                transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
                 className={`w-full rounded-t-xl transition-all ${
                   isNewWinner
                     ? 'bg-[#D97706] shadow-[0_0_20px_rgba(45,212,191,0.45)]'
@@ -210,7 +210,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeDasharray="238.7"
                 initial={{ strokeDashoffset: 238.7 }}
                 animate={{ strokeDashoffset: 238.7 * (1 - Math.min(1, totalDeductions / (formData.income || 1))) }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
+                transition={{ duration: 1.3, ease: 'easeOut' }}
                 fill="transparent"
                 strokeLinecap="round"
               />
@@ -287,7 +287,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeWidth="2.5"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
+                transition={{ duration: 2.4, ease: 'easeInOut' }}
               />
 
               {/* New Regime Curve (Mint - flat up to 12L due to 87A rebate, then climbs gentler) */}
@@ -298,7 +298,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeWidth="2.5"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
+                transition={{ duration: 2.4, ease: 'easeInOut', delay: 0.3 }}
               />
 
               {/* ₹12L Zero-Tax Horizon Marker */}

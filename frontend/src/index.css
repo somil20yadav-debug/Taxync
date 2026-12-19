@@ -10,8 +10,14 @@
   color-scheme: dark;
 }
 
+@media (max-width: 640px) {
+  html { font-size: 17.5px; }
+}
+
 body {
   margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
   transition: background-color 500ms ease, color 500ms ease;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
