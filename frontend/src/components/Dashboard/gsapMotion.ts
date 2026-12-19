@@ -66,15 +66,9 @@ export async function animateTaxCurve(root: HTMLElement): Promise<Cleanup> {
         { strokeDasharray: len, strokeDashoffset: len },
         {
           strokeDashoffset: 0,
-          ease: 'none',
+          ease: 'power2.out',
+          duration: 1.7,
           delay: i * 0.15,
-          scrollTrigger: {
-            trigger: root,
-            scroller: scroller(),
-            start: 'top 88%',
-            end: 'top 38%',
-            scrub: 0.6,
-          },
         },
       );
     });
@@ -86,14 +80,9 @@ export async function animateTaxCurve(root: HTMLElement): Promise<Cleanup> {
       const state = { p: 0 };
       gsap.to(state, {
         p: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root,
-          scroller: scroller(),
-          start: 'top 88%',
-          end: 'top 38%',
-          scrub: 0.6,
-        },
+        ease: 'power2.out',
+        duration: 1.7,
+        delay: 0.15,
         onUpdate: () => {
           const pt = amber.getPointAtLength(state.p * len);
           dot.style.left = `${(pt.x / 500) * 100}%`;

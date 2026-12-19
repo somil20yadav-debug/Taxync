@@ -127,19 +127,20 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
         <div className="pt-2">
           {/* Break-even indicator */}
           <div className="text-center mb-2">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-[#B9CFC0] bg-[#FAF8F5] dark:bg-[#06120C] px-3 py-1 rounded-full border border-[#E7E2D7] dark:border-[#2F5D46]">
+            <span className="inline-block max-w-full text-center leading-snug text-[11px] font-medium text-slate-500 dark:text-[#B9CFC0] bg-[#FAF8F5] dark:bg-[#06120C] px-3 py-1.5 rounded-2xl sm:rounded-full border border-[#E7E2D7] dark:border-[#2F5D46]">
               Break-Even Point: Total deductions of ~₹3.75 Lakhs balances both regimes
             </span>
           </div>
 
-          <div className="h-48 sm:h-52 flex items-end justify-center gap-6 sm:gap-16 px-2 sm:px-4 relative">
+          <div className="h-56 sm:h-60 flex items-stretch justify-center gap-4 sm:gap-16 px-2 sm:px-4 relative">
             {/* Old Regime Bar */}
-            <div className="flex flex-col items-center flex-1 max-w-[110px] h-full justify-end">
+            <div className="flex flex-col items-center flex-1 max-w-[110px] h-full">
               {/* Value label above bar */}
-              <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-200 mb-2">
+              <span className="h-5 text-xs font-mono font-bold text-slate-700 dark:text-slate-200 mb-2 whitespace-nowrap">
                 ₹{oldTax.toLocaleString('en-IN')}
               </span>
 
+              <div className="flex w-full flex-1 items-end">
               <motion.div
                 initial={{ scaleY: 0 }}
                 whileInView={{ scaleY: 1 }}
@@ -152,8 +153,9 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                     : 'bg-[#E07856]'
                 }`}
               />
+              </div>
 
-              <div className="mt-3 text-center">
+              <div className="mt-3 h-10 text-center">
                 <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Old Regime</span>
                 {isOldWinner && (
                   <span className="text-[10px] font-black text-[#1E4D3B] dark:text-[#F5A524] uppercase">WINNER</span>
@@ -162,7 +164,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
             </div>
 
             {/* Savings shown between bars */}
-            <div className="flex flex-col items-center justify-center pb-12">
+            <div className="flex flex-col items-center justify-center self-center">
               <div className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-center shadow-sm">
                 <span className="block text-[9px] uppercase tracking-wider text-slate-400 font-bold">Difference</span>
                 <span className="text-xs font-mono font-black text-[#1E4D3B] dark:text-[#F5A524]">
@@ -172,12 +174,13 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
             </div>
 
             {/* New Regime Bar */}
-            <div className="flex flex-col items-center flex-1 max-w-[110px] h-full justify-end">
+            <div className="flex flex-col items-center flex-1 max-w-[110px] h-full">
               {/* Value label above bar */}
-              <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-200 mb-2">
+              <span className="h-5 text-xs font-mono font-bold text-slate-700 dark:text-slate-200 mb-2 whitespace-nowrap">
                 ₹{newTax.toLocaleString('en-IN')}
               </span>
 
+              <div className="flex w-full flex-1 items-end">
               <motion.div
                 initial={{ scaleY: 0 }}
                 whileInView={{ scaleY: 1 }}
@@ -190,8 +193,9 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                     : 'bg-[#E07856]'
                 }`}
               />
+              </div>
 
-              <div className="mt-3 text-center">
+              <div className="mt-3 h-10 text-center">
                 <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">New Regime</span>
                 {isNewWinner && (
                   <span className="text-[10px] font-black text-[#1E4D3B] dark:text-[#F5A524] uppercase">WINNER</span>
@@ -268,17 +272,17 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
       {/* Tab 3: Interactive SVG Micro-Curves with Scrubber Needle */}
       {activeTab === 'curve' && (
         <div className="py-2 text-xs space-y-4">
-          <div className="flex items-center justify-between text-[11px]">
+          <div className="flex items-center justify-between gap-2 whitespace-nowrap text-[11px]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
-                <span className="aspect-square w-2.5 h-2.5 shrink-0 rounded-full bg-[#D97706]" /> New Regime (FY 25-26)
+                <span className="aspect-square w-2.5 h-2.5 shrink-0 rounded-full bg-[#D97706]" /> New Regime
               </span>
               <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
                 <span className="aspect-square w-2.5 h-2.5 shrink-0 rounded-full bg-[#1E4D3B]" /> Old Regime
               </span>
             </div>
             <span className="text-[10px] text-slate-400">
-              Interactive Cross-Over Curve (₹4L - ₹32L)
+              ₹4L – ₹32L
             </span>
           </div>
 
@@ -304,22 +308,22 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               {/* Old Regime Curve (Violet) */}
               <path
                 data-gsap-curve
-                id="oldCurvePath" d="M 0 150 Q 150 145, 230 115 T 500 20"
+                id="oldCurvePath" d="M 0 150 Q 150 142, 230 105 T 500 10"
                 fill="none"
                 stroke="currentColor"
                 className="text-[#1E4D3B] dark:text-[#7FC8A4]"
-                strokeWidth="2.5"
+                strokeWidth="3.5"
                 strokeLinecap="round"
               />
 
               {/* New Regime Curve (Mint - flat up to 12L due to 87A rebate, then climbs gentler) */}
               <path
                 data-gsap-curve
-                id="newCurvePath" d="M 0 150 L 187 150 Q 250 140, 340 100 T 500 45"
+                id="newCurvePath" d="M 0 150 L 187 150 Q 250 136, 340 88 T 500 30"
                 fill="none"
                 stroke="currentColor"
                 className="text-[#D97706] dark:text-[#F5A524]"
-                strokeWidth="2.5"
+                strokeWidth="3.5"
                 strokeLinecap="round"
               />
 
