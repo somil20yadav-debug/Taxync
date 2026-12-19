@@ -14,6 +14,7 @@ import { PayslipScannerDrawer } from '../components/Dashboard/PayslipScannerDraw
 import { WealthCompoundingCard } from '../components/Dashboard/WealthCompoundingCard';
 import { March31ActionPlan } from '../components/Dashboard/March31ActionPlan';
 import { TaxInsightsDrawer } from '../components/Dashboard/TaxInsightsDrawer';
+import { InHandWaterfall, RegimeBattle, SavingsJourney, VerdictShareCard } from '../components/Dashboard/ResultStories';
 import { 
   Sun, 
   Moon, 
@@ -501,9 +502,25 @@ export const Dashboard: React.FC = () => {
             <TaxSummaryCards taxResult={taxResult} formData={formData} />
           </section>
 
+          {/* Naye design: regime battle + in-hand waterfall (asli number) */}
+          <section data-gsap-beat>
+            <RegimeBattle taxResult={taxResult} />
+          </section>
+          <section data-gsap-beat>
+            <InHandWaterfall formData={formData} taxResult={taxResult} />
+          </section>
+
           {/* Step 3: Visual Analytics (Comparison Bars, Deductions Donut, Slabs) - Right below Verdict */}
           <section data-gsap-beat>
             <TaxAnalytics taxResult={taxResult} formData={formData} />
+          </section>
+
+          {/* Bachat safar milestone map + verdict share card */}
+          <section data-gsap-beat>
+            <SavingsJourney formData={formData} taxResult={taxResult} />
+          </section>
+          <section data-gsap-beat>
+            <VerdictShareCard formData={formData} taxResult={taxResult} />
           </section>
 
           {/* Step 4: Strategic Optimization & Deadlines (Two Eye-Catching Side-by-Side Hero Cards) */}
