@@ -14,6 +14,11 @@ export function LoginTransition() {
   const busy = useRef(false);
   const navigate = useNavigate();
   const reduce = useReducedMotion();
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
+  const reduceRef = useRef(reduce);
+  reduceRef.current = reduce;
+  const watchdog = useRef<number | null>(null);
 
   useEffect(() => {
     const clearTimers = () => {
@@ -33,25 +38,40 @@ export function LoginTransition() {
       // uske neeche mount ho jata hai — heavy render + entrance
       // animations morph ke peeche hi settle ho jaate hain, reveal
       // par koi jank/atak nahi. Kul ~1.7s (pehle ~2.6s tha).
-      const navigateMs = reduce ? 120 : 450;
-      const morphMs = reduce ? 300 : 1150;
-      const revealMs = reduce ? 250 : 550;
-      timers.current.push(window.setTimeout(() => navigate('/'), navigateMs));
+      const navigateMs = reduceRef.current ? 120 : 450;
+      const morphMs = reduceRef.current ? 300 : 1150;
+      const revealMs = reduceRef.current ? 250 : 550;
+      const finish = () => {
+        setPhase('hidden');
+        busy.current = false;
+        if (watchdog.current !== null) {
+          window.clearTimeout(watchdog.current);
+          watchdog.current = null;
+        }
+      };
+      timers.current.push(window.setTimeout(() => navigateRef.current('/'), navigateMs));
       timers.current.push(window.setTimeout(() => setPhase('reveal'), morphMs));
-      timers.current.push(
-        window.setTimeout(() => {
-          setPhase('hidden');
-          busy.current = false;
-        }, morphMs + revealMs)
-      );
+      timers.current.push(window.setTimeout(finish, morphMs + revealMs));
+      // Fail-safe: kuch bhi atke (timer clear, animation rukna,
+      // navigate fail) to overlay 2.6s par zabardasti hat jayega
+      // aur dashboard khul jayega — reload ki zaroorat nahi.
+      if (watchdog.current !== null) window.clearTimeout(watchdog.current);
+      watchdog.current = window.setTimeout(() => {
+        if (window.location.pathname.startsWith('/login')) navigateRef.current('/');
+        finish();
+      }, 2600);
     };
 
     window.addEventListener('taxync:login-transition', onStart);
     return () => {
       window.removeEventListener('taxync:login-transition', onStart);
       clearTimers();
+      if (watchdog.current !== null) window.clearTimeout(watchdog.current);
     };
-  }, [navigate, reduce]);
+    // Ek hi baar bandho: navigate/reduce badalne par cleanup timers
+    // saaf karke overlay ko morph par atka deta tha — wahi asal bug tha.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <AnimatePresence>
