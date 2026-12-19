@@ -59,18 +59,27 @@ export function Login() {
         {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
       </button>
 
-      {/* Andakar curve logo ko gher-ti hai, bada amber bindu upar */}
-      <div className="pointer-events-none absolute left-1/2 top-[20%] z-0 h-[180px] w-[340px] max-w-[92vw] -translate-x-1/2 sm:top-[22%]" aria-hidden="true">
-        <svg className="h-full w-full overflow-visible" viewBox="0 0 340 180" fill="none">
-          <motion.ellipse cx="170" cy="90" rx="155" ry="68" transform="rotate(-14 170 90)"
-            className="stroke-[#1E4D3B] dark:stroke-[#7FC8A4]" strokeWidth="2.5" strokeLinecap="round"
-            initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.85 }}
+      {/* Khuli sweeping arc: baayein se aati hai, logo ke upar ghumti hai,
+          daayein neeche halki hote hue gayab — band ellipse nahi */}
+      <div className="pointer-events-none absolute left-1/2 top-[15%] z-0 h-[220px] w-[360px] max-w-[94vw] -translate-x-1/2 sm:top-[17%]" aria-hidden="true">
+        <svg className="h-full w-full overflow-visible" viewBox="0 0 360 220" fill="none">
+          <defs>
+            <linearGradient id="taxync-arc" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#1E4D3B" stopOpacity="0.55" />
+              <stop offset="45%" stopColor="#1E4D3B" stopOpacity="0.95" />
+              <stop offset="78%" stopColor="#2F7A5C" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#2F7A5C" stopOpacity="0.05" />
+            </linearGradient>
+          </defs>
+          <motion.path d="M -6 118 C 58 48, 168 8, 246 26 C 322 44, 352 104, 320 156 C 300 188, 258 206, 208 212"
+            stroke="url(#taxync-arc)" strokeWidth="3" strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
             transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
         </svg>
         <motion.span
           initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 1.5, type: 'spring', stiffness: 300, damping: 12 }}
-          className="absolute left-[64%] top-[0%] block h-5 w-5 shrink-0 rounded-full bg-[#D97706]"
+          transition={{ delay: 1.35, type: 'spring', stiffness: 300, damping: 12 }}
+          className="absolute left-[65.5%] top-[4%] block h-6 w-6 shrink-0 rounded-full bg-[#D97706]"
         />
       </div>
 
@@ -84,7 +93,7 @@ export function Login() {
           </h1>
         </motion.div>
 
-        <div className="mx-auto mt-12 w-full max-w-xs space-y-2.5">
+        <div className="mx-auto mt-16 w-full max-w-xs space-y-2.5">
           <motion.button {...fadeUp(0.35)} type="button" disabled={isLoading}
             onClick={() => setError('Google login is coming soon — use Try Demo for now.')}
             className="w-full py-3 rounded-full bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] text-sm font-semibold text-slate-900 dark:text-white shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">
