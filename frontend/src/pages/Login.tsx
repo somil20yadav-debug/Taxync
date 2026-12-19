@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { AnimatedLogo } from '../components/Logo';
 import { playCoinTan } from '../utils/coinSound';
+import { isSplashDismissed } from '../components/motion';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -47,10 +48,32 @@ export function Login() {
   const handleLogin = (e: React.FormEvent) => { e.preventDefault(); performLogin(email, password); };
   const handleOneClickDemo = () => { playCoinTan(); performLogin('demo@taxync.com', 'demo123'); };
 
+  const reduce = useReducedMotion();
+  // Buttons splash ke peeche pehle se taiyaar nahi hote: splash jaana
+  // shuru hote hi (crossfade ke saath) dheere stagger se ubharte hain.
+  // Logout ke baad wapas aane par splash pehle hi ja chuka hota hai,
+  // isliye wahan koi intezaar nahi.
+  const [introDone, setIntroDone] = useState(isSplashDismissed);
+  useEffect(() => {
+    if (introDone) return;
+    const onDismiss = () => setIntroDone(true);
+    window.addEventListener('taxync:splash-dismissed', onDismiss);
+    return () => window.removeEventListener('taxync:splash-dismissed', onDismiss);
+  }, [introDone]);
+
   const fadeUp = (delay: number) => ({
     initial: { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
-    transition: { delay, duration: 0.6, ease: 'easeOut' as const },
+    transition: { delay, duration: 0.8, ease: 'easeOut' as const },
+  });
+  const gatedFadeUp = (delay: number) => ({
+    initial: { opacity: 0, y: 18 },
+    animate: introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
+    transition: {
+      delay: introDone && !reduce ? delay : 0,
+      duration: reduce ? 0.2 : 0.8,
+      ease: 'easeOut' as const,
+    },
   });
 
   return (
@@ -75,11 +98,11 @@ export function Login() {
           <motion.path d="M -6 118 C 58 48, 168 8, 246 26 C 322 44, 352 104, 320 156 C 300 188, 258 206, 208 212"
             stroke="url(#taxync-arc)" strokeWidth="3" strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
+            transition={{ duration: 2.2, delay: 0.25, ease: 'easeInOut' }} />
         </svg>
         <motion.span
           initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 1.35, type: 'spring', stiffness: 300, damping: 12 }}
+          transition={{ delay: 2.3, type: 'spring', stiffness: 200, damping: 15 }}
           className="absolute left-[65.5%] top-[4%] block h-6 w-6 shrink-0 rounded-full bg-[#D97706]"
         />
       </div>
@@ -95,20 +118,20 @@ export function Login() {
         </motion.div>
 
         <div className="mx-auto mt-16 w-full max-w-xs space-y-2.5">
-          <motion.button {...fadeUp(0.35)} type="button" disabled={isLoading}
+          <motion.button {...gatedFadeUp(0.05)} type="button" disabled={isLoading}
             onClick={() => setError('Google login is coming soon — use Try Demo for now.')}
             className="w-full py-3 rounded-full bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] text-sm font-semibold text-slate-900 dark:text-white shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.8c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>
             Continue with Google
           </motion.button>
 
-          <motion.button {...fadeUp(0.5)} type="button" disabled={isLoading} onClick={handleOneClickDemo}
+          <motion.button {...gatedFadeUp(0.3)} type="button" disabled={isLoading} onClick={handleOneClickDemo}
             className="w-full py-3 rounded-full bg-[#1E4D3B] hover:bg-[#173D2E] text-sm font-semibold text-[#F5F2EB] shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50">
             {isLoading ? 'Opening…' : <>Continue as Demo <ArrowRight className="inline h-4 w-4 ml-1" /></>}
           </motion.button>
         </div>
 
-        <motion.div {...fadeUp(0.65)} className="mx-auto mt-8 w-full max-w-xs">
+        <motion.div {...gatedFadeUp(0.55)} className="mx-auto mt-8 w-full max-w-xs">
           {!showEmailForm ? (
             <button type="button" onClick={() => { setShowEmailForm(true); setError(''); }}
               className="text-sm font-medium text-slate-500 dark:text-[#B9CFC0] underline decoration-[#D97706] decoration-2 underline-offset-4 hover:text-[#1E4D3B] dark:hover:text-white transition-colors">

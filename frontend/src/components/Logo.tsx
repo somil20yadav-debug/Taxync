@@ -17,9 +17,9 @@ export function AnimatedLogo({ className = 'text-5xl sm:text-6xl' }: { className
       {letters.map((ch, i) => (
         <motion.span
           key={i}
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 + i * 0.13, duration: 0.6, ease: 'easeOut' }}
+          transition={{ delay: 0.55 + i * 0.18, duration: 0.8, ease: 'easeOut' }}
         >
           {ch}
         </motion.span>
@@ -27,7 +27,7 @@ export function AnimatedLogo({ className = 'text-5xl sm:text-6xl' }: { className
       <motion.span
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 1.2, type: 'spring', stiffness: 300, damping: 12 }}
+        transition={{ delay: 1.85, type: 'spring', stiffness: 200, damping: 15 }}
         className="text-[#D97706]"
       >
         .
