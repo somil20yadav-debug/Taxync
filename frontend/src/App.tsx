@@ -10,6 +10,7 @@ import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
 import { Splash } from './components/Splash';
+import { LoginTransition } from './components/LoginTransition';
 import { Toaster } from 'sonner';
 import { MotionConfig } from 'framer-motion';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
@@ -22,6 +23,7 @@ function App() {
       <MotionConfig reducedMotion="user">
       <Splash />
       <Router>
+        <LoginTransition />
         <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] text-slate-500">Loading Taxync...</div>}>
           <TooltipProvider>
             <Routes>

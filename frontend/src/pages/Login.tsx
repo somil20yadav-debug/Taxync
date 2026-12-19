@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
@@ -13,36 +13,35 @@ export function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [showEmailForm, setShowEmailForm] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
   const [error, setError] = useState('');
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const performLogin = (targetEmail: string, targetPass: string) => {
-    setIsLoading(true);
     setError('');
-    setTimeout(() => {
-      if (targetEmail && targetPass) {
-        localStorage.setItem('isLoggedIn', 'true');
-        try {
-          const existing = localStorage.getItem('taxync_user_profile');
-          if (!existing) {
-            localStorage.setItem('taxync_user_profile', JSON.stringify({
-              name: 'Demo Taxpayer', email: targetEmail,
-              filingStatus: 'Salaried Individual', preferredRegime: 'new'
-            }));
-            window.dispatchEvent(new Event('profileUpdated'));
-          }
-        } catch (e) {}
-        setIsLoading(false);
-        try { sessionStorage.setItem('taxync_just_logged_in', '1'); } catch (e) {}
-        setShowSuccess(true);
-        setTimeout(() => navigate('/'), 1900);
-      } else {
-        setError('Please enter valid credentials');
-        setIsLoading(false);
+    if (!targetEmail || !targetPass) {
+      setError('Please enter valid credentials');
+      return;
+    }
+    setIsLoading(true);
+    localStorage.setItem('isLoggedIn', 'true');
+    try {
+      const existing = localStorage.getItem('taxync_user_profile');
+      if (!existing) {
+        localStorage.setItem('taxync_user_profile', JSON.stringify({
+          name: 'Demo Taxpayer', email: targetEmail,
+          filingStatus: 'Salaried Individual', preferredRegime: 'new'
+        }));
+        window.dispatchEvent(new Event('profileUpdated'));
       }
-    }, 600);
+    } catch (e) {}
+    try { sessionStorage.setItem('taxync_just_logged_in', '1'); } catch (e) {}
+    // Transition overlay App level par hai: click karte hi chalta hai,
+    // dashboard uske neeche khulta hai, phir crossfade se hat-ta hai.
+    // Koi intezaar nahi, koi achanak cut nahi.
+    const detail = { handled: false };
+    window.dispatchEvent(new CustomEvent('taxync:login-transition', { detail }));
+    if (!detail.handled) navigate('/');
   };
 
   const handleLogin = (e: React.FormEvent) => { e.preventDefault(); performLogin(email, password); };
@@ -182,68 +181,6 @@ export function Login() {
         Terms &nbsp;·&nbsp; Privacy &nbsp;·&nbsp; Help
       </footer>
 
-      {/* After-login: wahi bindu, wahi curve — bindu bada hota hai,
-          login arc dashboard ke tax graph mein badal jati hai */}
-      <AnimatePresence>
-        {showSuccess && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] p-4">
-            <div className="relative h-[220px] w-[360px] max-w-[94vw] [container-type:size]" aria-hidden="true">
-              <svg className="h-full w-full overflow-visible" viewBox="0 0 360 220" fill="none">
-                <defs>
-                  <linearGradient id="taxync-arc-graph" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#1E4D3B" stopOpacity="0.55" />
-                    <stop offset="45%" stopColor="#1E4D3B" stopOpacity="0.95" />
-                    <stop offset="78%" stopColor="#2F7A5C" stopOpacity="0.7" />
-                    <stop offset="100%" stopColor="#D97706" stopOpacity="0.95" />
-                  </linearGradient>
-                </defs>
-                {/* Graph ki halki grid — curve ke graph bante hi dikhti hai */}
-                {[60, 110, 160].map((y) => (
-                  <motion.line key={y} x1="24" x2="340" y1={y} y2={y}
-                    stroke="#1E4D3B" strokeOpacity="0.14" strokeWidth="1" strokeDasharray="3 5"
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                    transition={{ delay: 0.65, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
-                ))}
-                <motion.line x1="24" x2="340" y1="196" y2="196"
-                  stroke="#1E4D3B" strokeOpacity="0.35" strokeWidth="1.5" strokeLinecap="round"
-                  initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                  transition={{ delay: 0.65, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
-                {/* Chhote bars neeche se uthte hain, graph wali feeling */}
-                {[70, 130, 190, 250].map((x, i) => (
-                  <motion.rect key={x} x={x} y={196 - (34 + i * 26)} width="26" height={34 + i * 26} rx="5" fill="#1E4D3B" fillOpacity="0.16"
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
-                    transition={{ delay: 0.75 + i * 0.14, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
-                ))}
-                {/* Login arc -> tax graph curve (ek hi path, morph) */}
-                <motion.path
-                  initial={{ d: 'M -6 118 C 58 48, 168 8, 246 26 C 322 44, 352 104, 320 156 C 300 188, 258 206, 208 212' }}
-                  animate={{ d: 'M 24 188 C 90 178, 140 150, 190 118 C 240 86, 290 58, 336 34 C 344 30, 348 28, 352 27' }}
-                  transition={{ delay: 0.2, duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
-                  stroke="url(#taxync-arc-graph)" strokeWidth="3.5" strokeLinecap="round" />
-              </svg>
-              {/* Wahi amber bindu: bada hota hai, graph ki choti par ja baithta hai */}
-              <motion.span
-                initial={{ x: 0, y: 0, scale: 1 }}
-                animate={{ x: '25.5cqw', y: '3cqh', scale: [1, 1.55, 1.25] }}
-                transition={{ delay: 0.2, duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
-                style={{ left: '65.5%', top: '4%', willChange: 'transform' }} className="absolute block h-6 w-6 shrink-0 rounded-full bg-[#D97706]"
-              />
-            </div>
-            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.95, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 font-serif text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">
-              Taxync<span className="text-[#D97706]">.</span>
-            </motion.p>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              transition={{ delay: 1.2, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 text-sm text-[#1E4D3B]/70 dark:text-[#F5F2EB]/70">Opening your dashboard…</motion.p>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
