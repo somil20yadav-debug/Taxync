@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@radix-ui/react-tooltip": "^1.2.8",
+    "@supabase/supabase-js": "^2.120.1",
     "@types/react-joyride": "^2.0.2",
     "canvas-confetti": "^1.9.4",
     "chart.js": "^4.4.1",

@@ -6,6 +6,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { AnimatedLogo } from '../components/Logo';
 import { playCoinTan } from '../utils/coinSound';
 import { isSplashDismissed } from '../components/motion';
+import { signInWithGoogle } from '../lib/supabase';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -118,7 +119,7 @@ export function Login() {
 
         <div className="mx-auto mt-16 w-full max-w-xs space-y-2.5">
           <motion.button {...gatedFadeUp(0.05)} type="button" disabled={isLoading}
-            onClick={() => setError('Google login is coming soon — use Try Demo for now.')}
+            onClick={async () => { const ok = await signInWithGoogle(); if (!ok) setError('Google login is coming soon — use Try Demo for now.'); }}
             className="w-full py-3 rounded-full bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] text-sm font-semibold text-slate-900 dark:text-white shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.8c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>
             Continue with Google

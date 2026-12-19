@@ -11,6 +11,9 @@ import { Signup } from './pages/Signup';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
 import { Splash } from './components/Splash';
 import { LoginTransition } from './components/LoginTransition';
+import { ConsentBanner } from './components/ConsentBanner';
+import { supabase } from './lib/supabase';
+import { useEffect } from 'react';
 import { SalaryTaxPage, Section80CPage, HraPage, Section80DPage, TaxFaqPage } from './pages/SeoPages';
 import { Toaster } from 'sonner';
 import { MotionConfig } from 'framer-motion';
@@ -19,12 +22,22 @@ const Reports = lazy(() => import('./pages/Reports').then(module => ({ default: 
 const SharedReport = lazy(() => import('./pages/SharedReport').then(module => ({ default: module.SharedReport })));
 
 function App() {
+  useEffect(() => {
+    if (!supabase) return;
+    const sync = (session: unknown) => {
+      if (session) localStorage.setItem('isLoggedIn', 'true');
+    };
+    supabase.auth.getSession().then(({ data }) => sync(data.session));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => sync(session));
+    return () => sub.subscription.unsubscribe();
+  }, []);
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
       <Splash />
       <Router>
         <LoginTransition />
+        <ConsentBanner />
         <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] text-slate-500">Loading Taxync...</div>}>
           <TooltipProvider>
             <Routes>

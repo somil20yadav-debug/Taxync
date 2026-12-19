@@ -3,6 +3,7 @@ import { CurveMark, LivingCurve, MiniBars, ProgressRing } from '../components/mo
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
+import { saveScenarioCloud, trackAnonymous } from '../lib/cloud';
 import { sanitizeTaxFormData } from '../utils/taxCalculations';
 import { TaxForm } from '../components/Dashboard/TaxForm';
 import { TaxSummaryCards } from '../components/Dashboard/TaxSummaryCards';
@@ -214,6 +215,8 @@ export const Dashboard: React.FC = () => {
       setIsCalculating(true);
       const res = await apiCalculateTax(dataToUse);
       setTaxResult(res);
+      void saveScenarioCloud(dataToUse, res);
+      void trackAnonymous('calculate', dataToUse.income);
 
       // Cross-page Data Sync: Persist savings & surplus for the /investments engine
       try {
