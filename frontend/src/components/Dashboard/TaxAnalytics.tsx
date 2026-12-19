@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BarChart3, PieChart as PieIcon, LineChart as LineIcon, CheckCircle, Lightbulb } from 'lucide-react';
 import { TaxResult, TaxFormData } from '../../api';
+import { animateTaxCurve } from './gsapMotion';
 
 interface TaxAnalyticsProps {
   taxResult: TaxResult | null;
@@ -11,6 +12,22 @@ interface TaxAnalyticsProps {
 export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData }) => {
   const [activeTab, setActiveTab] = useState<'bars' | 'donut' | 'curve'>('bars');
   const [timeframe, setTimeframe] = useState<'annual' | 'monthly'>('annual');
+  const curveRef = useRef<HTMLDivElement>(null);
+
+  // Tax curve GSAP ScrollTrigger scrub se draw hoti hai
+  useEffect(() => {
+    if (activeTab !== 'curve' || !curveRef.current) return;
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    animateTaxCurve(curveRef.current).then((fn) => {
+      if (cancelled) fn();
+      else cleanup = fn;
+    });
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, [activeTab]);
 
   if (!taxResult) return null;
 
@@ -266,7 +283,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
           </div>
 
           {/* SVG Canvas */}
-          <div className="relative w-full h-56 bg-[#FAF8F5] dark:bg-[#06120C] rounded-2xl p-4 border border-[#E7E2D7] dark:border-[#2F5D46] overflow-hidden group">
+          <div ref={curveRef} className="relative w-full h-56 bg-[#FAF8F5] dark:bg-[#06120C] rounded-2xl p-4 border border-[#E7E2D7] dark:border-[#2F5D46] overflow-hidden group">
             <svg className="w-full h-full overflow-visible" viewBox="0 0 500 160" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="mintGrad" x1="0" y1="0" x2="0" y2="1">
@@ -285,38 +302,29 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               <line x1="0" y1="120" x2="500" y2="120" stroke="currentColor" strokeDasharray="3 3" className="text-slate-200 dark:text-[#2F5D46]" />
 
               {/* Old Regime Curve (Violet) */}
-              <motion.path
+              <path
+                data-gsap-curve
                 id="oldCurvePath" d="M 0 150 Q 150 145, 230 115 T 500 20"
                 fill="none"
                 stroke="currentColor"
                 className="text-[#1E4D3B] dark:text-[#7FC8A4]"
                 strokeWidth="2.5"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 1.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                strokeLinecap="round"
               />
 
               {/* New Regime Curve (Mint - flat up to 12L due to 87A rebate, then climbs gentler) */}
-              <motion.path
+              <path
+                data-gsap-curve
                 id="newCurvePath" d="M 0 150 L 187 150 Q 250 140, 340 100 T 500 45"
                 fill="none"
                 stroke="currentColor"
                 className="text-[#D97706] dark:text-[#F5A524]"
                 strokeWidth="2.5"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 1.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                strokeLinecap="round"
               />
 
               {/* Amber bindu line ke sire par daudta hai */}
-              <motion.circle r="7" fill="#D97706" stroke="#FFFFFF" strokeWidth="2.5"
-                initial={{ x: 187, y: 150, opacity: 0 }}
-                whileInView={{ x: [187, 300, 420, 500, 420, 300, 187], y: [150, 122, 78, 45, 78, 122, 150], opacity: 1 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 8, delay: 1.2, repeat: Infinity, ease: 'easeInOut', opacity: { duration: 0.5, delay: 1.2 } }}
-                style={{ willChange: 'transform' }} />
+              <circle data-gsap-dot r="7" cx="0" cy="150" fill="#D97706" stroke="#FFFFFF" strokeWidth="2.5" opacity="0" />
 
               {/* ₹12L Zero-Tax Horizon Marker */}
               <line x1="187" y1="10" x2="187" y2="150" stroke="#F5A524" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />

@@ -7,6 +7,7 @@ import { OnboardingWizard } from '../components/OnboardingWizard';
 import { TaxForm } from '../components/Dashboard/TaxForm';
 import { TaxSummaryCards } from '../components/Dashboard/TaxSummaryCards';
 import { TaxAnalytics } from '../components/Dashboard/TaxAnalytics';
+import { animateResultBeats } from '../components/Dashboard/gsapMotion';
 import { TaxAdvisor } from '../components/Dashboard/TaxAdvisor';
 import { TaxSimulator } from '../components/Dashboard/TaxSimulator';
 import { PayslipScannerDrawer } from '../components/Dashboard/PayslipScannerDrawer';
@@ -105,6 +106,21 @@ export const Dashboard: React.FC = () => {
   useEffect(() => {
     try { sessionStorage.removeItem('taxync_just_logged_in'); } catch (e) {}
   }, []);
+
+  // Calculate result beats GSAP timeline se (sirf result, baaki framer-motion)
+  useEffect(() => {
+    if (!showResult || !resultRef.current) return;
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    animateResultBeats(resultRef.current).then((fn) => {
+      if (cancelled) fn();
+      else cleanup = fn;
+    });
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, [showResult, calcRun]);
 
   const openDrawer = (drawer: 'advisor' | 'march31') => {
     setActiveDrawer(drawer);
@@ -476,27 +492,22 @@ export const Dashboard: React.FC = () => {
               className="space-y-5 sm:space-y-7 scroll-mt-24"
             >
           {/* 'What If?' Salary Appraisal Simulator (Directly below calculator) */}
-          <motion.section initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:1.0,delay:0.1,ease:[0.22,1,0.36,1]}}>
+          <section data-gsap-beat>
             <TaxSimulator formData={formData} taxResult={taxResult} />
-          </motion.section>
+          </section>
 
           {/* Step 2: The Tax Verdict & Regime Slabs */}
-          <motion.section initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:1.05,delay:0.25,ease:[0.22,1,0.36,1]}}>
+          <section data-gsap-beat>
             <TaxSummaryCards taxResult={taxResult} formData={formData} />
-          </motion.section>
+          </section>
 
           {/* Step 3: Visual Analytics (Comparison Bars, Deductions Donut, Slabs) - Right below Verdict */}
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-30px' }}
-            transition={{ duration: 1.1, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <section data-gsap-beat>
             <TaxAnalytics taxResult={taxResult} formData={formData} />
-          </motion.section>
+          </section>
 
           {/* Step 4: Strategic Optimization & Deadlines (Two Eye-Catching Side-by-Side Hero Cards) */}
-          <motion.section initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:1.05,delay:0.55,ease:[0.22,1,0.36,1]}} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <section data-gsap-beat className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Card 1: Strategic Tax Advisor */}
             <motion.div
               initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={{ y: -4 }} whileTap={{scale:0.99}}
@@ -603,17 +614,12 @@ export const Dashboard: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
             </motion.div>
-          </motion.section>
+          </section>
 
           {/* Step 5: The Silent Wealth Gap (Compounding Opportunity Cost) */}
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-30px' }}
-            transition={{ duration: 1.1, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <section data-gsap-beat>
             <WealthCompoundingCard annualSavings={taxResult?.savings || 0} />
-          </motion.section>
+          </section>
             </motion.div>
           )}
         </AnimatePresence>

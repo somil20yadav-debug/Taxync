@@ -35,6 +35,9 @@ export function Layout({ children }: LayoutProps) {
       touchMultiplier: 1.15,
     });
 
+    // GSAP ScrollTrigger sync ke liye lenis bahar rakha (dashboard curve)
+    (window as unknown as { __taxyncLenis?: Lenis }).__taxyncLenis = lenis;
+
     let animationFrameId: number;
     function raf(time: number) {
       lenis.raf(time);
@@ -44,6 +47,7 @@ export function Layout({ children }: LayoutProps) {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      delete (window as unknown as { __taxyncLenis?: Lenis }).__taxyncLenis;
       lenis.destroy();
     };
   }, [reduce]);
@@ -62,7 +66,7 @@ export function Layout({ children }: LayoutProps) {
         className="pointer-events-none absolute left-0 right-0 top-0 z-40 h-[3px] origin-left bg-[#D97706]"
       />
       <CommandPalette />
-      <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+      <main id="taxync-scroll" ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
         <div ref={contentRef} className="w-full max-w-full min-h-full pb-28 md:pb-10">
           <AnimatePresence mode="popLayout" initial={false}>
             <PageShell key={location.pathname}>{children}</PageShell>
