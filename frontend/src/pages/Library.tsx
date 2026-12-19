@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CurveMark } from '../components/motion';
 import {
   Search, ChevronDown, Lightbulb, TrendingUp, PiggyBank, Home,
   HeartPulse, GraduationCap, Wallet
@@ -325,6 +326,7 @@ export function Library() {
         <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-[#B9CFC0]">
           Every section in plain language — the limit, what you save, and a real example.
         </p>
+        <CurveMark className="mt-2 h-10 w-32" />
 
         {/* Bada search */}
         <div className="relative mt-7">
@@ -363,7 +365,7 @@ export function Library() {
       {/* Cards — phone 1 column, stagger scroll par */}
       {filteredLaws.length === 0 ? (
         <div className="mt-14 text-center">
-          <p className="font-serif text-2xl text-[#1E4D3B] dark:text-[#F5F2EB]">Kuch nahi mila<span className="text-[#D97706]">.</span></p>
+          <p className="font-serif text-2xl text-[#1E4D3B] dark:text-[#F5F2EB]">Nothing found<span className="text-[#D97706]">.</span></p>
           <p className="mt-2 text-sm text-slate-500 dark:text-[#B9CFC0]">Try another term, like 80C or HRA.</p>
         </div>
       ) : (

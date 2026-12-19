@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CurveMark } from '../components/motion';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -87,6 +88,7 @@ export function Profile() {
             <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mt-0.5">
               {profile.employmentType} • {profile.location} ({profile.cityType === 'metro' ? 'Metro HRA 50%' : 'Non-Metro HRA 40%'})
             </p>
+            <CurveMark className="mt-1 h-8 w-24" />
           </div>
         </div>
 

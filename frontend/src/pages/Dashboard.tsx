@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { CurveMark } from '../components/motion';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
 import { OnboardingWizard } from '../components/OnboardingWizard';
@@ -96,6 +97,13 @@ export const Dashboard: React.FC = () => {
   const [showResult, setShowResult] = useState(false);
   const [calcRun, setCalcRun] = useState(0);
   const resultRef = useRef<HTMLDivElement>(null);
+  // Login ke turant baad aaye hain to cards stagger se uthenge
+  const [justLoggedIn] = useState(() => {
+    try { return sessionStorage.getItem('taxync_just_logged_in') === '1'; } catch (e) { return false; }
+  });
+  useEffect(() => {
+    try { sessionStorage.removeItem('taxync_just_logged_in'); } catch (e) {}
+  }, []);
 
   const openDrawer = (drawer: 'advisor' | 'march31') => {
     setActiveDrawer(drawer);
@@ -323,9 +331,9 @@ export const Dashboard: React.FC = () => {
 
       {/* 2. Top Header with Custom Animated Scenario Switcher (No OS select) */}
       <motion.div
-        initial={{ opacity: 0, y: -10 }}
+        initial={{ opacity: 0, y: justLoggedIn ? 44 : -10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
+        transition={{ duration: justLoggedIn ? 0.9 : 0.3, delay: justLoggedIn ? 0.05 : 0, ease: [0.16, 1, 0.3, 1] }}
          style={{ transform: `scale(${1 - heroShrink * 0.09}) translateY(${-heroShrink * 14}px)`, opacity: 1 - heroShrink * 0.45, transformOrigin: 'top center' }}
         className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300"
       >
@@ -342,6 +350,7 @@ export const Dashboard: React.FC = () => {
           <p className="text-sm text-slate-500 dark:text-[#B9CFC0]">
             Real-time tax regime optimization & take-home analyzer
           </p>
+          <CurveMark className="mt-1 h-8 w-24" />
         </div>
 
         {/* Actions: Custom Animated Scenario Pill & Theme Toggle */}
@@ -415,7 +424,7 @@ export const Dashboard: React.FC = () => {
       {/* 3. Linear Full-Width Narrative Flow: One Section After Another (Zero Side Gaps) */}
       <div className="max-w-5xl mx-auto space-y-5 sm:space-y-7">
         {/* Step 1: Input Parameters & Auto-Scan */}
-        <motion.section initial={{opacity:0,y:48}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-30px'}} transition={{duration:0.8,ease:[0.16,1,0.3,1]}}>
+        <motion.section initial={{opacity:0,y:56}} animate={{opacity:1,y:0}} transition={{duration:0.95,delay:justLoggedIn?0.22:0.08,ease:[0.16,1,0.3,1]}}>
           <TaxForm
             formData={formData}
             onChange={handleFormChange}

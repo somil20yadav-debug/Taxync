@@ -39,8 +39,26 @@ input:focus, select:focus {
   box-shadow: 0 0 0 2px rgba(30, 77, 59, 0.25);
 }
 
-* {
-  transition: background-color 500ms ease, border-color 500ms ease;
+/* Theme badle to rang naram badle, par har cheez par transition nahi (jhatka deta hai) */
+body, header, nav, main, section, article, button, input, select, textarea {
+  transition: background-color 400ms ease, border-color 400ms ease;
+}
+
+::selection { background: rgba(217, 119, 6, 0.28); }
+
+:focus-visible {
+  outline: 2px solid #D97706;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Sleek, ultra-thin modern scrollbar */

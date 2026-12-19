@@ -1,7 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import { AnimatePresence, motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { CommandPalette } from '../CommandPalette';
+import { PageShell } from '../motion';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -10,9 +13,15 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   const mainRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+  const reduce = useReducedMotion();
+
+  // Scroll progress: patli amber line, bindu aage badhta hua
+  const { scrollYProgress } = useScroll({ container: mainRef });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
 
   useEffect(() => {
-    if (!mainRef.current || !contentRef.current) return;
+    if (reduce || !mainRef.current || !contentRef.current) return;
 
     const lenis = new Lenis({
       wrapper: mainRef.current,
@@ -37,15 +46,27 @@ export function Layout({ children }: LayoutProps) {
       cancelAnimationFrame(animationFrameId);
       lenis.destroy();
     };
-  }, []);
+  }, [reduce]);
+
+  // Page badle to upar se shuru
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [location.pathname]);
 
   return (
     <div className="relative h-[100dvh] max-h-[100dvh] flex flex-col bg-[#F5F2EB] dark:bg-[#06120C] text-slate-800 dark:text-slate-100 transition-colors duration-300 overflow-hidden">
       <Navbar />
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="pointer-events-none absolute left-0 right-0 top-0 z-40 h-[3px] origin-left bg-[#D97706]"
+      />
       <CommandPalette />
       <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
         <div ref={contentRef} className="w-full max-w-full min-h-full pb-28 md:pb-10">
-          {children}
+          <AnimatePresence mode="wait" initial={false}>
+            <PageShell key={location.pathname}>{children}</PageShell>
+          </AnimatePresence>
         </div>
       </main>
     </div>

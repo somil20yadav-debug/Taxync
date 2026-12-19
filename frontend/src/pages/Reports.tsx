@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { CurveMark } from '../components/motion';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FileDown, 
@@ -166,6 +167,7 @@ ${taxpayerId}`;
           <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mt-1">
             Export legally formatted audit dossiers for your CA, HR declaration, or personal investment ledger.
           </p>
+          <CurveMark className="mt-1 h-8 w-24" />
         </div>
 
         {timestamp && (

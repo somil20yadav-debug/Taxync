@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { CurveMark } from '../components/motion';
 import { motion } from 'framer-motion';
 import { 
   TrendingUp, 
@@ -147,6 +148,7 @@ export function Investments() {
             <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mt-0.5">
               Simulate monthly SIP accumulation or passive income Systematic Withdrawal Plans (SWP).
             </p>
+            <CurveMark className="mt-1 h-8 w-24" />
           </div>
         </div>
 
