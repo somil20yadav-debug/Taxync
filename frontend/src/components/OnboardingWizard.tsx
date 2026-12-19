@@ -362,11 +362,11 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
             </div>
 
             <div className="bg-[#1E4D3B]/10 border border-[#1E4D3B]/30 rounded-xl p-2.5 flex items-center justify-center gap-2">
-              <Zap className="h-4 w-4 text-[#173D2E] dark:text-[#1E4D3B]" />
+              <Zap className="h-4 w-4 text-[#173D2E] dark:text-[#7FC8A4]" />
               <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                 Based on your profile, we recommend:
               </span>
-              <span className="text-xs font-black text-[#173D2E] dark:text-[#1E4D3B] capitalize">
+              <span className="text-xs font-black text-[#173D2E] dark:text-[#7FC8A4] capitalize">
                 {recommendedMode.replace('-', ' ')}
               </span>
             </div>
@@ -457,7 +457,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
           transition={{ type: 'spring', damping: 25 }}
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-2xl w-full max-h-[92dvh] sm:max-h-[88vh] overflow-y-auto"
+          className="bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-2xl w-full max-h-[92dvh] sm:max-h-[88vh] overflow-y-auto"
         >
           <div className="p-4 sm:p-8">
             {/* Progress Bar */}

@@ -25,7 +25,7 @@ export function Splash() {
           onClick={dismiss}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.45 }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F5F2EB] dark:bg-[#0B1F16] cursor-pointer"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] cursor-pointer"
         >
           <motion.span
             initial={{ scale: 0, opacity: 0 }}

@@ -23,19 +23,19 @@ export const WealthCompoundingCard: React.FC<WealthCompoundingCardProps> = ({ an
   const inLakhs = (futureWealth / 100000).toFixed(1);
 
   return (
-    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-4 sm:p-6 border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-5 transition-colors duration-300">
-      <div className="flex items-center space-x-3 pb-3 border-b border-[#E7E2D7] dark:border-[#274435]">
-        <div className="p-2.5 bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] rounded-xl">
+    <div className="bg-white dark:bg-[#173A2B] rounded-2xl p-4 sm:p-6 border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm space-y-5 transition-colors duration-300">
+      <div className="flex items-center space-x-3 pb-3 border-b border-[#E7E2D7] dark:border-[#2F5D46]">
+        <div className="p-2.5 bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] rounded-xl">
           <Coins className="h-5 w-5" />
         </div>
         <div>
           <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
             <span>The Silent Wealth Gap</span>
-            <span className="px-2 py-0.5 text-[9px] font-bold bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B] rounded-full">
+            <span className="px-2 py-0.5 text-[9px] font-bold bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4] rounded-full">
               Opportunity Cost
             </span>
           </h3>
-          <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
+          <p className="text-xs text-slate-500 dark:text-[#B9CFC0]">
             What happens if you invest your annual tax savings instead of losing it?
           </p>
         </div>
@@ -66,8 +66,8 @@ export const WealthCompoundingCard: React.FC<WealthCompoundingCardProps> = ({ an
         {/* Years Slider */}
         <div className="space-y-1.5">
           <div className="flex justify-between font-semibold">
-            <span className="text-slate-600 dark:text-[#A8BCAE]">Time Horizon</span>
-            <span className="font-mono text-[#173D2E] dark:text-[#1E4D3B] font-bold">{years} Years</span>
+            <span className="text-slate-600 dark:text-[#B9CFC0]">Time Horizon</span>
+            <span className="font-mono text-[#173D2E] dark:text-[#7FC8A4] font-bold">{years} Years</span>
           </div>
           <input
             type="range"
@@ -91,8 +91,8 @@ export const WealthCompoundingCard: React.FC<WealthCompoundingCardProps> = ({ an
         {/* Expected CAGR Slider */}
         <div className="space-y-1.5">
           <div className="flex justify-between font-semibold">
-            <span className="text-slate-600 dark:text-[#A8BCAE]">Expected Annual Return (CAGR)</span>
-            <span className="font-mono text-[#1E4D3B] dark:text-[#D97706] font-bold">{rate}% (CAGR)</span>
+            <span className="text-slate-600 dark:text-[#B9CFC0]">Expected Annual Return (CAGR)</span>
+            <span className="font-mono text-[#1E4D3B] dark:text-[#F5A524] font-bold">{rate}% (CAGR)</span>
           </div>
           <input
             type="range"

@@ -131,32 +131,32 @@ export function Investments() {
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
+        className="bg-white dark:bg-[#173A2B] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
       >
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] rounded-2xl shadow-sm">
+          <div className="p-2.5 bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] rounded-2xl shadow-sm">
             <TrendingUp className="h-6 w-6" />
           </div>
           <div>
             <h1 className="font-serif text-2xl sm:text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
               <span>Investment & Wealth Engine</span>
-              <span className="px-2 py-0.5 text-[10px] font-bold bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B] border border-[#1E4D3B]/30 rounded-md">
+              <span className="px-2 py-0.5 text-[10px] font-bold bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4] border border-[#1E4D3B]/30 rounded-md">
                 Compounding Lab
               </span>
             </h1>
-            <p className="text-xs text-slate-500 dark:text-[#A8BCAE] mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mt-0.5">
               Simulate monthly SIP accumulation or passive income Systematic Withdrawal Plans (SWP).
             </p>
           </div>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-[#0B1F16] p-1 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] self-start sm:self-auto text-xs font-semibold">
+        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-[#06120C] p-1 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] self-start sm:self-auto text-xs font-semibold">
           <button
             onClick={() => setActiveTab('sip')}
             className={`px-3.5 py-1.5 rounded-xl transition-all ${
               activeTab === 'sip'
-                ? 'bg-white dark:bg-[#122A20] text-slate-900 dark:text-white shadow-sm'
+                ? 'bg-white dark:bg-[#173A2B] text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -166,7 +166,7 @@ export function Investments() {
             onClick={() => setActiveTab('swp')}
             className={`px-3.5 py-1.5 rounded-xl transition-all ${
               activeTab === 'swp'
-                ? 'bg-white dark:bg-[#122A20] text-slate-900 dark:text-white shadow-sm'
+                ? 'bg-white dark:bg-[#173A2B] text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -188,7 +188,7 @@ export function Investments() {
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-black uppercase text-[#173D2E] dark:text-[#1E4D3B]">
+                <span className="text-xs font-black uppercase text-[#173D2E] dark:text-[#7FC8A4]">
                   Live Taxync Bridge
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold border border-emerald-500/30">
@@ -224,16 +224,16 @@ export function Investments() {
       {activeTab === 'sip' && (
         <div className="space-y-6">
           {/* Main Calculator Card */}
-          <div className="bg-white dark:bg-[#122A20] p-4 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-6 transition-colors duration-300">
+          <div className="bg-white dark:bg-[#173A2B] p-4 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm space-y-6 transition-colors duration-300">
             {/* Type Selector (Monthly SIP vs Lumpsum) */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#E7E2D7] dark:border-[#274435]">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E7E2D7] dark:border-[#2F5D46]">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setInvestmentType('sip')}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                     investmentType === 'sip'
                       ? 'bg-[#1E4D3B] text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-[#0B1F16] text-slate-600 dark:text-[#A8BCAE]'
+                      : 'bg-slate-100 dark:bg-[#06120C] text-slate-600 dark:text-[#B9CFC0]'
                   }`}
                 >
                   Monthly SIP
@@ -243,14 +243,14 @@ export function Investments() {
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                     investmentType === 'lump'
                       ? 'bg-[#1E4D3B] text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-[#0B1F16] text-slate-600 dark:text-[#A8BCAE]'
+                      : 'bg-slate-100 dark:bg-[#06120C] text-slate-600 dark:text-[#B9CFC0]'
                   }`}
                 >
                   One-Time Lumpsum
                 </button>
               </div>
 
-              <span className="text-[11px] text-slate-500 dark:text-[#A8BCAE] font-medium hidden sm:inline">
+              <span className="text-[11px] text-slate-500 dark:text-[#B9CFC0] font-medium hidden sm:inline">
                 {investmentType === 'sip' ? 'Disciplined Monthly Wealth' : 'Single Investment Horizon'}
               </span>
             </div>
@@ -262,10 +262,10 @@ export function Investments() {
                 {/* Amount Input with Quick Chips */}
                 <div className="space-y-2">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-slate-700 dark:text-[#A8BCAE]">
+                    <span className="text-slate-700 dark:text-[#B9CFC0]">
                       {investmentType === 'sip' ? 'Monthly SIP Amount' : 'One-Time Lumpsum Amount'}
                     </span>
-                    <span className="font-mono text-base font-bold text-[#1E4D3B] dark:text-[#D97706]">
+                    <span className="font-mono text-base font-bold text-[#1E4D3B] dark:text-[#F5A524]">
                       ₹{(investmentType === 'sip' ? sipAmount : lumpAmount).toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -280,7 +280,7 @@ export function Investments() {
                         if (investmentType === 'sip') setSipAmount(val);
                         else setLumpAmount(val);
                       }}
-                      className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#1E4D3B]"
+                      className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#1E4D3B]"
                     />
                   </div>
 
@@ -294,7 +294,7 @@ export function Investments() {
                           if (investmentType === 'sip') setSipAmount(chip);
                           else setLumpAmount(chip);
                         }}
-                        className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 dark:bg-[#0B1F16] text-slate-600 dark:text-[#A8BCAE] hover:text-[#1E4D3B] border border-[#E7E2D7] dark:border-[#274435] transition-all"
+                        className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 dark:bg-[#06120C] text-slate-600 dark:text-[#B9CFC0] hover:text-[#1E4D3B] border border-[#E7E2D7] dark:border-[#2F5D46] transition-all"
                       >
                         {chip >= 100000 ? `₹${chip / 100000} Lakh` : `₹${chip.toLocaleString('en-IN')}`}
                       </button>
@@ -305,7 +305,7 @@ export function Investments() {
                 {/* Years Slider */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-slate-700 dark:text-[#A8BCAE]">Time Horizon</span>
+                    <span className="text-slate-700 dark:text-[#B9CFC0]">Time Horizon</span>
                     <span className="font-mono text-slate-900 dark:text-white font-bold">{years} Years</span>
                   </div>
                   <input
@@ -331,8 +331,8 @@ export function Investments() {
                 {/* CAGR Expected Return Slider + Presets */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-slate-700 dark:text-[#A8BCAE]">Expected Annual Return (CAGR)</span>
-                    <span className="font-mono text-[#1E4D3B] dark:text-[#D97706] font-bold">{returnRate}%</span>
+                    <span className="text-slate-700 dark:text-[#B9CFC0]">Expected Annual Return (CAGR)</span>
+                    <span className="font-mono text-[#1E4D3B] dark:text-[#F5A524] font-bold">{returnRate}%</span>
                   </div>
                   <input
                     type="range"
@@ -362,8 +362,8 @@ export function Investments() {
                           onClick={() => setReturnRate(p.rate)}
                           className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all flex items-center gap-1 ${
                             returnRate === p.rate
-                              ? 'bg-[#D97706]/20 text-[#1E4D3B] dark:text-[#D97706] border border-[#D97706]/40'
-                              : 'bg-slate-100 dark:bg-[#0B1F16] text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                              ? 'bg-[#D97706]/20 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/40'
+                              : 'bg-slate-100 dark:bg-[#06120C] text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                           }`}
                         >
                           <IconComp className="h-3 w-3" />
@@ -450,17 +450,17 @@ export function Investments() {
                 amount: Math.round(investmentType === 'sip' ? sipAmount * ((Math.pow(1 + monthlyRate, 300) - 1) / monthlyRate) * (1 + monthlyRate) : lumpAmount * Math.pow(1 + returnRate / 100, 25)),
               },
             ].map((m, idx) => (
-              <div key={idx} className="bg-white dark:bg-[#122A20] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-2">
+              <div key={idx} className="bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 dark:text-[#A8BCAE]">{m.period}</span>
-                  <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B]">
+                  <span className="text-xs font-bold text-slate-500 dark:text-[#B9CFC0]">{m.period}</span>
+                  <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4]">
                     {m.badge}
                   </span>
                 </div>
-                <div className="text-xl font-black font-mono text-[#1E4D3B] dark:text-[#D97706]">
+                <div className="text-xl font-black font-mono text-[#1E4D3B] dark:text-[#F5A524]">
                   ₹{(m.amount >= 10000000 ? (m.amount / 10000000).toFixed(2) + ' Cr' : (m.amount / 100000).toFixed(1) + ' L')}
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-[#A8BCAE]">{m.title}</p>
+                <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0]">{m.title}</p>
               </div>
             ))}
           </div>
@@ -469,12 +469,12 @@ export function Investments() {
 
       {/* TAB 2: SWP (SYSTEMATIC WITHDRAWAL PLAN) */}
       {activeTab === 'swp' && (
-        <div className="bg-white dark:bg-[#122A20] p-4 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-6 transition-colors duration-300">
-          <div className="space-y-1 pb-4 border-b border-[#E7E2D7] dark:border-[#274435]">
+        <div className="bg-white dark:bg-[#173A2B] p-4 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm space-y-6 transition-colors duration-300">
+          <div className="space-y-1 pb-4 border-b border-[#E7E2D7] dark:border-[#2F5D46]">
             <h3 className="font-bold text-slate-900 dark:text-white text-base">
               Systematic Withdrawal Plan (SWP) Simulator
             </h3>
-            <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
+            <p className="text-xs text-slate-500 dark:text-[#B9CFC0]">
               Simulate regular monthly payouts from your corpus while your remaining balance continues compounding.
             </p>
           </div>
@@ -485,8 +485,8 @@ export function Investments() {
               {/* Total Corpus */}
               <div className="space-y-1.5">
                 <div className="flex justify-between font-semibold">
-                  <span className="text-slate-700 dark:text-[#A8BCAE]">Total Initial Corpus</span>
-                  <span className="font-mono text-[#1E4D3B] dark:text-[#D97706] font-bold">
+                  <span className="text-slate-700 dark:text-[#B9CFC0]">Total Initial Corpus</span>
+                  <span className="font-mono text-[#1E4D3B] dark:text-[#F5A524] font-bold">
                     ₹{(initialCorpus / 10000000).toFixed(2)} Crores
                   </span>
                 </div>
@@ -494,15 +494,15 @@ export function Investments() {
                   type="number"
                   value={initialCorpus}
                   onChange={(e) => setInitialCorpus(Math.max(0, Number(e.target.value)))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#1E4D3B]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#1E4D3B]"
                 />
               </div>
 
               {/* Monthly Withdrawal Desired */}
               <div className="space-y-1.5">
                 <div className="flex justify-between font-semibold">
-                  <span className="text-slate-700 dark:text-[#A8BCAE]">Desired Monthly Payout (Pension)</span>
-                  <span className="font-mono text-[#173D2E] dark:text-[#1E4D3B] font-bold">
+                  <span className="text-slate-700 dark:text-[#B9CFC0]">Desired Monthly Payout (Pension)</span>
+                  <span className="font-mono text-[#173D2E] dark:text-[#7FC8A4] font-bold">
                     ₹{monthlyWithdrawal.toLocaleString('en-IN')}/mo
                   </span>
                 </div>
@@ -510,14 +510,14 @@ export function Investments() {
                   type="number"
                   value={monthlyWithdrawal}
                   onChange={(e) => setMonthlyWithdrawal(Math.max(0, Number(e.target.value)))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#1E4D3B]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#1E4D3B]"
                 />
               </div>
 
               {/* Portfolio Growth Rate Slider */}
               <div className="space-y-1.5">
                 <div className="flex justify-between font-semibold">
-                  <span className="text-slate-700 dark:text-[#A8BCAE]">Conservative Hybrid Growth Rate</span>
+                  <span className="text-slate-700 dark:text-[#B9CFC0]">Conservative Hybrid Growth Rate</span>
                   <span className="font-mono text-slate-900 dark:text-white font-bold">{swpGrowthRate}%</span>
                 </div>
                 <input
@@ -527,7 +527,7 @@ export function Investments() {
                   step="0.5"
                   value={swpGrowthRate}
                   onChange={(e) => setSwpGrowthRate(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-100 dark:bg-[#0B1F16] rounded-lg appearance-none cursor-pointer accent-[#1E4D3B]"
+                  className="w-full h-2 bg-slate-100 dark:bg-[#06120C] rounded-lg appearance-none cursor-pointer accent-[#1E4D3B]"
                 />
                 <div className="flex justify-between text-[10px] text-slate-400 font-mono">
                   <span>6% (Debt Heavy)</span>

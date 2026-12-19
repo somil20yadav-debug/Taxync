@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { Navbar } from './Navbar';
 import { CommandPalette } from '../CommandPalette';
-import { CoinRain } from '../CoinRain';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -41,8 +40,7 @@ export function Layout({ children }: LayoutProps) {
   }, []);
 
   return (
-    <div className="relative h-[100dvh] max-h-[100dvh] flex flex-col bg-[#F5F2EB] dark:bg-[#0B1F16] text-slate-800 dark:text-slate-100 transition-colors duration-300 overflow-hidden">
-      <CoinRain />
+    <div className="relative h-[100dvh] max-h-[100dvh] flex flex-col bg-[#F5F2EB] dark:bg-[#06120C] text-slate-800 dark:text-slate-100 transition-colors duration-300 overflow-hidden">
       <Navbar />
       <CommandPalette />
       <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">

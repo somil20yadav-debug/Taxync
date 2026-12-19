@@ -293,10 +293,10 @@ export const CommandPalette: React.FC = () => {
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden flex flex-col max-h-[75vh]"
+          className="bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden flex flex-col max-h-[75vh]"
         >
           {/* Search Header */}
-          <div className="p-4 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center gap-3">
+          <div className="p-4 border-b border-[#E7E2D7] dark:border-[#2F5D46] flex items-center gap-3">
             <Search className="h-5 w-5 text-slate-400 shrink-0" />
             <input
               ref={inputRef}
@@ -318,7 +318,7 @@ export const CommandPalette: React.FC = () => {
                 <X className="h-4 w-4" />
               </button>
             )}
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1C3529] border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-500 dark:text-slate-400 shadow-xs">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1E4A37] border border-slate-200 dark:border-[#2F5D46] text-[10px] font-mono text-slate-500 dark:text-[#B9CFC0] shadow-xs">
               ESC
             </kbd>
           </div>
@@ -330,7 +330,7 @@ export const CommandPalette: React.FC = () => {
             className="overflow-y-auto flex-1 p-2 space-y-1"
           >
             {filteredItems.length === 0 ? (
-              <div className="p-4 sm:p-8 text-center text-slate-500 dark:text-[#A8BCAE] text-sm">
+              <div className="p-4 sm:p-8 text-center text-slate-500 dark:text-[#B9CFC0] text-sm">
                 No matching results found for "{query}".
               </div>
             ) : (
@@ -353,7 +353,7 @@ export const CommandPalette: React.FC = () => {
                         className={`p-2 rounded-xl shrink-0 ${
                           isSelected
                             ? 'bg-[#1E4D3B] text-white shadow-sm'
-                            : 'bg-slate-100 dark:bg-[#183327] text-slate-500 dark:text-slate-400'
+                            : 'bg-slate-100 dark:bg-[#1E4A37] text-slate-500 dark:text-[#B9CFC0]'
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -363,11 +363,11 @@ export const CommandPalette: React.FC = () => {
                           <span className="text-xs font-bold truncate">
                             {item.title}
                           </span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#1C3529] text-slate-500 dark:text-slate-400 font-medium">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#1E4A37] text-slate-500 dark:text-[#B9CFC0] font-medium">
                             {item.category}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-[#A8BCAE] truncate">
+                        <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] truncate">
                           {item.subtitle}
                         </p>
                       </div>
@@ -375,7 +375,7 @@ export const CommandPalette: React.FC = () => {
 
                     <div className="flex items-center gap-1.5 shrink-0 pl-2">
                       {isSelected && (
-                        <div className="flex items-center text-[10px] text-[#173D2E] dark:text-[#1E4D3B] font-semibold gap-1">
+                        <div className="flex items-center text-[10px] text-[#173D2E] dark:text-[#7FC8A4] font-semibold gap-1">
                           <span>Select</span>
                           <CornerDownLeft className="h-3 w-3" />
                         </div>
@@ -388,19 +388,19 @@ export const CommandPalette: React.FC = () => {
           </div>
 
           {/* Footer Shortcuts */}
-          <div className="p-2.5 px-4 bg-slate-50 dark:bg-[#0E241A] border-t border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="p-2.5 px-4 bg-slate-50 dark:bg-[#0D2419] border-t border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between text-[11px] text-slate-500 dark:text-[#B9CFC0]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="px-1 bg-white dark:bg-[#183327] rounded border border-slate-300 dark:border-slate-700 font-mono text-[9px]">↑</kbd>
-                <kbd className="px-1 bg-white dark:bg-[#183327] rounded border border-slate-300 dark:border-slate-700 font-mono text-[9px]">↓</kbd>
+                <kbd className="px-1 bg-white dark:bg-[#1E4A37] rounded border border-slate-300 dark:border-[#2F5D46] font-mono text-[9px]">↑</kbd>
+                <kbd className="px-1 bg-white dark:bg-[#1E4A37] rounded border border-slate-300 dark:border-[#2F5D46] font-mono text-[9px]">↓</kbd>
                 <span>Navigate</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 bg-white dark:bg-[#183327] rounded border border-slate-300 dark:border-slate-700 font-mono text-[9px]">↵</kbd>
+                <kbd className="px-1.5 bg-white dark:bg-[#1E4A37] rounded border border-slate-300 dark:border-[#2F5D46] font-mono text-[9px]">↵</kbd>
                 <span>Open</span>
               </span>
             </div>
-            <span className="font-semibold text-[#1E4D3B] dark:text-[#D97706]">
+            <span className="font-semibold text-[#1E4D3B] dark:text-[#F5A524]">
               Taxync Quick Command
             </span>
           </div>

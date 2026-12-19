@@ -20,7 +20,7 @@ function App() {
     <ThemeProvider>
       <Splash />
       <Router>
-        <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#F5F2EB] dark:bg-[#0B1F16] text-slate-500">Loading Taxync...</div>}>
+        <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] text-slate-500">Loading Taxync...</div>}>
           <TooltipProvider>
             <Routes>
               <Route path="/login" element={<Login />} />

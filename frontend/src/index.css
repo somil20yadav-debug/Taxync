@@ -67,3 +67,19 @@ input:focus, select:focus {
 
 /* Serif headlines ke liye halka optical sizing */
 .font-serif { font-optical-sizing: auto; }
+
+/* Dark mode: inputs, placeholder, select saaf padhe jayein */
+.dark input, .dark select, .dark textarea {
+  color-scheme: dark;
+}
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #93AC9B;
+  opacity: 1;
+}
+.dark select option {
+  background-color: #173A2B;
+  color: #F5F2EB;
+}
+.dark input:focus, .dark select:focus {
+  box-shadow: 0 0 0 2px rgba(245, 165, 36, 0.45);
+}

@@ -75,7 +75,7 @@ export function ModeSelector({ selectedMode, onModeChange, income = 0, showTitle
               className={`relative cursor-pointer rounded-2xl border-2 p-4 transition-all duration-200 ${
                 isSelected
                   ? 'border-[#1E4D3B] bg-[#1E4D3B]/10 dark:bg-[#1E4D3B]/20 shadow-md ring-1 ring-[#1E4D3B]'
-                  : 'border-[#E7E2D7] dark:border-[#274435] bg-white dark:bg-[#122A20] hover:border-[#1E4D3B]/50'
+                  : 'border-[#E7E2D7] dark:border-[#2F5D46] bg-white dark:bg-[#173A2B] hover:border-[#1E4D3B]/50'
               }`}
             >
               {mode.recommended && (
@@ -98,7 +98,7 @@ export function ModeSelector({ selectedMode, onModeChange, income = 0, showTitle
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
                     {mode.title}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-[#A8BCAE] line-clamp-2">
+                  <p className="text-xs text-slate-500 dark:text-[#B9CFC0] line-clamp-2">
                     {mode.description}
                   </p>
                 </div>

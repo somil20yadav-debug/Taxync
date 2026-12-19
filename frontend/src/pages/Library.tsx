@@ -324,17 +324,17 @@ export function Library() {
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300"
+        className="bg-white dark:bg-[#173A2B] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300"
       >
         <div className="flex items-center gap-3 mb-2">
-          <div className="p-2.5 bg-[#1E4D3B]/10 text-[#173D2E] dark:text-[#1E4D3B] rounded-xl shadow-sm">
+          <div className="p-2.5 bg-[#1E4D3B]/10 text-[#173D2E] dark:text-[#7FC8A4] rounded-xl shadow-sm">
             <BookMarked className="h-6 w-6" />
           </div>
           <div>
             <h1 className="font-serif text-[22px] leading-snug sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
               <span>Comprehensive Tax & Capital Gains Library</span>
             </h1>
-            <p className="text-xs text-slate-500 dark:text-[#A8BCAE] mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mt-0.5">
               Authoritative, plain-English breakdown of all Indian Income Tax exemptions, legal limits, and practical calculation examples.
             </p>
           </div>
@@ -349,7 +349,7 @@ export function Library() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by section or keyword (e.g. 112A, 80C, HRA, NPS, Gratuity, 80D)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-xs text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B] transition-all font-medium"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-xs text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B] transition-all font-medium"
             />
           </div>
 
@@ -362,7 +362,7 @@ export function Library() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all active:scale-95 ${
                   selectedCategory === cat
                     ? 'bg-[#173D2E] dark:bg-[#1E4D3B] text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-[#0B1F16] text-slate-600 dark:text-[#A8BCAE] hover:text-slate-900 dark:hover:text-white border border-transparent dark:border-[#274435]'
+                    : 'bg-slate-100 dark:bg-[#06120C] text-slate-600 dark:text-[#B9CFC0] hover:text-slate-900 dark:hover:text-white border border-transparent dark:border-[#2F5D46]'
                 }`}
               >
                 {cat}
@@ -373,7 +373,7 @@ export function Library() {
       </motion.div>
 
       {/* Results Count */}
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500 dark:text-[#A8BCAE] px-1">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500 dark:text-[#B9CFC0] px-1">
         <span>Showing <strong>{filteredLaws.length}</strong> tax laws & allowances</span>
         <span>Click <strong>ℹ️ Practical Example</strong> for case studies</span>
       </div>
@@ -385,19 +385,19 @@ export function Library() {
           return (
             <div
               key={item.id}
-              className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#1E4D3B]/50 transition-colors duration-200 space-y-4"
+              className="bg-white dark:bg-[#173A2B] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm flex flex-col justify-between hover:border-[#1E4D3B]/50 transition-colors duration-200 space-y-4"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-black bg-slate-100 dark:bg-[#0B1F16] text-[#173D2E] dark:text-[#1E4D3B] font-mono border border-[#E7E2D7] dark:border-[#274435]">
+                  <span className="px-2.5 py-1 rounded-lg text-xs font-black bg-slate-100 dark:bg-[#06120C] text-[#173D2E] dark:text-[#7FC8A4] font-mono border border-[#E7E2D7] dark:border-[#2F5D46]">
                     {item.section}
                   </span>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                     item.appliesTo === 'Both Regimes'
-                      ? 'bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] border border-[#D97706]/30'
+                      ? 'bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30'
                       : item.appliesTo === 'New Regime Only'
                       ? 'bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-800'
-                      : 'bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B] border border-[#1E4D3B]/30'
+                      : 'bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4] border border-[#1E4D3B]/30'
                   }`}>
                     {item.appliesTo}
                   </span>
@@ -407,7 +407,7 @@ export function Library() {
                   {item.title}
                 </h3>
 
-                <p className="text-xs text-slate-600 dark:text-[#A8BCAE] mt-2.5 leading-relaxed font-normal">
+                <p className="text-xs text-slate-600 dark:text-[#B9CFC0] mt-2.5 leading-relaxed font-normal">
                   {item.humanExplanation}
                 </p>
 
@@ -416,7 +416,7 @@ export function Library() {
                   <button
                     type="button"
                     onClick={() => toggleExample(item.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#FAF8F5] dark:bg-[#0B1F16] text-[#173D2E] dark:text-[#1E4D3B] border border-[#E7E2D7] dark:border-[#274435] hover:border-[#1E4D3B] transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#FAF8F5] dark:bg-[#06120C] text-[#173D2E] dark:text-[#7FC8A4] border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#1E4D3B] transition-all"
                   >
                     <Info className="h-3.5 w-3.5" />
                     <span>{isExpanded ? 'Hide Practical Case Study' : 'Show Practical Case Study'}</span>
@@ -433,7 +433,7 @@ export function Library() {
                         className="overflow-hidden mt-2"
                       >
                         <div className="p-3.5 rounded-xl bg-[#D97706]/5 border border-[#D97706]/25 text-xs text-slate-800 dark:text-slate-200 space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-[#1E4D3B] dark:text-[#D97706] flex items-center gap-1.5 tracking-wider">
+                          <span className="text-[10px] uppercase font-bold text-[#1E4D3B] dark:text-[#F5A524] flex items-center gap-1.5 tracking-wider">
                             <Lightbulb className="h-3 w-3" />
                             <span>Real-World Numerical Example</span>
                           </span>
@@ -448,14 +448,14 @@ export function Library() {
               </div>
 
               {/* Stats Footer */}
-              <div className="pt-3.5 border-t border-slate-100 dark:border-[#274435] flex items-center justify-between text-xs">
+              <div className="pt-3.5 border-t border-slate-100 dark:border-[#2F5D46] flex items-center justify-between text-xs">
                 <div>
                   <div className="text-[10px] text-slate-400 uppercase font-semibold">Statutory Limit</div>
                   <div className="font-bold text-slate-900 dark:text-white font-mono">{item.maxLimit}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[10px] text-[#1E4D3B] dark:text-[#D97706] uppercase font-semibold">Max Relief</div>
-                  <div className="font-bold text-[#1E4D3B] dark:text-[#D97706] font-mono">{item.maxTaxSaved}</div>
+                  <div className="text-[10px] text-[#1E4D3B] dark:text-[#F5A524] uppercase font-semibold">Max Relief</div>
+                  <div className="font-bold text-[#1E4D3B] dark:text-[#F5A524] font-mono">{item.maxTaxSaved}</div>
                 </div>
               </div>
             </div>

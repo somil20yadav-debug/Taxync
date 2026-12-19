@@ -83,7 +83,7 @@ export function Signup() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F5F2EB] dark:bg-[#0B1F16] text-slate-800 dark:text-slate-100 flex items-center justify-center p-4 sm:p-6 overflow-hidden transition-colors duration-300">
+    <div className="relative min-h-screen bg-[#F5F2EB] dark:bg-[#06120C] text-slate-800 dark:text-slate-100 flex items-center justify-center p-4 sm:p-6 overflow-hidden transition-colors duration-300">
       {/* 1. Animated Ambient Glowing Background Orbs */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
@@ -112,7 +112,7 @@ export function Signup() {
         <button
           onClick={toggleTheme}
           aria-label="Toggle theme"
-          className="p-2.5 rounded-xl bg-white/80 dark:bg-[#122A20]/80 backdrop-blur-md border border-[#E7E2D7] dark:border-[#274435] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm active:scale-95"
+          className="p-2.5 rounded-xl bg-white/80 dark:bg-[#173A2B]/80 backdrop-blur-md border border-[#E7E2D7] dark:border-[#2F5D46] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm active:scale-95"
         >
           {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
         </button>
@@ -139,7 +139,7 @@ export function Signup() {
             </h1>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-[#A8BCAE] max-w-xs mx-auto">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-[#B9CFC0] max-w-xs mx-auto">
             Get instant access to {appName}'s real-time tax optimizer & wealth calculator
           </p>
         </motion.div>
@@ -149,7 +149,7 @@ export function Signup() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.5 }}
-          className="bg-white/90 dark:bg-[#122A20]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#274435] p-5 sm:p-8"
+          className="bg-white/90 dark:bg-[#173A2B]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#2F5D46] p-5 sm:p-8"
         >
           <form onSubmit={handleSignup} className="space-y-4">
             {/* Full Name */}
@@ -167,7 +167,7 @@ export function Signup() {
                   onChange={(e) => handleInputChange('name', e.target.value)}
                   required
                   placeholder="Rahul Sharma"
-                  className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
+                  className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#06120C]/70 border border-[#E7E2D7] dark:border-[#2F5D46] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
                 />
               </div>
             </div>
@@ -187,7 +187,7 @@ export function Signup() {
                   onChange={(e) => handleInputChange('email', e.target.value)}
                   required
                   placeholder="rahul@company.com"
-                  className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
+                  className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#06120C]/70 border border-[#E7E2D7] dark:border-[#2F5D46] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
                 />
               </div>
             </div>
@@ -207,7 +207,7 @@ export function Signup() {
                   onChange={(e) => handleInputChange('password', e.target.value)}
                   required
                   placeholder="At least 6 characters"
-                  className="w-full pl-10 pr-11 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
+                  className="w-full pl-10 pr-11 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#06120C]/70 border border-[#E7E2D7] dark:border-[#2F5D46] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
                 />
                 <button
                   type="button"
@@ -234,7 +234,7 @@ export function Signup() {
                   onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
                   required
                   placeholder="Re-enter your password"
-                  className="w-full pl-10 pr-11 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
+                  className="w-full pl-10 pr-11 py-3 text-xs sm:text-sm bg-slate-50/70 dark:bg-[#06120C]/70 border border-[#E7E2D7] dark:border-[#2F5D46] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
                 />
                 <button
                   type="button"
@@ -280,10 +280,10 @@ export function Signup() {
           </form>
 
           {/* Login Link */}
-          <div className="mt-6 text-center pt-4 border-t border-[#E7E2D7] dark:border-[#274435]">
-            <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
+          <div className="mt-6 text-center pt-4 border-t border-[#E7E2D7] dark:border-[#2F5D46]">
+            <p className="text-xs text-slate-500 dark:text-[#B9CFC0]">
               Already have an account?{' '}
-              <Link to="/login" className="text-[#173D2E] dark:text-[#1E4D3B] hover:underline font-bold">
+              <Link to="/login" className="text-[#173D2E] dark:text-[#7FC8A4] hover:underline font-bold">
                 Sign in here
               </Link>
             </p>
@@ -305,7 +305,7 @@ export function Signup() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.8, opacity: 0 }}
               transition={{ type: 'spring', damping: 20 }}
-              className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-3xl p-4 sm:p-8 max-w-sm w-full text-center shadow-2xl relative overflow-hidden"
+              className="bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] rounded-3xl p-4 sm:p-8 max-w-sm w-full text-center shadow-2xl relative overflow-hidden"
             >
               <div className="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
                 <motion.div
@@ -322,11 +322,11 @@ export function Signup() {
               <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1">
                 Account Created!
               </h3>
-              <p className="text-xs text-slate-500 dark:text-[#A8BCAE] mb-4">
+              <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mb-4">
                 Setting up your personalized dashboard...
               </p>
 
-              <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-slate-100 dark:bg-[#1E4A37] h-1.5 rounded-full overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: '100%' }}

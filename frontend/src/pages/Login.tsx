@@ -77,7 +77,9 @@ export function Login() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F5F2EB] dark:bg-[#0B1F16] text-slate-800 dark:text-slate-100 flex items-center justify-center p-4 sm:p-6 overflow-hidden transition-colors duration-300">
+    <div className="relative min-h-screen bg-[#F5F2EB] dark:bg-[#06120C] text-slate-800 dark:text-slate-100 flex items-center justify-center p-4 sm:p-6 overflow-hidden transition-colors duration-300">
+      {/* Sikke sirf login page par — andar ke pages par nahi */}
+      <CoinRain />
       {/* Halka dot grid, koi glow nahi */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(#1E4D3B_1px,transparent_1px)] [background-size:26px_26px] opacity-10 dark:opacity-15" />
 
@@ -86,7 +88,7 @@ export function Login() {
         <button
           onClick={toggleTheme}
           aria-label="Toggle theme"
-          className="p-2.5 rounded-xl bg-white/80 dark:bg-[#122A20]/80 backdrop-blur-md border border-[#E7E2D7] dark:border-[#274435] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm active:scale-95"
+          className="p-2.5 rounded-xl bg-white/80 dark:bg-[#173A2B]/80 backdrop-blur-md border border-[#E7E2D7] dark:border-[#2F5D46] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm active:scale-95"
         >
           {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
         </button>
@@ -104,16 +106,16 @@ export function Login() {
           <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">
             Your tax, finally clear.
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-slate-500 dark:text-[#A8BCAE] max-w-xs mx-auto">
+          <p className="mt-3 text-base sm:text-lg text-slate-500 dark:text-[#B9CFC0] max-w-xs mx-auto">
             Old vs New regime, decided in seconds — FY 2025–26 ready.
           </p>
 
           {/* Micro Feature Pills */}
           <div className="flex items-center justify-center gap-2 mt-3 flex-wrap">
-            <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-[#122A20]/70 border border-[#E7E2D7] dark:border-[#274435] text-slate-600 dark:text-[#A8BCAE] shadow-xs">
+            <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-[#173A2B]/70 border border-[#E7E2D7] dark:border-[#2F5D46] text-slate-600 dark:text-[#B9CFC0] shadow-xs">
               <ShieldCheck className="h-3 w-3 text-[#D97706]" /> Section 87A: ₹12L Zero-Tax
             </span>
-            <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-[#122A20]/70 border border-[#E7E2D7] dark:border-[#274435] text-slate-600 dark:text-[#A8BCAE] shadow-xs">
+            <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-[#173A2B]/70 border border-[#E7E2D7] dark:border-[#2F5D46] text-slate-600 dark:text-[#B9CFC0] shadow-xs">
               <TrendingUp className="h-3 w-3 text-[#1E4D3B]" /> SIP & SWP Lab
             </span>
           </div>
@@ -124,7 +126,7 @@ export function Login() {
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
-          className="bg-white/90 dark:bg-[#122A20]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#274435] p-5 sm:p-8"
+          className="bg-white/90 dark:bg-[#173A2B]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#2F5D46] p-5 sm:p-8"
         >
           {/* Quick Demo Login Action */}
           <div className="mb-6">
@@ -134,9 +136,9 @@ export function Login() {
               disabled={isLoading}
               className="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-[#1E4D3B]/15 via-[#D97706]/15 to-[#1E4D3B]/15 hover:from-[#1E4D3B]/25 hover:to-[#D97706]/25 border border-[#1E4D3B]/30 text-slate-900 dark:text-white font-bold text-base flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.98] group"
             >
-              <Zap className="h-4 w-4 text-[#173D2E] dark:text-[#1E4D3B] group-hover:scale-110 transition-transform" />
+              <Zap className="h-4 w-4 text-[#173D2E] dark:text-[#7FC8A4] group-hover:scale-110 transition-transform" />
               <span>Continue with Google</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#D97706]/15 text-[#B45309] dark:text-[#D97706]">
+              <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#D97706]/15 text-[#B45309] dark:text-[#F5A524]">
                 Soon
               </span>
             </button>
@@ -149,8 +151,8 @@ export function Login() {
               Try Demo — bina login ke dekho
             </button>
             <div className="relative my-5 flex items-center justify-center">
-              <div className="border-t border-[#E7E2D7] dark:border-[#274435] w-full" />
-              <span className="bg-white dark:bg-[#122A20] px-3 text-[10px] uppercase font-bold text-slate-400 absolute">
+              <div className="border-t border-[#E7E2D7] dark:border-[#2F5D46] w-full" />
+              <span className="bg-white dark:bg-[#173A2B] px-3 text-[10px] uppercase font-bold text-slate-400 absolute">
                 or sign in with email
               </span>
             </div>
@@ -172,7 +174,7 @@ export function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="name@company.com"
-                  className="w-full pl-11 pr-4 py-4 text-base bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
+                  className="w-full pl-11 pr-4 py-4 text-base bg-slate-50/70 dark:bg-[#06120C]/70 border border-[#E7E2D7] dark:border-[#2F5D46] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
                 />
               </div>
             </div>
@@ -189,7 +191,7 @@ export function Login() {
                     setEmail('demo@taxync.com');
                     setPassword('demo123');
                   }}
-                  className="text-[11px] font-semibold text-[#173D2E] dark:text-[#1E4D3B] hover:underline"
+                  className="text-[11px] font-semibold text-[#173D2E] dark:text-[#7FC8A4] hover:underline"
                 >
                   Fill demo credentials
                 </button>
@@ -204,7 +206,7 @@ export function Login() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="••••••••"
-                  className="w-full pl-11 pr-11 py-4 text-base bg-slate-50/70 dark:bg-[#0B1F16]/70 border border-[#E7E2D7] dark:border-[#274435] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
+                  className="w-full pl-11 pr-11 py-4 text-base bg-slate-50/70 dark:bg-[#06120C]/70 border border-[#E7E2D7] dark:border-[#2F5D46] rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E4D3B]/30 focus:border-[#1E4D3B] transition-all"
                 />
                 <button
                   type="button"
@@ -250,10 +252,10 @@ export function Login() {
           </form>
 
           {/* Sign Up Link */}
-          <div className="mt-6 text-center pt-4 border-t border-[#E7E2D7] dark:border-[#274435]">
-            <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
+          <div className="mt-6 text-center pt-4 border-t border-[#E7E2D7] dark:border-[#2F5D46]">
+            <p className="text-xs text-slate-500 dark:text-[#B9CFC0]">
               Don't have an account?{' '}
-              <Link to="/signup" className="text-[#173D2E] dark:text-[#1E4D3B] hover:underline font-bold">
+              <Link to="/signup" className="text-[#173D2E] dark:text-[#7FC8A4] hover:underline font-bold">
                 Create free account
               </Link>
             </p>
@@ -261,8 +263,8 @@ export function Login() {
         </motion.div>
 
         {/* Bottom Trust & Compliance Note */}
-        <div className="text-center mt-6 text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#1E4D3B] dark:text-[#D97706]" />
+        <div className="text-center mt-6 text-[11px] text-slate-400 dark:text-[#93AC9B] flex items-center justify-center gap-1.5">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#1E4D3B] dark:text-[#F5A524]" />
           <span>Client-side private calculation • Zero salary data transmitted externally</span>
         </div>
       </div>
@@ -277,7 +279,6 @@ export function Login() {
             transition={{ duration: 1.7, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1E4D3B] p-4"
           >
-            <CoinRain />
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: [0, 2.6, 1] }}

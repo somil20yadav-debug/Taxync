@@ -7,15 +7,15 @@ export default {
       colors: {
         fintech: {
           bg: {
-            dark: '#0B1F16',
+            dark: '#06120C',
             light: '#F5F2EB', // Warm Linen
           },
           card: {
-            dark: '#122A20',
+            dark: '#173A2B',
             light: '#FFFFFF',
           },
           border: {
-            dark: '#274435',
+            dark: '#2F5D46',
             light: '#E7E2D7', // Warm border
           },
           brand: {
