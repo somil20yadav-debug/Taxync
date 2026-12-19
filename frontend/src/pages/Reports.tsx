@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { CurveMark } from '../components/motion';
-import { motion, AnimatePresence } from 'framer-motion';
+import { CurveMark, LivingCurve, MiniBars, ProgressRing, EASE } from '../components/motion';
+import { AnimatedCounter } from '../components/AnimatedCounter';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
   FileDown, 
   FileSpreadsheet, 
@@ -16,6 +17,7 @@ import {
 import { exportPDF, exportExcel, createShareableLink, CalculationData } from '../api';
 
 export function Reports() {
+  const reduce = useReducedMotion();
   const [calculationData, setCalculationData] = useState<CalculationData | null>(null);
   const [isExportingPDF, setIsExportingPDF] = useState(false);
   const [isExportingExcel, setIsExportingExcel] = useState(false);
@@ -141,6 +143,10 @@ ${taxpayerId}`;
     setTimeout(() => setCopiedHR(false), 2500);
   };
 
+  // March 31 tak asli din — stale number nahi (Dashboard wala hi hisaab)
+  const march31 = (() => { const now = new Date(); const y = now.getFullYear(); const target = new Date(y, 2, 31); if (now > target) target.setFullYear(y + 1); return target; })();
+  const daysToMarch31 = Math.max(0, Math.ceil((march31.getTime() - Date.now()) / 86400000));
+
   const timestamp = calculationData?.timestamp ? new Date(calculationData.timestamp).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
@@ -150,159 +156,174 @@ ${taxpayerId}`;
   }) : null;
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
+    <div className="mx-auto w-full max-w-6xl overflow-x-clip px-4 pb-10 pt-6 sm:px-8 sm:pt-10">
+      {/* Header — khula, bada, zinda (Library/Dashboard wali family) */}
+      <motion.header
+        initial={{ opacity: 0, y: reduce ? 0 : 28 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.95, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#173A2B] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm"
+        transition={{ duration: reduce ? 0.2 : 1.0, delay: 0.08, ease: EASE }}
+        style={{ willChange: 'transform, opacity' }}
       >
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">Tax Dossier & Export Center</h1>
-            <span className="px-2 py-0.5 text-xs font-semibold bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] rounded-md border border-[#D97706]/30">
-              FY 2025-26
-            </span>
-          </div>
-          <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mt-1">
-            Export legally formatted audit dossiers for your CA, HR declaration, or personal investment ledger.
-          </p>
-          <CurveMark className="mt-1 h-8 w-24" />
+        <div className="flex items-end justify-between gap-4">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D97706]">Taxync Reports</p>
+          <CurveMark className="h-9 w-24 shrink-0 sm:h-11 sm:w-32" />
         </div>
-
-        {timestamp && (
-          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#B9CFC0] self-start sm:self-auto bg-[#FAF8F5] dark:bg-[#06120C] px-3 py-1.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46]">
-            <Clock className="h-3.5 w-3.5 text-slate-400" />
-            <span>Last Calculated: {timestamp}</span>
+        <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="font-serif text-4xl font-semibold leading-[1.05] text-[#1E4D3B] dark:text-[#F5F2EB] sm:text-6xl">
+              Your dossier, ready<span className="text-[#D97706]">.</span>
+            </h1>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-[#B9CFC0]">
+              Tax Dossier &amp; Export Center — legally formatted audit dossiers for your CA, HR declaration, or personal investment ledger.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="rounded-full border border-[#D97706]/30 bg-[#D97706]/15 px-3 py-1 text-xs font-bold text-[#1E4D3B] dark:text-[#F5A524]">FY 2025-26</span>
+              {timestamp && (
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#E7E2D7] bg-white px-3 py-1 text-xs text-slate-500 dark:border-[#2F5D46] dark:bg-[#173A2B] dark:text-[#B9CFC0]">
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  Last Calculated: {timestamp}
+                </span>
+              )}
+            </div>
           </div>
-        )}
-      </motion.div>
+          <ProgressRing fraction={daysToMarch31 / 365} size={72}>
+            <span className="leading-none">
+              <span className="block font-mono text-base font-black text-[#1E4D3B] dark:text-[#F5A524]">{daysToMarch31}</span>
+              <span className="block text-[8px] font-bold uppercase tracking-wide text-slate-400 dark:text-[#B9CFC0]">days to<br />Mar 31</span>
+            </span>
+          </ProgressRing>
+        </div>
+        <LivingCurve className="mt-3 h-16 w-full sm:h-24" />
+      </motion.header>
 
       {!calculationData ? (
-        <div className="bg-white dark:bg-[#173A2B] rounded-2xl p-12 text-center border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm">
+        <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 0.9, delay: 0.15, ease: EASE }} className="mt-8 rounded-[28px] border border-[#E7E2D7] bg-white p-8 text-center shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-12">
           <AlertCircle className="h-12 w-12 text-slate-400 mx-auto mb-3" />
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">No Calculation History Found</h3>
+          <h3 className="font-serif text-2xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">No calculation yet<span className="text-[#D97706]">.</span></h3>
           <p className="text-xs text-slate-500 dark:text-[#B9CFC0] max-w-md mx-auto mt-1 mb-4">
             Visit the Dashboard to run your first tax comparison. Once generated, your full audit report will be ready to export here.
           </p>
           <a
             href="/"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#173D2E] dark:bg-[#1E4D3B] text-white text-xs font-semibold rounded-xl shadow-sm transition-all"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1E4D3B] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition active:scale-95 dark:bg-[#2F7A5C]"
           >
             Go to Tax Dashboard
           </a>
-        </div>
+        </motion.div>
       ) : (
         <>
           {/* Export Action Cards (4 Cards Grid) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {/* 1. PDF Card */}
-            <div className="bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm flex flex-col justify-between hover:border-[#1E4D3B] transition-all">
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.00, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#1E4D3B] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
               <div className="space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-[#E07856] flex items-center justify-center">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-rose-50 dark:bg-rose-950/40 text-[#E07856]">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">Executive Dossier (PDF)</h3>
-                  <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] mt-0.5 leading-relaxed">
+                  <h3 className="font-serif text-lg font-semibold leading-snug text-slate-900 dark:text-white">Executive Dossier (PDF)</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-[#B9CFC0]">
                     Designed for CA review, bank loan proofs, and official filing records.
                   </p>
                 </div>
               </div>
+              <MiniBars tone="#E07856" className="mt-5 h-8" />
               <button
                 onClick={handleExportPDF}
                 disabled={isExportingPDF}
-                className="mt-4 w-full py-2 px-3 rounded-xl text-xs font-bold text-white bg-[#E07856] hover:opacity-90 shadow-sm disabled:opacity-50 flex items-center justify-center gap-1.5 transition-all"
+                className="mt-4 w-full rounded-full px-4 py-3 text-sm font-bold transition active:scale-95 text-white bg-[#E07856] hover:opacity-90 shadow-sm disabled:opacity-50 flex items-center justify-center gap-1.5"
               >
                 <FileDown className="h-3.5 w-3.5" />
                 {isExportingPDF ? 'Generating...' : 'Download PDF'}
               </button>
-            </div>
+            </motion.div>
 
             {/* 2. Excel Card */}
-            <div className="bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm flex flex-col justify-between hover:border-[#D97706] transition-all">
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.14, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#D97706] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
               <div className="space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] flex items-center justify-center">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524]">
                   <FileSpreadsheet className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">Audit Spreadsheet (XLSX)</h3>
-                  <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] mt-0.5 leading-relaxed">
+                  <h3 className="font-serif text-lg font-semibold leading-snug text-slate-900 dark:text-white">Audit Spreadsheet (XLSX)</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-[#B9CFC0]">
                     Formatted workbook with deduction formulas and comparison tables.
                   </p>
                 </div>
               </div>
+              <MiniBars tone="#2F7A5C" className="mt-5 h-8" />
               <button
                 onClick={handleExportExcel}
                 disabled={isExportingExcel}
-                className="mt-4 w-full py-2 px-3 rounded-xl text-xs font-bold text-white bg-[#1E4D3B] dark:bg-[#D97706] dark:text-slate-950 hover:opacity-90 shadow-sm disabled:opacity-50 flex items-center justify-center gap-1.5 transition-all"
+                className="mt-4 w-full rounded-full px-4 py-3 text-sm font-bold transition active:scale-95 text-white bg-[#1E4D3B] dark:bg-[#D97706] dark:text-slate-950 hover:opacity-90 shadow-sm disabled:opacity-50 flex items-center justify-center gap-1.5"
               >
                 <FileDown className="h-3.5 w-3.5" />
                 {isExportingExcel ? 'Generating...' : 'Download XLSX'}
               </button>
-            </div>
+            </motion.div>
 
             {/* 3. 1-Click HR Payroll Declaration Email Card */}
-            <div className="bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm flex flex-col justify-between hover:border-[#173D2E] transition-all">
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.28, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#173D2E] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
               <div className="space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4] flex items-center justify-center">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4]">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">HR Payroll Memo</h3>
-                  <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] mt-0.5 leading-relaxed">
+                  <h3 className="font-serif text-lg font-semibold leading-snug text-slate-900 dark:text-white">HR Payroll Memo</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-[#B9CFC0]">
                     Pre-formatted email memo to declare your regime to your employer.
                   </p>
                 </div>
               </div>
+              <MiniBars tone="#1E4D3B" className="mt-5 h-8" />
               <button
                 onClick={() => setShowHRModal(true)}
-                className="mt-4 w-full py-2 px-3 rounded-xl text-xs font-bold text-white bg-[#173D2E] dark:bg-[#1E4D3B] hover:opacity-90 shadow-sm flex items-center justify-center gap-1.5 transition-all"
+                className="mt-4 w-full rounded-full px-4 py-3 text-sm font-bold transition active:scale-95 text-white bg-[#173D2E] dark:bg-[#1E4D3B] hover:opacity-90 shadow-sm flex items-center justify-center gap-1.5"
               >
                 <Copy className="h-3.5 w-3.5" />
                 <span>Copy HR Email</span>
               </button>
-            </div>
+            </motion.div>
 
             {/* 4. Shareable Web Link Card */}
-            <div className="bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm flex flex-col justify-between hover:border-slate-400 transition-all">
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.42, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-slate-400 hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
               <div className="space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#1E4A37] text-slate-700 dark:text-slate-300 flex items-center justify-center">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 dark:bg-[#1E4A37] text-slate-700 dark:text-slate-300">
                   <Share2 className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">Read-Only Share Link</h3>
-                  <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] mt-0.5 leading-relaxed">
+                  <h3 className="font-serif text-lg font-semibold leading-snug text-slate-900 dark:text-white">Read-Only Share Link</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-[#B9CFC0]">
                     Generate an instant URL to share with your financial advisor.
                   </p>
                 </div>
               </div>
+              <MiniBars tone="#D97706" className="mt-5 h-8" />
               <button
                 onClick={handleShareLink}
                 disabled={shareLoading}
-                className="mt-4 w-full py-2 px-3 rounded-xl text-xs font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-[#1E4A37] hover:bg-slate-200 dark:hover:bg-slate-700 shadow-sm disabled:opacity-50 flex items-center justify-center gap-1.5 transition-all"
+                className="mt-4 w-full rounded-full px-4 py-3 text-sm font-bold transition active:scale-95 text-slate-900 dark:text-white bg-slate-100 dark:bg-[#1E4A37] hover:bg-slate-200 dark:hover:bg-slate-700 shadow-sm disabled:opacity-50 flex items-center justify-center gap-1.5"
               >
                 {copiedLink ? <Check className="h-3.5 w-3.5 text-[#1E4D3B]" /> : <Share2 className="h-3.5 w-3.5" />}
                 <span>{copiedLink ? 'Copied Link!' : shareLoading ? 'Creating...' : 'Get Link'}</span>
               </button>
-            </div>
+            </motion.div>
           </div>
 
           {/* Audit Computation Sheet */}
-          <div className="bg-white dark:bg-[#173A2B] rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm overflow-hidden">
+          <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.15, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="mt-6 min-w-0 overflow-hidden rounded-[28px] border border-[#E7E2D7] bg-white shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B]">
             <div className="p-4 sm:p-5 border-b border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-slate-900 dark:text-white text-base">Audit Summary & Computation Sheet</h3>
+                <h3 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">Audit Summary &amp; Computation Sheet</h3>
                 <p className="text-xs text-slate-500 dark:text-[#B9CFC0]">Values as per latest calculation session</p>
               </div>
               <div className="text-xs font-bold px-3 py-1 rounded-full bg-[#FAF8F5] dark:bg-[#06120C] text-slate-700 dark:text-slate-300 font-mono border border-[#E7E2D7] dark:border-[#2F5D46]">
-                CTC: ₹{(formData?.income || 0).toLocaleString('en-IN')}
+                CTC: <AnimatedCounter value={formData?.income || 0} durationMs={900} />
               </div>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[340px] text-left border-collapse text-xs">
+            <div className="max-w-full overflow-x-auto">
+              <table className="w-full min-w-[300px] text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-[#FAF8F5] dark:bg-[#06120C] text-slate-600 dark:text-[#B9CFC0] font-semibold border-b border-[#E7E2D7] dark:border-[#2F5D46]">
                     <th className="py-3 px-3 sm:px-5">Financial Parameter</th>
@@ -334,38 +355,43 @@ ${taxpayerId}`;
                   <tr className="bg-[#FAF8F5]/80 dark:bg-[#06120C]/40 font-bold">
                     <td className="py-3.5 px-3 sm:px-5 text-slate-900 dark:text-white">Total Tax Payable</td>
                     <td className="py-3.5 px-3 sm:px-5 text-right font-mono text-slate-900 dark:text-white">
-                      ₹{(result?.old_regime_tax || 0).toLocaleString('en-IN')}
+                      <AnimatedCounter value={result?.old_regime_tax || 0} durationMs={900} />
                     </td>
                     <td className="py-3.5 px-3 sm:px-5 text-right font-mono text-[#1E4D3B] dark:text-[#F5A524]">
-                      ₹{(result?.new_regime_tax || 0).toLocaleString('en-IN')}
+                      <AnimatedCounter value={result?.new_regime_tax || 0} durationMs={900} />
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </div>
+          </motion.div>
 
           {/* HR Declaration Modal */}
           <AnimatePresence>
             {showHRModal && (
-              <div 
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduce ? 0.15 : 0.45, ease: EASE }}
                 data-lenis-prevent
                 onWheel={(e) => e.stopPropagation()}
-                className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+                className="fixed inset-0 z-50 flex items-end justify-center overflow-x-clip bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
               >
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, y: reduce ? 0 : 44, scale: reduce ? 1 : 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: reduce ? 0 : 28, scale: reduce ? 1 : 0.98 }}
+                  transition={{ duration: reduce ? 0.15 : 0.55, ease: EASE }}
+                  style={{ willChange: 'transform, opacity' }}
                   data-lenis-prevent
                   onWheel={(e) => e.stopPropagation()}
-                  className="bg-white dark:bg-[#173A2B] rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-2xl max-w-xl w-full p-4 sm:p-6 space-y-4"
+                  className="max-h-[92dvh] w-full min-w-0 max-w-xl space-y-4 overflow-y-auto rounded-t-[28px] border border-[#E7E2D7] bg-white p-6 shadow-2xl dark:border-[#2F5D46] dark:bg-[#173A2B] sm:rounded-[28px]"
                 >
                   <div className="flex items-center justify-between border-b border-[#E7E2D7] dark:border-[#2F5D46] pb-3">
                     <div className="flex items-center gap-2">
                       <Mail className="h-5 w-5 text-[#173D2E] dark:text-[#7FC8A4]" />
-                      <h3 className="font-bold text-slate-900 dark:text-white text-base">HR Payroll Tax Declaration</h3>
+                      <h3 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">HR Payroll Tax Declaration</h3>
                     </div>
                     <button
                       onClick={() => setShowHRModal(false)}
@@ -379,27 +405,27 @@ ${taxpayerId}`;
                     Copy and send this pre-filled text to your company HR / payroll team before the investment proof deadline:
                   </p>
 
-                  <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] font-mono text-xs whitespace-pre-wrap text-slate-800 dark:text-slate-200 max-h-72 overflow-y-auto">
+                  <div className="max-h-72 min-w-0 overflow-y-auto whitespace-pre-wrap break-words rounded-2xl border border-[#E7E2D7] bg-[#FAF8F5] p-4 font-mono text-xs text-slate-800 dark:border-[#2F5D46] dark:bg-[#06120C] dark:text-slate-200">
                     {hrDeclarationText}
                   </div>
 
                   <div className="flex justify-end gap-2 pt-2">
                     <button
                       onClick={() => setShowHRModal(false)}
-                      className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#B9CFC0] hover:bg-slate-100 dark:hover:bg-[#0B1F16]"
+                      className="rounded-full px-4 py-2.5 text-sm font-semibold transition active:scale-95 text-slate-600 dark:text-[#B9CFC0] hover:bg-slate-100 dark:hover:bg-[#0B1F16]"
                     >
                       Close
                     </button>
                     <button
                       onClick={copyHRDeclaration}
-                      className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#173D2E] dark:bg-[#1E4D3B] hover:opacity-90 flex items-center gap-1.5 shadow-md shadow-[#1E4D3B]/20"
+                      className="rounded-full px-5 py-2.5 text-sm font-bold transition active:scale-95 text-white bg-[#173D2E] dark:bg-[#1E4D3B] hover:opacity-90 flex items-center gap-1.5 shadow-md shadow-[#1E4D3B]/20"
                     >
                       {copiedHR ? <Check className="h-3.5 w-3.5 text-[#D97706]" /> : <Copy className="h-3.5 w-3.5" />}
                       <span>{copiedHR ? 'Copied to Clipboard!' : 'Copy to Clipboard'}</span>
                     </button>
                   </div>
                 </motion.div>
-              </div>
+              </motion.div>
             )}
           </AnimatePresence>
         </>
