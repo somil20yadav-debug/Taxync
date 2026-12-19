@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CurveMark, LivingCurve, MiniBars, EASE } from '../components/motion';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { signOutSupabase } from '../lib/supabase';
 import {
   UserCircle,
   ShieldCheck,
@@ -43,7 +44,8 @@ export function Profile() {
     setTimeout(() => setSavedSuccess(false), 2500);
   };
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    await signOutSupabase();
     localStorage.removeItem('isLoggedIn');
     try { sessionStorage.removeItem('taxync_splash_seen'); } catch { /* ignore */ }
     navigate('/login');

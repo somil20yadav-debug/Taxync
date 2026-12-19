@@ -21,3 +21,11 @@ export async function signInWithGoogle(): Promise<boolean> {
   return !error;
 }
 
+/** Supabase session clear karo. Keys na hon ya fail ho to chup-chaap aage badho. */
+export async function signOutSupabase(): Promise<void> {
+  if (!supabase) return;
+  try {
+    await supabase.auth.signOut();
+  } catch { /* ignore */ }
+}
+
