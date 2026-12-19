@@ -1,16 +1,20 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { CurveMark, LivingCurve, MiniBars, ProgressRing } from '../components/motion';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
-import { OnboardingWizard } from '../components/OnboardingWizard';
+import { saveScenarioCloud, trackAnonymous } from '../lib/cloud';
+import { sanitizeTaxFormData } from '../utils/taxCalculations';
 import { TaxForm } from '../components/Dashboard/TaxForm';
 import { TaxSummaryCards } from '../components/Dashboard/TaxSummaryCards';
 import { TaxAnalytics } from '../components/Dashboard/TaxAnalytics';
+import { animateResultBeats } from '../components/Dashboard/gsapMotion';
 import { TaxAdvisor } from '../components/Dashboard/TaxAdvisor';
 import { TaxSimulator } from '../components/Dashboard/TaxSimulator';
-import { PayslipScannerDrawer } from '../components/Dashboard/PayslipScannerDrawer';
 import { WealthCompoundingCard } from '../components/Dashboard/WealthCompoundingCard';
 import { March31ActionPlan } from '../components/Dashboard/March31ActionPlan';
-import { TaxInsightsDrawer } from '../components/Dashboard/TaxInsightsDrawer';
+import { InHandWaterfall, RegimeBattle, SavingsJourney, VerdictShareCard } from '../components/Dashboard/ResultStories';
+import { ResultCarousel } from '../components/Dashboard/ResultCarousel';
 import { 
   Sun, 
   Moon, 
@@ -19,13 +23,19 @@ import {
   Check, 
   Download, 
   Wallet, 
-  ArrowUp, 
   FileText,
   Lightbulb,
   CalendarClock,
   ArrowUpRight
 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
+
+// Band rehne wale heavy overlays lazy: scanner ka pdfjs aur onboarding
+// dashboard ke pehle render/main bundle mein nahi aate — pehli baar
+// khulne par load hote hain, phir mounted rehte hain (exit animation bhi).
+const OnboardingWizard = lazy(() => import('../components/OnboardingWizard').then(m => ({ default: m.OnboardingWizard })));
+const PayslipScannerDrawer = lazy(() => import('../components/Dashboard/PayslipScannerDrawer').then(m => ({ default: m.PayslipScannerDrawer })));
+const TaxInsightsDrawer = lazy(() => import('../components/Dashboard/TaxInsightsDrawer').then(m => ({ default: m.TaxInsightsDrawer })));
 
 const INITIAL_FORM: TaxFormData = {
   income: 1200000,
@@ -78,7 +88,9 @@ export const Dashboard: React.FC = () => {
   const [formData, setFormData] = useState<TaxFormData>(() => {
     try {
       const saved = localStorage.getItem('taxync_saved_form');
-      if (saved) return JSON.parse(saved);
+      // Merge over defaults + sanitise: raw saved state (missing/corrupt
+      // fields) previously flowed into the calculation and could zero it.
+      if (saved) return { ...INITIAL_FORM, ...sanitizeTaxFormData(JSON.parse(saved)) };
     } catch (e) {}
     return INITIAL_FORM;
   });
@@ -88,10 +100,55 @@ export const Dashboard: React.FC = () => {
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [showScenarioMenu, setShowScenarioMenu] = useState(false);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string | null>(null);
-  const [showFloatingHUD, setShowFloatingHUD] = useState(false);
+  const [heroShrink, setHeroShrink] = useState(0);
   const [isExportingPDF, setIsExportingPDF] = useState(false);
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [activeDrawer, setActiveDrawer] = useState<'advisor' | 'march31' | null>(null);
+  const [showResult, setShowResult] = useState(false);
+  // Lazy overlays: pehli baar khulne par mount, phir rehte hain
+  const [scannerMounted, setScannerMounted] = useState(false);
+  const [insightsMounted, setInsightsMounted] = useState(false);
+  const [onboardingMounted, setOnboardingMounted] = useState(false);
+  useEffect(() => { if (isScannerOpen) setScannerMounted(true); }, [isScannerOpen]);
+  useEffect(() => { if (activeDrawer !== null) setInsightsMounted(true); }, [activeDrawer]);
+  useEffect(() => { if (showOnboarding) setOnboardingMounted(true); }, [showOnboarding]);
+  // Dashboard settle hone ke baad idle mein chhote overlay chunks taiyaar
+  // (scanner ka bada pdfjs nahi — wo sirf khulne par aayega)
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const idle = (window as any).requestIdleCallback as ((cb: () => void) => void) | undefined;
+      const load = () => {
+        import('../components/OnboardingWizard');
+        import('../components/Dashboard/TaxInsightsDrawer');
+      };
+      if (idle) idle(load); else load();
+    }, 1600);
+    return () => clearTimeout(t);
+  }, []);
+  const [calcRun, setCalcRun] = useState(0);
+  const resultRef = useRef<HTMLDivElement>(null);
+  // Login ke turant baad aaye hain to cards stagger se uthenge
+  const [justLoggedIn] = useState(() => {
+    try { return sessionStorage.getItem('taxync_just_logged_in') === '1'; } catch (e) { return false; }
+  });
+  useEffect(() => {
+    try { sessionStorage.removeItem('taxync_just_logged_in'); } catch (e) {}
+  }, []);
+
+  // Calculate result beats GSAP timeline se (sirf result, baaki framer-motion)
+  useEffect(() => {
+    if (!showResult || !resultRef.current) return;
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    animateResultBeats(resultRef.current).then((fn) => {
+      if (cancelled) fn();
+      else cleanup = fn;
+    });
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, [showResult, calcRun]);
 
   const openDrawer = (drawer: 'advisor' | 'march31') => {
     setActiveDrawer(drawer);
@@ -117,14 +174,20 @@ export const Dashboard: React.FC = () => {
   // Listen for scroll in main container to toggle signature floating HUD
   useEffect(() => {
     const mainEl = document.querySelector('main');
+    let frame = 0;
     const handleScroll = (e: any) => {
-      const scrollPos = e.target.scrollTop || window.scrollY || 0;
-      setShowFloatingHUD(scrollPos > 280);
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const scrollPos = e.target.scrollTop || window.scrollY || 0;
+        const next = Math.min(1, scrollPos / 180);
+        setHeroShrink((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
+      });
     };
 
     if (mainEl) {
       mainEl.addEventListener('scroll', handleScroll);
-      return () => mainEl.removeEventListener('scroll', handleScroll);
+      return () => { mainEl.removeEventListener('scroll', handleScroll); if (frame) cancelAnimationFrame(frame); };
     }
   }, []);
 
@@ -135,7 +198,16 @@ export const Dashboard: React.FC = () => {
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
     } catch (e) {}
-    runCalculation(updated);
+    setShowResult(false);
+  };
+
+  const handleCalculate = async () => {
+    await runCalculation(formData);
+    setCalcRun((n) => n + 1);
+    setShowResult(true);
+    requestAnimationFrame(() => {
+      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 420);
+    });
   };
 
   const runCalculation = async (dataToUse = formData) => {
@@ -143,6 +215,8 @@ export const Dashboard: React.FC = () => {
       setIsCalculating(true);
       const res = await apiCalculateTax(dataToUse);
       setTaxResult(res);
+      void saveScenarioCloud(dataToUse, res);
+      void trackAnonymous('calculate', dataToUse.income);
 
       // Cross-page Data Sync: Persist savings & surplus for the /investments engine
       try {
@@ -174,7 +248,7 @@ export const Dashboard: React.FC = () => {
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
     } catch (e) {}
-    runCalculation(updated);
+    setShowResult(false);
   };
 
   const handleScenarioSelect = (scenario: typeof SCENARIOS[0]) => {
@@ -185,7 +259,7 @@ export const Dashboard: React.FC = () => {
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
     } catch (e) {}
-    runCalculation(updated);
+    setShowResult(false);
   };
 
   const handleReset = () => {
@@ -194,7 +268,7 @@ export const Dashboard: React.FC = () => {
     try {
       localStorage.removeItem('taxync_saved_form');
     } catch (e) {}
-    runCalculation(INITIAL_FORM);
+    setShowResult(false);
   };
 
   const handleQuickExport = async () => {
@@ -210,7 +284,6 @@ export const Dashboard: React.FC = () => {
   };
 
   useEffect(() => {
-    runCalculation(formData);
 
     const handleScannerOpen = () => setIsScannerOpen(true);
     const handleLoadScenario = (e: any) => {
@@ -231,7 +304,8 @@ export const Dashboard: React.FC = () => {
 
   useEffect(() => {
     if (!hasSeenOnboarding) {
-      const timer = setTimeout(() => setShowOnboarding(true), 600);
+      // Overlay reveal ke turant baad popup = atakna lagta tha; ab dashboard settle hone ke baad
+      const timer = setTimeout(() => setShowOnboarding(true), 2800);
       return () => clearTimeout(timer);
     }
   }, [hasSeenOnboarding]);
@@ -240,7 +314,7 @@ export const Dashboard: React.FC = () => {
     if (data.income) {
       const updated = { ...formData, income: Number(data.income) };
       setFormData(updated);
-      runCalculation(updated);
+      setShowResult(false);
     }
     setShowOnboarding(false);
     setHasSeenOnboarding(true);
@@ -258,88 +332,48 @@ export const Dashboard: React.FC = () => {
   const savingsAbs = taxResult ? Math.abs(taxResult.old_regime_tax - taxResult.new_regime_tax) : 0;
   const bestTax = taxResult ? Math.min(taxResult.old_regime_tax, taxResult.new_regime_tax) : 0;
   const monthlyInHand = Math.max(0, Math.round((formData.income - bestTax) / 12));
+  // March 31 tak asli din (stale number nahi)
+  const march31 = (() => { const now = new Date(); const y = now.getFullYear(); const target = new Date(y, 2, 31); if (now > target) target.setFullYear(y + 1); return target; })();
+  const daysToMarch31 = Math.max(0, Math.ceil((march31.getTime() - Date.now()) / 86400000));
+  const yearFractionLeft = daysToMarch31 / 365;
 
   return (
-    <div className="w-full px-5 sm:px-8 lg:px-10 py-6 space-y-6 relative overflow-x-hidden">
-      {/* 1. Taxync Signature Floating "Verdict HUD" (Heads-Up Display) */}
-      <AnimatePresence>
-        {showFloatingHUD && taxResult && (
-          <motion.div
-            initial={{ y: -60, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -60, opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed top-20 left-4 right-4 z-30 max-w-3xl mx-auto bg-white/95 dark:bg-[#131A2E]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-xl flex items-center justify-between gap-3 text-xs"
-          >
-            <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#2DD4BF] animate-pulse shrink-0" />
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-slate-900 dark:text-white">
-                  {winnerName} saves ₹{savingsAbs.toLocaleString('en-IN')}
-                </span>
-                <span className="hidden sm:inline text-slate-400">•</span>
-                <span className="hidden sm:inline font-mono font-semibold text-[#0D9488] dark:text-[#2DD4BF]">
-                  ₹{monthlyInHand.toLocaleString('en-IN')}/mo In-Hand
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={handleQuickExport}
-                disabled={isExportingPDF}
-                className="px-3 py-1.5 rounded-xl bg-[#7C3AED] dark:bg-[#8B5CF6] text-white hover:bg-[#6D28D9] text-[11px] font-bold shadow-sm transition-all flex items-center gap-1 active:scale-95 disabled:opacity-50"
-              >
-                <Download className="h-3 w-3" />
-                <span>{isExportingPDF ? 'Exporting...' : 'PDF'}</span>
-              </button>
-              <button
-                onClick={() => {
-                  const mainEl = document.querySelector('main');
-                  if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#0B1020]"
-                title="Back to Top"
-              >
-                <ArrowUp className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <div className="w-full max-w-full px-3.5 sm:px-8 lg:px-10 py-4 sm:py-6 space-y-6 relative overflow-x-clip">
 
       {/* 2. Top Header with Custom Animated Scenario Switcher (No OS select) */}
       <motion.div
-        initial={{ opacity: 0, y: -10 }}
+        initial={{ opacity: 0, y: justLoggedIn ? 36 : 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#131A2E] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm transition-colors duration-300"
+        transition={{ duration: justLoggedIn ? 0.85 : 0.95, delay: justLoggedIn ? 0.05 : 0.08, ease: [0.22, 1, 0.36, 1] }}
+         style={{ transform: `scale(${1 - heroShrink * 0.09}) translateY(${-heroShrink * 14}px)`, opacity: 1 - heroShrink * 0.45, transformOrigin: 'top center' }}
+        className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300"
       >
         {/* Title & Badge (Zero clipping, fully padded) */}
         <div className="space-y-0.5">
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <h1 className="font-serif text-[26px] leading-tight sm:text-4xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] tracking-tight">
               Taxync Dashboard
             </h1>
-            <span className="px-2 py-0.5 text-[10px] font-bold bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF] border border-[#2DD4BF]/30 rounded-md">
+            <span className="px-2 py-0.5 text-[10px] font-bold bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30 rounded-md">
               FY 2025-26
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A5B0C8]">
+          <p className="text-sm text-slate-500 dark:text-[#B9CFC0]">
             Real-time tax regime optimization & take-home analyzer
           </p>
+          <CurveMark className="mt-1 h-8 w-24" />
         </div>
 
         {/* Actions: Custom Animated Scenario Pill & Theme Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex w-full sm:w-auto items-center gap-3">
           {/* Custom Scenario Dropdown Pill */}
-          <div className="relative" ref={scenarioDropdownRef}>
+          <div className="relative w-full sm:w-auto" ref={scenarioDropdownRef}>
             <button
               type="button"
               onClick={() => setShowScenarioMenu(!showScenarioMenu)}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-800 dark:text-slate-200 border border-[#E7E2D7] dark:border-[#26304A] hover:border-[#8B5CF6] transition-all flex items-center gap-2 active:scale-95 shadow-sm"
+              className="w-full sm:w-auto justify-center px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] dark:bg-[#06120C] text-slate-800 dark:text-slate-200 border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#1E4D3B] transition-all flex items-center gap-2 active:scale-95 shadow-sm"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#8B5CF6]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#173D2E] dark:text-[#7FC8A4]" />
               <span>
                 {selectedScenarioId 
                   ? SCENARIOS.find(s => s.id === selectedScenarioId)?.title 
@@ -355,8 +389,8 @@ export const Dashboard: React.FC = () => {
                   initial={{ opacity: 0, scale: 0.95, y: 8 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 8 }}
-                  transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-[#131A2E] rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-2xl p-1.5 z-50 divide-y divide-slate-100 dark:divide-slate-800/80"
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 sm:left-auto right-0 top-full mt-2 w-full min-w-[260px] sm:w-80 bg-white dark:bg-[#173A2B] rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-2xl p-1.5 z-50 divide-y divide-slate-100 dark:divide-slate-800/80"
                 >
                   <div className="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                     Select a Tax Profile
@@ -371,22 +405,22 @@ export const Dashboard: React.FC = () => {
                           onClick={() => handleScenarioSelect(sc)}
                           className={`w-full p-2.5 rounded-xl text-left transition-all flex items-start justify-between gap-2 ${
                             isSelected 
-                              ? 'bg-[#2DD4BF]/10 text-slate-900 dark:text-white border border-[#2DD4BF]/30' 
-                              : 'hover:bg-[#FAF8F5] dark:hover:bg-[#0B1020] text-slate-700 dark:text-slate-300'
+                              ? 'bg-[#D97706]/10 text-slate-900 dark:text-white border border-[#D97706]/30' 
+                              : 'hover:bg-[#FAF8F5] dark:hover:bg-[#0B1F16] text-slate-700 dark:text-slate-300'
                           }`}
                         >
                           <div>
                             <div className="flex items-center gap-1.5">
                               <span className="text-xs font-bold">{sc.title}</span>
-                              <span className="px-1.5 py-0.2 text-[9px] font-semibold rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+                              <span className="px-1.5 py-0.2 text-[9px] font-semibold rounded bg-slate-100 dark:bg-[#1E4A37] text-slate-500">
                                 {sc.tag}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-[#A5B0C8] mt-0.5">
+                            <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] mt-0.5">
                               {sc.subtitle}
                             </p>
                           </div>
-                          {isSelected && <Check className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF] shrink-0 mt-0.5" />}
+                          {isSelected && <Check className="h-4 w-4 text-[#1E4D3B] dark:text-[#F5A524] shrink-0 mt-0.5" />}
                         </button>
                       );
                     })}
@@ -399,162 +433,218 @@ export const Dashboard: React.FC = () => {
       </motion.div>
 
       {/* 3. Linear Full-Width Narrative Flow: One Section After Another (Zero Side Gaps) */}
-      <div className="max-w-5xl mx-auto space-y-7">
+      <div className="max-w-5xl mx-auto space-y-5 sm:space-y-7">
+        {/* Zinda hero: curve saans leti hai, bindu chalta hai, March 31 ring */}
+        <motion.section initial={{opacity:0,y:32}} animate={{opacity:1,y:0}} transition={{duration:justLoggedIn?0.85:1.1,delay:justLoggedIn?0.12:0.16,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}
+          className="relative overflow-hidden rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#F5F2EB] dark:bg-[#0B1F16] px-4 pt-4 sm:px-6 sm:pt-5 shadow-sm">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-serif text-2xl sm:text-4xl font-semibold leading-tight text-[#1E4D3B] dark:text-[#F5F2EB]">Your tax, finally clear<span className="text-[#D97706]">.</span></p>
+              <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-[#B9CFC0]">Income <AnimatedCounter value={formData.income} durationMs={500} className="font-mono font-bold text-[#1E4D3B] dark:text-[#F5A524]" /> — move the slider, watch it morph</p>
+            </div>
+            <ProgressRing fraction={yearFractionLeft} size={62}>
+              <span className="leading-none"><span className="block text-sm font-black font-mono text-[#1E4D3B] dark:text-[#F5A524]">{daysToMarch31}</span><span className="block text-[8px] font-bold uppercase tracking-wide text-slate-400">days to<br/>Mar 31</span></span>
+            </ProgressRing>
+          </div>
+          <LivingCurve className="mt-1 h-20 sm:h-28 w-full" />
+        </motion.section>
+
         {/* Step 1: Input Parameters & Auto-Scan */}
-        <section>
+        <motion.section initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:justLoggedIn?0.85:1.1,delay:justLoggedIn?0.2:0.24,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}>
           <TaxForm
             formData={formData}
             onChange={handleFormChange}
-            onCalculate={() => runCalculation(formData)}
+            onCalculate={handleCalculate}
             onReset={handleReset}
             onOpenScanner={() => setIsScannerOpen(true)}
             isCalculating={isCalculating}
             showAdvanced={showAdvanced}
             setShowAdvanced={setShowAdvanced}
           />
-        </section>
-
-        {/* 'What If?' Salary Appraisal Simulator (Directly below calculator) */}
-        <section>
-          <TaxSimulator formData={formData} taxResult={taxResult} />
-        </section>
-
-        {/* Step 2: The Tax Verdict & Regime Slabs */}
-        <section>
-          <TaxSummaryCards taxResult={taxResult} formData={formData} />
-        </section>
-
-        {/* Step 3: Visual Analytics (Comparison Bars, Deductions Donut, Slabs) - Right below Verdict */}
-        <motion.section
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-20px' }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
-        >
-          <TaxAnalytics taxResult={taxResult} formData={formData} />
         </motion.section>
 
-        {/* Step 4: Strategic Optimization & Deadlines (Two Eye-Catching Side-by-Side Hero Cards) */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Card 1: Strategic Tax Advisor */}
-          <motion.div
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => openDrawer('advisor')}
-            className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#131A2E] border border-[#E7E2D7] dark:border-[#26304A] hover:border-[#8B5CF6]/50 shadow-sm hover:shadow-lg hover:shadow-[#8B5CF6]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-[#8B5CF6]/15 text-[#7C3AED] dark:text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white transition-colors">
-                    <Lightbulb className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
-                      Strategic Tax Advisor
-                    </h3>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      AI Optimization Roadmap
-                    </span>
-                  </div>
+        <AnimatePresence>
+          {showResult && taxResult && (
+            <motion.div
+              key={calcRun}
+              ref={resultRef}
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 14, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
+              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+              style={{ willChange: 'transform, opacity' }}
+              className="space-y-3 scroll-mt-20"
+            >
+          {/* Verdict upar chipka rahega, neeche Instagram-jaisa swipe carousel */}
+          <div className="pointer-events-none sticky top-1 z-30">
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1E4D3B] to-[#D97706] px-3 py-1 text-white shadow-md shadow-[#1E4D3B]/20">
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="whitespace-nowrap font-serif text-[13px] font-semibold leading-tight sm:text-base">
+                    <span className="mr-1.5 align-middle text-[9px] font-black uppercase tracking-widest text-white/80">Verdict</span>
+                    {savingsAbs > 0 ? winnerName : 'Equal tax, both regimes'}
+                    <span className="ml-2 align-middle text-[11px] font-semibold text-white/85">₹{monthlyInHand.toLocaleString('en-IN')}/mo in hand</span>
+                  </p>
                 </div>
-                <span className="w-2 h-2 rounded-full bg-[#8B5CF6] animate-pulse" />
-              </div>
-
-              {/* Dynamic Action Preview Bullets */}
-              <div className="space-y-2 text-xs">
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] mt-1.5 shrink-0" />
-                  <span>
-                    {taxResult && formData.income <= 1200000 
-                      ? '100% tax rebate under Section 87A (New Regime) pays ₹0 tax.'
-                      : `Corporate NPS (Sec 80CCD(2)): Restructure up to 10% basic salary into Employer NPS to legally shield extra tax.`}
-                  </span>
-                </div>
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] mt-1.5 shrink-0" />
-                  <span>
-                    {taxResult && taxResult.winner === 'New Regime'
-                      ? `New Regime saves ₹${(taxResult.savings || 0).toLocaleString('en-IN')}. Old Regime requires extra deductions to break even.`
-                      : `Deduction claims exceed the break-even gap, locking in an Old Regime tax advantage.`}
-                  </span>
-                </div>
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] mt-1.5 shrink-0" />
-                  <span>Reinvest monthly tax surplus into index equity to build long-term wealth without lock-in.</span>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleQuickExport}
+                  disabled={isExportingPDF}
+                  aria-label={isExportingPDF ? 'Exporting PDF' : 'Download PDF'}
+                  title="Download PDF"
+                  className="pointer-events-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-900 shadow-md transition-transform active:scale-95 disabled:opacity-50"
+                >
+                  <Download className="h-4 w-4" />
+                </button>
               </div>
             </div>
+          </div>
 
-            <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#26304A] flex items-center justify-between text-xs font-bold text-[#7C3AED] dark:text-[#8B5CF6]">
-              <span>Open Full Strategy</span>
-              <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </div>
-          </motion.div>
+          <ResultCarousel
+            slides={[
+              { id: 'verdict', label: 'Verdict', node: (
+                <section data-gsap-beat><TaxSummaryCards taxResult={taxResult} formData={formData} /></section>
+              ) },
+              { id: 'in-hand', label: 'In-hand', node: (
+                <section data-gsap-beat><InHandWaterfall formData={formData} taxResult={taxResult} /></section>
+              ) },
+              { id: 'battle', label: 'Battle', node: (
+                <section data-gsap-beat><RegimeBattle taxResult={taxResult} /></section>
+              ) },
+              { id: 'graph', label: 'Graph', node: (
+                <section data-gsap-beat><TaxAnalytics taxResult={taxResult} formData={formData} /></section>
+              ) },
+              { id: 'journey', label: 'Journey', node: (
+                <section data-gsap-beat><SavingsJourney formData={formData} taxResult={taxResult} /></section>
+              ) },
+              { id: 'share', label: 'Share', node: (
+                <section data-gsap-beat><VerdictShareCard formData={formData} taxResult={taxResult} /></section>
+              ) },
+              { id: 'more', label: 'More', node: (
+                <div className="space-y-4">
+                  <section data-gsap-beat><TaxSimulator formData={formData} taxResult={taxResult} /></section>
+                  {/* Step 4: Strategic Optimization & Deadlines (Two Eye-Catching Side-by-Side Hero Cards) */}
+                  <section data-gsap-beat className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {/* Card 1: Strategic Tax Advisor */}
+                    <motion.div
+                      initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={{ y: -4 }} whileTap={{scale:0.99}}
+                      transition={{ duration: 1.0, ease: [0.22,1,0.36,1] }}
+                      onClick={() => openDrawer('advisor')}
+                      className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#1E4D3B]/50 shadow-sm hover:shadow-lg hover:shadow-[#1E4D3B]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <div className="flex items-center gap-2.5">
+                            <div className="p-2 rounded-xl bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4] group-hover:bg-[#1E4D3B] group-hover:text-white transition-colors">
+                              <Lightbulb className="h-5 w-5" />
+                            </div>
+                            <div>
+                              <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                                Strategic Tax Advisor
+                              </h3>
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                AI Optimization Roadmap
+                              </span>
+                            </div>
+                          </div>
+                          <span className="w-2 h-2 rounded-full bg-[#1E4D3B] animate-pulse" />
+                        </div>
 
-          {/* Card 2: March 31 Action Plan */}
-          <motion.div
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => openDrawer('march31')}
-            className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#131A2E] border border-[#E7E2D7] dark:border-[#26304A] hover:border-[#2DD4BF]/50 shadow-sm hover:shadow-lg hover:shadow-[#2DD4BF]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF] group-hover:bg-[#2DD4BF] group-hover:text-slate-900 transition-colors">
-                    <CalendarClock className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
-                      March 31 Action Plan
-                    </h3>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      Statutory Deadlines
-                    </span>
-                  </div>
+                        {/* Dynamic Action Preview Bullets */}
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
+                            <span>
+                              {taxResult && formData.income <= 1200000 
+                                ? '100% tax rebate under Section 87A (New Regime) pays ₹0 tax.'
+                                : `Corporate NPS (Sec 80CCD(2)): Restructure up to 10% basic salary into Employer NPS to legally shield extra tax.`}
+                            </span>
+                          </div>
+                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
+                            <span>
+                              {taxResult && taxResult.winner === 'New Regime'
+                                ? `New Regime saves ₹${(taxResult.savings || 0).toLocaleString('en-IN')}. Old Regime requires extra deductions to break even.`
+                                : `Deduction claims exceed the break-even gap, locking in an Old Regime tax advantage.`}
+                            </span>
+                          </div>
+                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
+                            <span>Reinvest monthly tax surplus into index equity to build long-term wealth without lock-in.</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <MiniBars className="h-9" />
+                      <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between text-xs font-bold text-[#173D2E] dark:text-[#7FC8A4]">
+                        <span>Open Full Strategy</span>
+                        <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </div>
+                    </motion.div>
+
+                    {/* Card 2: March 31 Action Plan */}
+                    <motion.div
+                      initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={{ y: -4 }} whileTap={{scale:0.99}}
+                      transition={{ duration: 1.0, delay: 0.18, ease: [0.22,1,0.36,1] }}
+                      onClick={() => openDrawer('march31')}
+                      className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#D97706]/50 shadow-sm hover:shadow-lg hover:shadow-[#D97706]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <div className="flex items-center gap-2.5">
+                            <div className="p-2 rounded-xl bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] group-hover:bg-[#D97706] group-hover:text-slate-900 transition-colors">
+                              <CalendarClock className="h-5 w-5" />
+                            </div>
+                            <div>
+                              <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                                March 31 Action Plan
+                              </h3>
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                Statutory Deadlines
+                              </span>
+                            </div>
+                          </div>
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                            {daysToMarch31} Days Left
+                          </span>
+                        </div>
+
+                        {/* Statutory Compliance Preview Bullets */}
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
+                            <span>Section 80C & 80D deduction headroom deployment cutoff</span>
+                          </div>
+                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
+                            <span>HRA rent receipts & landlord PAN mandatory payroll verification</span>
+                          </div>
+                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
+                            <span>Harvest up to ₹1.25 Lakh tax-free equity capital gains (Section 112A)</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between text-xs font-bold text-[#1E4D3B] dark:text-[#F5A524]">
+                        <span>Open Compliance Checklist</span>
+                        <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </div>
+                    </motion.div>
+                  </section>
+                  <section data-gsap-beat><WealthCompoundingCard annualSavings={taxResult?.savings || 0} /></section>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-                  139 Days Left
-                </span>
-              </div>
-
-              {/* Statutory Compliance Preview Bullets */}
-              <div className="space-y-2 text-xs">
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] mt-1.5 shrink-0" />
-                  <span>Section 80C & 80D deduction headroom deployment cutoff</span>
-                </div>
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] mt-1.5 shrink-0" />
-                  <span>HRA rent receipts & landlord PAN mandatory payroll verification</span>
-                </div>
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] mt-1.5 shrink-0" />
-                  <span>Harvest up to ₹1.25 Lakh tax-free equity capital gains (Section 112A)</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#26304A] flex items-center justify-between text-xs font-bold text-[#0D9488] dark:text-[#2DD4BF]">
-              <span>Open Compliance Checklist</span>
-              <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </div>
-          </motion.div>
-        </section>
-
-        {/* Step 5: The Silent Wealth Gap (Compounding Opportunity Cost) */}
-        <motion.section
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-20px' }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
-        >
-          <WealthCompoundingCard annualSavings={taxResult?.savings || 0} />
-        </motion.section>
+              ) },
+            ]}
+          />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Slide-Over Dedicated Tax Insights & Planning Drawer */}
+      {insightsMounted && (
+      <Suspense fallback={null}>
       <TaxInsightsDrawer
         isOpen={activeDrawer !== null}
         onClose={() => setActiveDrawer(null)}
@@ -563,19 +653,29 @@ export const Dashboard: React.FC = () => {
         taxResult={taxResult}
         onUpdateField={(field, val) => handleFormChange(field, val)}
       />
+      </Suspense>
+      )}
 
       {/* Slide-Over Payslip Scanner Drawer */}
+      {scannerMounted && (
+      <Suspense fallback={null}>
       <PayslipScannerDrawer
         isOpen={isScannerOpen}
         onClose={() => setIsScannerOpen(false)}
         onApplyExtracted={handleApplyExtracted}
       />
+      </Suspense>
+      )}
 
+      {onboardingMounted && (
+      <Suspense fallback={null}>
       <OnboardingWizard
         isOpen={showOnboarding}
         onComplete={handleOnboardingComplete}
         onSkip={handleOnboardingSkip}
       />
+      </Suspense>
+      )}
     </div>
   );
 };

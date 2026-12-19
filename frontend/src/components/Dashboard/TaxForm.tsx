@@ -14,6 +14,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { TaxFormData } from '../../api';
+import { AnimatedCounter } from '../AnimatedCounter';
 
 interface TaxFormProps {
   formData: TaxFormData;
@@ -51,21 +52,21 @@ export const TaxForm: React.FC<TaxFormProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#131A2E] rounded-2xl p-6 sm:p-7 border border-[#E7E2D7] dark:border-[#26304A] shadow-sm transition-colors duration-300">
+    <div className="bg-white dark:bg-[#173A2B] rounded-2xl p-4 sm:p-7 border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-5 border-b border-[#E7E2D7] dark:border-[#26304A] gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-5 border-b border-[#E7E2D7] dark:border-[#2F5D46] gap-3">
         <div className="flex items-center space-x-3">
-          <div className="p-2.5 bg-[#8B5CF6]/10 rounded-xl text-[#7C3AED] dark:text-[#8B5CF6]">
+          <div className="p-2.5 bg-[#1E4D3B]/10 rounded-xl text-[#173D2E] dark:text-[#7FC8A4]">
             <Calculator className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <span>Step 1: Your Income & Deductions</span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#0B1020] text-slate-500">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#06120C] text-slate-500">
                 FY 2025-26
               </span>
             </h2>
-            <p className="text-[11px] text-slate-500 dark:text-[#A5B0C8]">Enter values manually or let the scanner auto-fill</p>
+            <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0]">Enter values manually or let the scanner auto-fill</p>
           </div>
         </div>
 
@@ -74,15 +75,15 @@ export const TaxForm: React.FC<TaxFormProps> = ({
             <button
               type="button"
               onClick={onOpenScanner}
-              className="py-2 px-3.5 rounded-xl border border-dashed border-[#8B5CF6] bg-[#8B5CF6]/10 hover:bg-[#8B5CF6]/20 text-[#7C3AED] dark:text-[#8B5CF6] flex items-center gap-1.5 text-xs font-bold transition-all active:scale-95 shadow-sm group"
+              className="py-2 px-3.5 rounded-xl border border-dashed border-[#1E4D3B] bg-[#1E4D3B]/10 hover:bg-[#1E4D3B]/20 text-[#173D2E] dark:text-[#7FC8A4] flex items-center gap-1.5 text-xs font-bold transition-all active:scale-95 shadow-sm group"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#8B5CF6] group-hover:rotate-12 transition-transform" />
+              <Sparkles className="h-3.5 w-3.5 text-[#173D2E] dark:text-[#7FC8A4] group-hover:rotate-12 transition-transform" />
               <span>Auto-Scan Payslip / Form 16</span>
             </button>
           )}
           <button
             onClick={onReset}
-            className="text-xs text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#8B5CF6] flex items-center gap-1 transition-colors px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#0B1020]"
+            className="text-xs text-slate-400 hover:text-[#173D2E] dark:hover:text-[#1E4D3B] flex items-center gap-1 transition-colors px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#0B1F16]"
           >
             <RefreshCw className="h-3 w-3" /> Reset
           </button>
@@ -94,11 +95,9 @@ export const TaxForm: React.FC<TaxFormProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {/* Gross Income */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <label className="block font-semibold text-slate-700 dark:text-[#A5B0C8] mb-1.5 flex items-center justify-between">
+            <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5 flex items-center justify-between">
               <span>Annual Gross Income (CTC)</span>
-              <span className="text-xs text-[#0D9488] dark:text-[#2DD4BF] font-mono font-bold">
-                ₹{formData.income.toLocaleString('en-IN')}
-              </span>
+              <AnimatedCounter value={formData.income} durationMs={450} className="text-xs text-[#1E4D3B] dark:text-[#F5A524] font-mono font-bold" />
             </label>
             <div className="relative">
               <span className="absolute left-3.5 top-2.5 text-slate-400 font-mono">₹</span>
@@ -106,23 +105,31 @@ export const TaxForm: React.FC<TaxFormProps> = ({
                 type="number"
                 value={formData.income || ''}
                 onChange={(e) => handleNumChange('income', e.target.value)}
-                className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white focus:outline-none focus:border-[#8B5CF6] transition-all font-mono text-sm font-semibold"
+                className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white focus:outline-none focus:border-[#1E4D3B] transition-all font-mono text-sm font-semibold"
                 placeholder="e.g. 1200000"
               />
             </div>
+            <input
+              type="range" min={300000} max={5000000} step={10000}
+              value={Math.min(5000000, Math.max(300000, formData.income || 300000))}
+              onChange={(e) => onChange('income', Number(e.target.value))}
+              aria-label="Annual income slider"
+              className="mt-3 w-full accent-[#D97706] cursor-pointer"
+            />
+            <div className="flex justify-between text-[10px] font-mono text-slate-400"><span>₹3L</span><span>₹50L</span></div>
           </div>
 
           {/* Section 80C */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="font-semibold text-slate-700 dark:text-[#A5B0C8] flex items-center gap-1.5">
-                <PiggyBank className="h-3.5 w-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
+              <label className="font-semibold text-slate-700 dark:text-[#B9CFC0] flex items-center gap-1.5">
+                <PiggyBank className="h-3.5 w-3.5 text-[#1E4D3B] dark:text-[#F5A524]" />
                 <span>Section 80C (PPF, ELSS, EPF)</span>
               </label>
               <button
                 type="button"
                 onClick={() => onChange('section80C', 150000)}
-                className="text-[10px] font-bold text-[#7C3AED] dark:text-[#8B5CF6] hover:underline"
+                className="text-[10px] font-bold text-[#173D2E] dark:text-[#7FC8A4] hover:underline"
               >
                 [Max ₹1.5L]
               </button>
@@ -131,7 +138,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
               type="number"
               value={formData.section80C || ''}
               onChange={(e) => handleNumChange('section80C', e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white focus:outline-none focus:border-[#8B5CF6] font-mono text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white focus:outline-none focus:border-[#1E4D3B] font-mono text-sm"
               placeholder="0"
             />
             {warnings.section80C && (
@@ -144,14 +151,14 @@ export const TaxForm: React.FC<TaxFormProps> = ({
 
           {/* HRA */}
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-[#A5B0C8] mb-1.5 flex items-center gap-1">
+            <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5 flex items-center gap-1">
               <Home className="h-3.5 w-3.5 text-blue-400" /> HRA Rent Exemption
             </label>
             <input
               type="number"
               value={formData.hra || ''}
               onChange={(e) => handleNumChange('hra', e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white focus:outline-none focus:border-[#8B5CF6] font-mono text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white focus:outline-none focus:border-[#1E4D3B] font-mono text-sm"
               placeholder="0"
             />
             {warnings.hra && (
@@ -164,14 +171,14 @@ export const TaxForm: React.FC<TaxFormProps> = ({
 
           {/* 80D Health Insurance */}
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-[#A5B0C8] mb-1.5 flex items-center gap-1">
-              <Heart className="h-3.5 w-3.5 text-[#FB7185]" /> 80D Health Insurance
+            <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5 flex items-center gap-1">
+              <Heart className="h-3.5 w-3.5 text-[#E07856]" /> 80D Health Insurance
             </label>
             <input
               type="number"
               value={formData.section80D || ''}
               onChange={(e) => handleNumChange('section80D', e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white focus:outline-none focus:border-[#8B5CF6] font-mono text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white focus:outline-none focus:border-[#1E4D3B] font-mono text-sm"
               placeholder="0"
             />
             {warnings.section80D && (
@@ -184,14 +191,14 @@ export const TaxForm: React.FC<TaxFormProps> = ({
 
           {/* Home Loan Interest (24b) */}
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-[#A5B0C8] mb-1.5">
+            <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5">
               Home Loan Interest (Sec 24b)
             </label>
             <input
               type="number"
               value={formData.homeLoanInterest || ''}
               onChange={(e) => handleNumChange('homeLoanInterest', e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white focus:outline-none focus:border-[#8B5CF6] font-mono text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white focus:outline-none focus:border-[#1E4D3B] font-mono text-sm"
               placeholder="0"
             />
             {warnings.homeLoanInterest && (
@@ -204,25 +211,25 @@ export const TaxForm: React.FC<TaxFormProps> = ({
 
           {/* Edu Loan (80E) */}
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-[#A5B0C8] mb-1.5 flex items-center gap-1">
+            <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5 flex items-center gap-1">
               <GraduationCap className="h-3.5 w-3.5 text-amber-400" /> Education Loan (80E)
             </label>
             <input
               type="number"
               value={formData.educationLoan || ''}
               onChange={(e) => handleNumChange('educationLoan', e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white focus:outline-none focus:border-[#8B5CF6] font-mono text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-slate-900 dark:text-white focus:outline-none focus:border-[#1E4D3B] font-mono text-sm"
               placeholder="0"
             />
           </div>
         </div>
 
         {/* Additional Deductions: Bordered row, rotating chevron, 250ms slide-open */}
-        <div className="rounded-xl border border-[#E7E2D7] dark:border-[#26304A] overflow-hidden">
+        <div className="rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] overflow-hidden">
           <button
             type="button"
             onClick={() => setShowAdvanced(!showAdvanced)}
-            className="w-full flex items-center justify-between p-3 text-xs font-semibold text-[#7C3AED] dark:text-[#8B5CF6] bg-[#FAF8F5]/50 dark:bg-[#0B1020]/50 hover:bg-slate-100 dark:hover:bg-[#0B1020] transition-colors"
+            className="w-full flex items-center justify-between p-3 text-xs font-semibold text-[#173D2E] dark:text-[#7FC8A4] bg-[#FAF8F5]/50 dark:bg-[#06120C]/50 hover:bg-slate-100 dark:hover:bg-[#0B1F16] transition-colors"
           >
             <span>Additional Deductions (80U, 80EEB, 80G, 80QQB)</span>
             <ChevronDown className={`h-4 w-4 transform transition-transform duration-[250ms] ${showAdvanced ? 'rotate-180' : ''}`} />
@@ -230,16 +237,16 @@ export const TaxForm: React.FC<TaxFormProps> = ({
 
           <div 
             className={`transition-all duration-[250ms] ease-in-out overflow-hidden ${
-              showAdvanced ? 'max-h-80 p-3 border-t border-[#E7E2D7] dark:border-[#26304A]' : 'max-h-0'
+              showAdvanced ? 'max-h-80 p-3 border-t border-[#E7E2D7] dark:border-[#2F5D46]' : 'max-h-0'
             }`}
           >
             <div className="space-y-3">
               <div>
-                <label className="block text-slate-500 dark:text-[#A5B0C8] mb-1">Section 80U Disability Status</label>
+                <label className="block text-slate-500 dark:text-[#B9CFC0] mb-1">Section 80U Disability Status</label>
                 <select
                   value={formData.section80U || 'none'}
                   onChange={(e) => onChange('section80U', e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-lg border border-[#E7E2D7] dark:border-[#26304A] bg-white dark:bg-[#131A2E] text-slate-800 dark:text-slate-200 outline-none"
+                  className="w-full px-3 py-1.5 rounded-lg border border-[#E7E2D7] dark:border-[#2F5D46] bg-white dark:bg-[#173A2B] text-slate-800 dark:text-slate-200 outline-none"
                 >
                   <option value="none">None</option>
                   <option value="standard">Standard Disability (₹75,000)</option>
@@ -249,22 +256,22 @@ export const TaxForm: React.FC<TaxFormProps> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-500 dark:text-[#A5B0C8] mb-1">EV Loan (80EEB)</label>
+                  <label className="block text-slate-500 dark:text-[#B9CFC0] mb-1">EV Loan (80EEB)</label>
                   <input
                     type="number"
                     value={formData.evLoanInterest || ''}
                     onChange={(e) => handleNumChange('evLoanInterest', e.target.value)}
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#E7E2D7] dark:border-[#26304A] bg-white dark:bg-[#131A2E] text-slate-800 dark:text-slate-200 outline-none font-mono"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#E7E2D7] dark:border-[#2F5D46] bg-white dark:bg-[#173A2B] text-slate-800 dark:text-slate-200 outline-none font-mono"
                     placeholder="0"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 dark:text-[#A5B0C8] mb-1">Charity (80G)</label>
+                  <label className="block text-slate-500 dark:text-[#B9CFC0] mb-1">Charity (80G)</label>
                   <input
                     type="number"
                     value={formData.donations || ''}
                     onChange={(e) => handleNumChange('donations', e.target.value)}
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#E7E2D7] dark:border-[#26304A] bg-white dark:bg-[#131A2E] text-slate-800 dark:text-slate-200 outline-none font-mono"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#E7E2D7] dark:border-[#2F5D46] bg-white dark:bg-[#173A2B] text-slate-800 dark:text-slate-200 outline-none font-mono"
                     placeholder="0"
                   />
                 </div>
@@ -275,19 +282,19 @@ export const TaxForm: React.FC<TaxFormProps> = ({
 
         {/* Solid violet button, 48px, 12px radius, soft glow, auto width desktop, with live updated state */}
         <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 text-[11px] text-[#0D9488] dark:text-[#2DD4BF] font-semibold">
+          <div className="flex items-center gap-1.5 text-[11px] text-[#1E4D3B] dark:text-[#F5A524] font-semibold">
             <Check className="h-3.5 w-3.5" />
-            <span>Updated just now</span>
+            <span>Fill your details, then hit Calculate</span>
           </div>
 
           <button
             onClick={onCalculate}
             disabled={!formData.income}
-            style={{ height: '48px', borderRadius: '12px' }}
-            className="w-full sm:w-auto px-6 font-bold text-white bg-[#7C3AED] dark:bg-[#8B5CF6] hover:bg-[#6D28D9] dark:hover:bg-[#7C3AED] shadow-[0_4px_14px_rgba(139,92,246,0.25)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.35)] transition-all flex items-center justify-center gap-2 self-end shrink-0 disabled:opacity-50 active:scale-95 cursor-pointer"
+            style={{ height: '56px', borderRadius: '14px' }}
+            className="w-full sm:w-auto px-8 text-base font-bold text-white bg-[#173D2E] dark:bg-[#1E4D3B] hover:bg-[#0F2E22] dark:hover:bg-[#173D2E] shadow-[0_4px_14px_rgba(139,92,246,0.25)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.35)] transition-all flex items-center justify-center gap-2 self-end shrink-0 disabled:opacity-50 active:scale-95 cursor-pointer"
           >
             <RefreshCw className={`h-4 w-4 ${isCalculating ? 'animate-spin text-white' : 'text-white/80'}`} />
-            <span>Recalculate</span>
+            <span>{isCalculating ? 'Calculating...' : 'Calculate'}</span>
           </button>
         </div>
       </div>

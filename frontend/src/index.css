@@ -10,10 +10,23 @@
   color-scheme: dark;
 }
 
+html, body, #root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+img, svg, canvas, video { max-width: 100%; }
+
 body {
   margin: 0;
-  transition: background-color 300ms ease, color 300ms ease;
+  background-color: #F5F2EB;
+  font-size: 1rem;
+  line-height: 1.55;
+  transition: background-color 500ms ease, color 500ms ease;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html.dark body {
+  background-color: #06120C;
 }
 
 /* Hide number spinner arrows across browsers */
@@ -28,11 +41,29 @@ input[type="number"] {
 
 /* Smooth input focus glow */
 input:focus, select:focus {
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 0 0 2px rgba(30, 77, 59, 0.25);
 }
 
-* {
-  transition: background-color 300ms ease, border-color 300ms ease;
+/* Theme badle to rang naram badle, par har cheez par transition nahi (jhatka deta hai) */
+body, header, nav, main, section, article, button, input, select, textarea {
+  transition: background-color 400ms ease, border-color 400ms ease;
+}
+
+::selection { background: rgba(217, 119, 6, 0.28); }
+
+:focus-visible {
+  outline: 2px solid #D97706;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Sleek, ultra-thin modern scrollbar */
@@ -55,4 +86,23 @@ input:focus, select:focus {
 }
 .dark ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 116, 139, 0.6);
+}
+
+/* Serif headlines ke liye halka optical sizing */
+.font-serif { font-optical-sizing: auto; }
+
+/* Dark mode: inputs, placeholder, select saaf padhe jayein */
+.dark input, .dark select, .dark textarea {
+  color-scheme: dark;
+}
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #93AC9B;
+  opacity: 1;
+}
+.dark select option {
+  background-color: #173A2B;
+  color: #F5F2EB;
+}
+.dark input:focus, .dark select:focus {
+  box-shadow: 0 0 0 2px rgba(245, 165, 36, 0.45);
 }

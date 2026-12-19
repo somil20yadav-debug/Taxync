@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { CurveMark, LivingCurve, MiniBars, EASE } from '../components/motion';
+import { AnimatedCounter } from '../components/AnimatedCounter';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
   TrendingUp, 
   Coins, 
@@ -18,6 +20,7 @@ import {
 import { Link } from 'react-router-dom';
 
 export function Investments() {
+  const reduce = useReducedMotion();
   const [activeTab, setActiveTab] = useState<'sip' | 'swp'>('sip');
 
   // SIP / Lumpsum State
@@ -126,73 +129,71 @@ export function Investments() {
   const swpYearsLasted = depletedMonth > 0 ? (depletedMonth / 12).toFixed(1) : `${swpYears}+`;
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-7">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
+    <div className="mx-auto w-full max-w-5xl overflow-x-clip px-4 pb-10 pt-6 sm:px-8 sm:pt-10">
+      {/* Header — khula, bada, zinda (Library/Dashboard wali family) */}
+      <motion.header
+        initial={{ opacity: 0, y: reduce ? 0 : 28 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-[#131A2E] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
+        transition={{ duration: reduce ? 0.2 : 1.0, delay: 0.08, ease: EASE }}
+        style={{ willChange: 'transform, opacity' }}
       >
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF] rounded-2xl shadow-sm">
-            <TrendingUp className="h-6 w-6" />
-          </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <span>Investment & Wealth Engine</span>
-              <span className="px-2 py-0.5 text-[10px] font-bold bg-[#8B5CF6]/15 text-[#7C3AED] dark:text-[#8B5CF6] border border-[#8B5CF6]/30 rounded-md">
-                Compounding Lab
-              </span>
-            </h1>
-            <p className="text-xs text-slate-500 dark:text-[#A5B0C8] mt-0.5">
-              Simulate monthly SIP accumulation or passive income Systematic Withdrawal Plans (SWP).
-            </p>
-          </div>
+        <div className="flex items-end justify-between gap-4">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D97706]">Investment &amp; Wealth Engine</p>
+          <CurveMark className="h-9 w-24 shrink-0 sm:h-11 sm:w-32" />
         </div>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] text-[#1E4D3B] dark:text-[#F5F2EB] sm:text-6xl">
+          Wealth, compounding<span className="text-[#D97706]">.</span>
+        </h1>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-[#B9CFC0]">
+          Simulate monthly SIP accumulation or passive income Systematic Withdrawal Plans (SWP).
+        </p>
+        <LivingCurve className="mt-3 h-16 w-full sm:h-24" />
 
-        {/* Tab Switcher */}
-        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-[#0B1020] p-1 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] self-start sm:self-auto text-xs font-semibold">
-          <button
-            onClick={() => setActiveTab('sip')}
-            className={`px-3.5 py-1.5 rounded-xl transition-all ${
-              activeTab === 'sip'
-                ? 'bg-white dark:bg-[#131A2E] text-slate-900 dark:text-white shadow-sm'
-                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            SIP & Lumpsum
-          </button>
-          <button
-            onClick={() => setActiveTab('swp')}
-            className={`px-3.5 py-1.5 rounded-xl transition-all ${
-              activeTab === 'swp'
-                ? 'bg-white dark:bg-[#131A2E] text-slate-900 dark:text-white shadow-sm'
-                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            SWP (Pension / Payout)
-          </button>
+        {/* Tab Switcher — bindu jaisi gol pill fisalti hai */}
+        <div className="mt-5 inline-flex max-w-full items-center gap-1 rounded-full border border-[#E7E2D7] bg-white p-1 text-[13px] font-semibold sm:text-sm shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B]">
+          {([['sip', 'SIP & Lumpsum'], ['swp', 'SWP (Pension / Payout)']] as const).map(([tab, label]) => {
+            const active = activeTab === tab;
+            return (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                aria-pressed={active}
+                className={`relative min-w-0 rounded-full px-3 py-2.5 transition-colors sm:px-4 active:scale-95 ${active ? 'text-white' : 'text-slate-500 hover:text-[#1E4D3B] dark:text-[#B9CFC0] dark:hover:text-white'}`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="investments-tab"
+                    transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#1E4D3B] shadow-md dark:bg-[#2F7A5C]"
+                  />
+                )}
+                <span className="relative z-10">{label}</span>
+              </button>
+            );
+          })}
         </div>
-      </motion.div>
+      </motion.header>
 
       {/* Dynamic Cross-Page Sync Alert from Dashboard */}
       {syncedData && syncedData.annualSavings > 0 && (
         <motion.div
-          initial={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#8B5CF6]/15 via-[#2DD4BF]/15 to-transparent border border-[#8B5CF6]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs"
+          transition={{ duration: reduce ? 0.2 : 0.95, delay: 0.2, ease: EASE }}
+          style={{ willChange: 'transform, opacity' }}
+          className="mt-6 min-w-0 rounded-[28px] p-6 bg-gradient-to-r from-[#1E4D3B]/15 via-[#D97706]/15 to-transparent border border-[#1E4D3B]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs"
         >
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-[#8B5CF6] text-white shrink-0 shadow-sm">
+            <div className="p-2.5 rounded-xl bg-[#1E4D3B] text-white shrink-0 shadow-sm">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-black uppercase text-[#7C3AED] dark:text-[#8B5CF6]">
+                <span className="text-xs font-black uppercase text-[#173D2E] dark:text-[#7FC8A4]">
                   Live Taxync Bridge
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold border border-emerald-500/30">
-                  Save ₹{syncedData.annualSavings.toLocaleString('en-IN')} in {syncedData.bestRegime}
+                  Save <AnimatedCounter value={syncedData.annualSavings} durationMs={900} /> in {syncedData.bestRegime}
                 </span>
               </div>
               <p className="text-xs text-slate-700 dark:text-slate-300 mt-1">
@@ -203,16 +204,16 @@ export function Investments() {
 
           <button
             onClick={handleApplySyncedSavings}
-            className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-black transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5 shrink-0"
+            className="rounded-full px-5 py-3 bg-[#1E4D3B] dark:bg-[#2F7A5C] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-black transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5 shrink-0"
           >
             {appliedSync ? (
               <>
-                <ShieldCheck className="h-4 w-4 text-[#2DD4BF]" />
+                <ShieldCheck className="h-4 w-4 text-[#D97706]" />
                 <span>Applied ₹{syncedData.recommendedMonthlySIP.toLocaleString('en-IN')}/mo!</span>
               </>
             ) : (
               <>
-                <TrendingUp className="h-4 w-4 text-[#2DD4BF]" />
+                <TrendingUp className="h-4 w-4 text-[#D97706]" />
                 <span>Auto-Invest ₹{syncedData.recommendedMonthlySIP.toLocaleString('en-IN')}/mo</span>
               </>
             )}
@@ -220,37 +221,46 @@ export function Investments() {
         </motion.div>
       )}
 
+      <AnimatePresence mode="wait" initial={false}>
       {/* TAB 1: SIP & LUMPSUM ACCUMULATION */}
       {activeTab === 'sip' && (
-        <div className="space-y-6">
+        <motion.div
+          key="sip"
+          initial={{ opacity: 0, y: reduce ? 0 : 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduce ? 0 : -14 }}
+          transition={{ duration: reduce ? 0.15 : 0.55, ease: EASE }}
+          style={{ willChange: 'transform, opacity' }}
+          className="mt-6 space-y-6"
+        >
           {/* Main Calculator Card */}
-          <div className="bg-white dark:bg-[#131A2E] p-6 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm space-y-6 transition-colors duration-300">
+          <div className="min-w-0 space-y-6 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-8">
             {/* Type Selector (Monthly SIP vs Lumpsum) */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#E7E2D7] dark:border-[#26304A]">
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setInvestmentType('sip')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                    investmentType === 'sip'
-                      ? 'bg-[#8B5CF6] text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-[#0B1020] text-slate-600 dark:text-[#A5B0C8]'
-                  }`}
-                >
-                  Monthly SIP
-                </button>
-                <button
-                  onClick={() => setInvestmentType('lump')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                    investmentType === 'lump'
-                      ? 'bg-[#8B5CF6] text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-[#0B1020] text-slate-600 dark:text-[#A5B0C8]'
-                  }`}
-                >
-                  One-Time Lumpsum
-                </button>
+            <div className="flex items-center justify-between pb-4 border-b border-[#E7E2D7] dark:border-[#2F5D46]">
+              <div className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#E7E2D7] bg-[#FAF8F5] p-1 dark:border-[#2F5D46] dark:bg-[#06120C]">
+                {([['sip', 'Monthly SIP'], ['lump', 'One-Time Lumpsum']] as const).map(([type, label]) => {
+                  const active = investmentType === type;
+                  return (
+                    <button
+                      key={type}
+                      onClick={() => setInvestmentType(type)}
+                      aria-pressed={active}
+                      className={`relative min-w-0 rounded-full px-4 py-2 text-xs font-bold transition-colors active:scale-95 ${active ? 'text-white' : 'text-slate-600 hover:text-[#1E4D3B] dark:text-[#B9CFC0] dark:hover:text-white'}`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="investments-type"
+                          transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-[#1E4D3B] shadow-md dark:bg-[#2F7A5C]"
+                        />
+                      )}
+                      <span className="relative z-10">{label}</span>
+                    </button>
+                  );
+                })}
               </div>
 
-              <span className="text-[11px] text-slate-500 dark:text-[#A5B0C8] font-medium hidden sm:inline">
+              <span className="text-[11px] text-slate-500 dark:text-[#B9CFC0] font-medium hidden sm:inline">
                 {investmentType === 'sip' ? 'Disciplined Monthly Wealth' : 'Single Investment Horizon'}
               </span>
             </div>
@@ -258,15 +268,15 @@ export function Investments() {
             {/* Inputs & Hero Section */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
               {/* Left Column: Sliders & Form (7 cols) */}
-              <div className="lg:col-span-7 space-y-5 text-xs">
+              <div className="min-w-0 space-y-5 text-xs lg:col-span-7">
                 {/* Amount Input with Quick Chips */}
                 <div className="space-y-2">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-slate-700 dark:text-[#A5B0C8]">
+                    <span className="text-slate-700 dark:text-[#B9CFC0]">
                       {investmentType === 'sip' ? 'Monthly SIP Amount' : 'One-Time Lumpsum Amount'}
                     </span>
-                    <span className="font-mono text-base font-bold text-[#0D9488] dark:text-[#2DD4BF]">
-                      ₹{(investmentType === 'sip' ? sipAmount : lumpAmount).toLocaleString('en-IN')}
+                    <span className="font-mono text-base font-bold text-[#1E4D3B] dark:text-[#F5A524]">
+                      <AnimatedCounter value={investmentType === 'sip' ? sipAmount : lumpAmount} durationMs={550} />
                     </span>
                   </div>
 
@@ -280,7 +290,7 @@ export function Investments() {
                         if (investmentType === 'sip') setSipAmount(val);
                         else setLumpAmount(val);
                       }}
-                      className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#8B5CF6]"
+                      className="w-full rounded-2xl border border-[#E7E2D7] bg-[#FAF8F5] py-3 pl-8 pr-4 font-mono text-base font-bold text-slate-900 outline-none transition focus:border-[#1E4D3B] focus:ring-4 focus:ring-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#06120C] dark:text-white dark:focus:ring-[#F5A524]/20"
                     />
                   </div>
 
@@ -294,7 +304,8 @@ export function Investments() {
                           if (investmentType === 'sip') setSipAmount(chip);
                           else setLumpAmount(chip);
                         }}
-                        className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 dark:bg-[#0B1020] text-slate-600 dark:text-[#A5B0C8] hover:text-[#8B5CF6] border border-[#E7E2D7] dark:border-[#26304A] transition-all"
+                        aria-pressed={(investmentType === 'sip' ? sipAmount : lumpAmount) === chip}
+                        className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition active:scale-95 ${(investmentType === 'sip' ? sipAmount : lumpAmount) === chip ? 'bg-[#1E4D3B] text-white dark:bg-[#2F7A5C]' : 'border border-[#E7E2D7] bg-white text-slate-600 hover:border-[#1E4D3B]/40 hover:text-[#1E4D3B] dark:border-[#2F5D46] dark:bg-[#06120C] dark:text-[#B9CFC0]'}`}
                       >
                         {chip >= 100000 ? `₹${chip / 100000} Lakh` : `₹${chip.toLocaleString('en-IN')}`}
                       </button>
@@ -305,7 +316,7 @@ export function Investments() {
                 {/* Years Slider */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-slate-700 dark:text-[#A5B0C8]">Time Horizon</span>
+                    <span className="text-slate-700 dark:text-[#B9CFC0]">Time Horizon</span>
                     <span className="font-mono text-slate-900 dark:text-white font-bold">{years} Years</span>
                   </div>
                   <input
@@ -313,12 +324,13 @@ export function Investments() {
                     min="1"
                     max="30"
                     step="1"
+                    aria-label="Time horizon in years"
                     value={years}
                     onChange={(e) => setYears(Number(e.target.value))}
                     style={{
-                      background: `linear-gradient(to right, #8B5CF6 0%, #8B5CF6 ${((years - 1) / 29) * 100}%, rgba(148, 163, 184, 0.2) ${((years - 1) / 29) * 100}%, rgba(148, 163, 184, 0.2) 100%)`
+                      background: `linear-gradient(to right, #1E4D3B 0%, #1E4D3B ${((years - 1) / 29) * 100}%, rgba(148, 163, 184, 0.2) ${((years - 1) / 29) * 100}%, rgba(148, 163, 184, 0.2) 100%)`
                     }}
-                    className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-[#8B5CF6] transition-all"
+                    className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-[#1E4D3B] transition-all"
                   />
                   <div className="flex justify-between text-[10px] text-slate-400 font-mono">
                     <span>1 yr</span>
@@ -331,20 +343,21 @@ export function Investments() {
                 {/* CAGR Expected Return Slider + Presets */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-slate-700 dark:text-[#A5B0C8]">Expected Annual Return (CAGR)</span>
-                    <span className="font-mono text-[#0D9488] dark:text-[#2DD4BF] font-bold">{returnRate}%</span>
+                    <span className="text-slate-700 dark:text-[#B9CFC0]">Expected Annual Return (CAGR)</span>
+                    <span className="font-mono text-[#1E4D3B] dark:text-[#F5A524] font-bold">{returnRate}%</span>
                   </div>
                   <input
                     type="range"
                     min="6"
                     max="18"
                     step="0.5"
+                    aria-label="Expected annual return percent"
                     value={returnRate}
                     onChange={(e) => setReturnRate(Number(e.target.value))}
                     style={{
-                      background: `linear-gradient(to right, #2DD4BF 0%, #2DD4BF ${((returnRate - 6) / 12) * 100}%, rgba(148, 163, 184, 0.2) ${((returnRate - 6) / 12) * 100}%, rgba(148, 163, 184, 0.2) 100%)`
+                      background: `linear-gradient(to right, #D97706 0%, #D97706 ${((returnRate - 6) / 12) * 100}%, rgba(148, 163, 184, 0.2) ${((returnRate - 6) / 12) * 100}%, rgba(148, 163, 184, 0.2) 100%)`
                     }}
-                    className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-[#2DD4BF] transition-all"
+                    className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-[#D97706] transition-all"
                   />
 
                   {/* Asset Class Presets */}
@@ -360,10 +373,10 @@ export function Investments() {
                           key={p.rate}
                           type="button"
                           onClick={() => setReturnRate(p.rate)}
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all flex items-center gap-1 ${
+                          className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition active:scale-95 ${
                             returnRate === p.rate
-                              ? 'bg-[#2DD4BF]/20 text-[#0D9488] dark:text-[#2DD4BF] border border-[#2DD4BF]/40'
-                              : 'bg-slate-100 dark:bg-[#0B1020] text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                              ? 'bg-[#D97706]/20 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/40'
+                              : 'bg-slate-100 dark:bg-[#06120C] text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                           }`}
                         >
                           <IconComp className="h-3 w-3" />
@@ -376,40 +389,41 @@ export function Investments() {
               </div>
 
               {/* Right Column: Hero Result Card (5 cols) */}
-              <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-[#131A2E] text-white p-6 rounded-2xl border border-[#26304A] shadow-xl space-y-5">
+              <div className="min-w-0 space-y-5 rounded-[28px] border border-[#274435] bg-gradient-to-br from-slate-900 to-[#122A20] p-6 text-white shadow-xl lg:col-span-5">
                 <div>
                   <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
                     Projected Maturity Corpus ({years} Yrs)
                   </span>
-                  <div className="text-3xl sm:text-4xl font-black font-mono text-[#2DD4BF] mt-1">
-                    {futureValue >= 10000000 ? `₹${inCrores} Crores` : `₹${inLakhs} Lakhs`}
+                  <div className="mt-1 break-words font-mono text-3xl font-black text-[#F5A524] sm:text-4xl">
+                    <AnimatedCounter value={futureValue} durationMs={650} />
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    Pure profit of <span className="text-white font-bold">₹{wealthGain.toLocaleString('en-IN')}</span> (+{profitPercentage}%)
+                  <p className="mt-1 text-xs text-slate-400">
+                    {futureValue >= 10000000 ? `₹${inCrores} Crores` : `₹${inLakhs} Lakhs`} — pure profit of{' '}
+                    <AnimatedCounter value={wealthGain} durationMs={650} className="font-bold text-white" /> (+{profitPercentage}%)
                   </p>
+                  <LivingCurve className="mt-2 h-14 w-full opacity-80" />
                 </div>
 
                 {/* 2-Tone Ratio Bar: Out-of-pocket vs Market Wealth */}
                 <div className="space-y-1.5">
-                  <div className="h-3.5 w-full bg-slate-800 rounded-full overflow-hidden flex">
-                    <div 
-                      className="bg-[#8B5CF6] h-full" 
-                      style={{ width: `${Math.max(5, (totalInvested / (futureValue || 1)) * 100)}%` }} 
+                  <div className="relative h-3.5 w-full overflow-hidden rounded-full bg-[#D97706]" title="Market Profit">
+                    <motion.div
+                      className="absolute inset-y-0 left-0 w-full origin-left bg-[#2F7A5C]"
+                      initial={false}
+                      animate={{ scaleX: Math.min(1, Math.max(0.05, totalInvested / (futureValue || 1))) }}
+                      transition={{ duration: reduce ? 0 : 0.8, ease: EASE }}
+                      style={{ willChange: 'transform' }}
                       title="Total Invested"
-                    />
-                    <div 
-                      className="bg-[#2DD4BF] h-full flex-1" 
-                      title="Market Profit"
                     />
                   </div>
                   <div className="flex justify-between text-[10px] font-mono">
-                    <span className="text-[#8B5CF6] font-semibold flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-[#8B5CF6]" />
-                      Invested: ₹{totalInvested.toLocaleString('en-IN')}
+                    <span className="flex min-w-0 items-center gap-1 font-semibold text-[#7FC8A4]">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#2F7A5C]" />
+                      Invested: <AnimatedCounter value={totalInvested} durationMs={650} />
                     </span>
-                    <span className="text-[#2DD4BF] font-semibold flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-[#2DD4BF]" />
-                      Profit: ₹{wealthGain.toLocaleString('en-IN')}
+                    <span className="flex min-w-0 items-center gap-1 font-semibold text-[#F5A524]">
+                      <span className="w-2 h-2 rounded-full bg-[#D97706]" />
+                      Profit: <AnimatedCounter value={wealthGain} durationMs={650} />
                     </span>
                   </div>
                 </div>
@@ -417,10 +431,10 @@ export function Investments() {
                 {/* Capital Gains Tax Tip */}
                 <div className="pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <Lightbulb className="h-3.5 w-3.5 text-[#2DD4BF] shrink-0" />
+                    <Lightbulb className="h-3.5 w-3.5 text-[#D97706] shrink-0" />
                     <span>₹1.25 Lakh/year is tax-free under Sec 112A</span>
                   </span>
-                  <Link to="/library" className="text-[#8B5CF6] hover:underline font-bold">
+                  <Link to="/library" className="shrink-0 font-bold text-[#7FC8A4] hover:underline">
                     View Rules →
                   </Link>
                 </div>
@@ -450,43 +464,61 @@ export function Investments() {
                 amount: Math.round(investmentType === 'sip' ? sipAmount * ((Math.pow(1 + monthlyRate, 300) - 1) / monthlyRate) * (1 + monthlyRate) : lumpAmount * Math.pow(1 + returnRate / 100, 25)),
               },
             ].map((m, idx) => (
-              <div key={idx} className="bg-white dark:bg-[#131A2E] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm space-y-2">
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: reduce ? 0 : 36 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : idx * 0.14, ease: EASE }}
+                whileHover={reduce ? undefined : { y: -5 }}
+                style={{ willChange: 'transform, opacity' }}
+                className="min-w-0 space-y-2 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 dark:text-[#A5B0C8]">{m.period}</span>
-                  <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-[#8B5CF6]/15 text-[#7C3AED] dark:text-[#8B5CF6]">
+                  <span className="text-xs font-bold text-slate-500 dark:text-[#B9CFC0]">{m.period}</span>
+                  <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4]">
                     {m.badge}
                   </span>
                 </div>
-                <div className="text-xl font-black font-mono text-[#0D9488] dark:text-[#2DD4BF]">
+                <div className="break-words font-serif text-2xl font-semibold text-[#1E4D3B] dark:text-[#F5A524]">
                   ₹{(m.amount >= 10000000 ? (m.amount / 10000000).toFixed(2) + ' Cr' : (m.amount / 100000).toFixed(1) + ' L')}
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-[#A5B0C8]">{m.title}</p>
-              </div>
+                <p className="text-sm text-slate-500 dark:text-[#B9CFC0]">{m.title}</p>
+                <MiniBars tone="#2F7A5C" className="h-8 pt-1" />
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* TAB 2: SWP (SYSTEMATIC WITHDRAWAL PLAN) */}
       {activeTab === 'swp' && (
-        <div className="bg-white dark:bg-[#131A2E] p-6 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm space-y-6 transition-colors duration-300">
-          <div className="space-y-1 pb-4 border-b border-[#E7E2D7] dark:border-[#26304A]">
-            <h3 className="font-bold text-slate-900 dark:text-white text-base">
+        <motion.div
+          key="swp"
+          initial={{ opacity: 0, y: reduce ? 0 : 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduce ? 0 : -14 }}
+          transition={{ duration: reduce ? 0.15 : 0.55, ease: EASE }}
+          style={{ willChange: 'transform, opacity' }}
+          className="mt-6 min-w-0 space-y-6 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-8"
+        >
+          <div className="space-y-1 pb-4 border-b border-[#E7E2D7] dark:border-[#2F5D46]">
+            <h3 className="font-serif text-2xl font-semibold text-slate-900 dark:text-white">
               Systematic Withdrawal Plan (SWP) Simulator
             </h3>
-            <p className="text-xs text-slate-500 dark:text-[#A5B0C8]">
+            <p className="text-xs text-slate-500 dark:text-[#B9CFC0]">
               Simulate regular monthly payouts from your corpus while your remaining balance continues compounding.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
             {/* Inputs (7 cols) */}
-            <div className="lg:col-span-7 space-y-5 text-xs">
+            <div className="min-w-0 space-y-5 text-xs lg:col-span-7">
               {/* Total Corpus */}
               <div className="space-y-1.5">
                 <div className="flex justify-between font-semibold">
-                  <span className="text-slate-700 dark:text-[#A5B0C8]">Total Initial Corpus</span>
-                  <span className="font-mono text-[#0D9488] dark:text-[#2DD4BF] font-bold">
+                  <span className="text-slate-700 dark:text-[#B9CFC0]">Total Initial Corpus</span>
+                  <span className="font-mono text-[#1E4D3B] dark:text-[#F5A524] font-bold">
                     ₹{(initialCorpus / 10000000).toFixed(2)} Crores
                   </span>
                 </div>
@@ -494,15 +526,15 @@ export function Investments() {
                   type="number"
                   value={initialCorpus}
                   onChange={(e) => setInitialCorpus(Math.max(0, Number(e.target.value)))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#8B5CF6]"
+                  className="w-full rounded-2xl border border-[#E7E2D7] bg-[#FAF8F5] px-4 py-3 font-mono text-base font-bold text-slate-900 outline-none transition focus:border-[#1E4D3B] focus:ring-4 focus:ring-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#06120C] dark:text-white dark:focus:ring-[#F5A524]/20"
                 />
               </div>
 
               {/* Monthly Withdrawal Desired */}
               <div className="space-y-1.5">
                 <div className="flex justify-between font-semibold">
-                  <span className="text-slate-700 dark:text-[#A5B0C8]">Desired Monthly Payout (Pension)</span>
-                  <span className="font-mono text-[#7C3AED] dark:text-[#8B5CF6] font-bold">
+                  <span className="text-slate-700 dark:text-[#B9CFC0]">Desired Monthly Payout (Pension)</span>
+                  <span className="font-mono text-[#173D2E] dark:text-[#7FC8A4] font-bold">
                     ₹{monthlyWithdrawal.toLocaleString('en-IN')}/mo
                   </span>
                 </div>
@@ -510,14 +542,14 @@ export function Investments() {
                   type="number"
                   value={monthlyWithdrawal}
                   onChange={(e) => setMonthlyWithdrawal(Math.max(0, Number(e.target.value)))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white font-mono text-sm font-bold outline-none focus:border-[#8B5CF6]"
+                  className="w-full rounded-2xl border border-[#E7E2D7] bg-[#FAF8F5] px-4 py-3 font-mono text-base font-bold text-slate-900 outline-none transition focus:border-[#1E4D3B] focus:ring-4 focus:ring-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#06120C] dark:text-white dark:focus:ring-[#F5A524]/20"
                 />
               </div>
 
               {/* Portfolio Growth Rate Slider */}
               <div className="space-y-1.5">
                 <div className="flex justify-between font-semibold">
-                  <span className="text-slate-700 dark:text-[#A5B0C8]">Conservative Hybrid Growth Rate</span>
+                  <span className="text-slate-700 dark:text-[#B9CFC0]">Conservative Hybrid Growth Rate</span>
                   <span className="font-mono text-slate-900 dark:text-white font-bold">{swpGrowthRate}%</span>
                 </div>
                 <input
@@ -525,9 +557,13 @@ export function Investments() {
                   min="6"
                   max="14"
                   step="0.5"
+                  aria-label="Conservative hybrid growth rate percent"
                   value={swpGrowthRate}
                   onChange={(e) => setSwpGrowthRate(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-100 dark:bg-[#0B1020] rounded-lg appearance-none cursor-pointer accent-[#8B5CF6]"
+                  style={{
+                    background: `linear-gradient(to right, #1E4D3B 0%, #1E4D3B ${((swpGrowthRate - 6) / 8) * 100}%, rgba(148, 163, 184, 0.2) ${((swpGrowthRate - 6) / 8) * 100}%, rgba(148, 163, 184, 0.2) 100%)`
+                  }}
+                  className="h-2 w-full cursor-pointer appearance-none rounded-lg accent-[#1E4D3B] transition-all"
                 />
                 <div className="flex justify-between text-[10px] text-slate-400 font-mono">
                   <span>6% (Debt Heavy)</span>
@@ -538,12 +574,12 @@ export function Investments() {
             </div>
 
             {/* SWP Verdict Card (5 cols) */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-[#131A2E] text-white p-6 rounded-2xl border border-[#26304A] shadow-xl space-y-4 flex flex-col justify-between">
+            <div className="flex min-w-0 flex-col justify-between space-y-4 rounded-[28px] border border-[#274435] bg-gradient-to-br from-slate-900 to-[#122A20] p-6 text-white shadow-xl lg:col-span-5">
               <div>
                 <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
                   Corpus Longevity Verdict
                 </span>
-                <div className="text-2xl sm:text-3xl font-black text-[#2DD4BF] mt-1 font-mono">
+                <div className="mt-1 break-words font-serif text-3xl font-semibold text-[#F5A524]">
                   {isCorpusPerpetual ? 'Never Depletes (Perpetual)' : `Lasts ${swpYearsLasted} Years`}
                 </div>
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
@@ -553,20 +589,22 @@ export function Investments() {
                 </p>
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-slate-800 text-xs">
+              <LivingCurve className="h-14 w-full opacity-80" />
+              <div className="space-y-2 border-t border-slate-800 pt-3 text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-400">Total Payouts Received:</span>
-                  <span className="font-mono font-bold text-white">₹{totalWithdrawn.toLocaleString('en-IN')}</span>
+                  <AnimatedCounter value={totalWithdrawn} durationMs={650} className="font-mono font-bold text-white" />
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Remaining Balance:</span>
-                  <span className="font-mono font-bold text-[#2DD4BF]">₹{Math.round(remainingCorpus).toLocaleString('en-IN')}</span>
+                  <AnimatedCounter value={Math.round(remainingCorpus)} durationMs={650} className="font-mono font-bold text-[#F5A524]" />
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

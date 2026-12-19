@@ -26,7 +26,7 @@ export function ModeSelector({ selectedMode, onModeChange, income = 0, showTitle
       title: 'Quick Comparison',
       description: 'Side-by-side view for both regimes',
       icon: TrendingUp,
-      color: 'from-purple-500 to-purple-600',
+      color: 'from-emerald-500 to-emerald-600',
       recommended: income > 1500000
     },
     {
@@ -74,8 +74,8 @@ export function ModeSelector({ selectedMode, onModeChange, income = 0, showTitle
               onClick={() => onModeChange(mode.id)}
               className={`relative cursor-pointer rounded-2xl border-2 p-4 transition-all duration-200 ${
                 isSelected
-                  ? 'border-[#8B5CF6] bg-[#8B5CF6]/10 dark:bg-[#8B5CF6]/20 shadow-md ring-1 ring-[#8B5CF6]'
-                  : 'border-[#E7E2D7] dark:border-[#26304A] bg-white dark:bg-[#131A2E] hover:border-[#8B5CF6]/50'
+                  ? 'border-[#1E4D3B] bg-[#1E4D3B]/10 dark:bg-[#1E4D3B]/20 shadow-md ring-1 ring-[#1E4D3B]'
+                  : 'border-[#E7E2D7] dark:border-[#2F5D46] bg-white dark:bg-[#173A2B] hover:border-[#1E4D3B]/50'
               }`}
             >
               {mode.recommended && (
@@ -83,7 +83,7 @@ export function ModeSelector({ selectedMode, onModeChange, income = 0, showTitle
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 0.5 + index * 0.1, type: 'spring' }}
-                  className="absolute -top-2 -right-2 bg-gradient-to-r from-[#8B5CF6] to-[#2DD4BF] text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow-md"
+                  className="absolute -top-2 -right-2 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow-md"
                 >
                   Recommended
                 </motion.div>
@@ -98,7 +98,7 @@ export function ModeSelector({ selectedMode, onModeChange, income = 0, showTitle
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
                     {mode.title}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-[#A5B0C8] line-clamp-2">
+                  <p className="text-xs text-slate-500 dark:text-[#B9CFC0] line-clamp-2">
                     {mode.description}
                   </p>
                 </div>
@@ -108,7 +108,7 @@ export function ModeSelector({ selectedMode, onModeChange, income = 0, showTitle
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring' }}
-                    className="w-5 h-5 bg-[#8B5CF6] rounded-full flex items-center justify-center"
+                    className="w-5 h-5 bg-[#1E4D3B] rounded-full flex items-center justify-center"
                   >
                     <CheckCircle className="h-3.5 w-3.5 text-white" />
                   </motion.div>

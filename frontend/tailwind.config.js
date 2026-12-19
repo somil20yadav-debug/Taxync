@@ -7,33 +7,34 @@ export default {
       colors: {
         fintech: {
           bg: {
-            dark: '#0B1020',
+            dark: '#06120C',
             light: '#F5F2EB', // Warm Linen
           },
           card: {
-            dark: '#131A2E',
+            dark: '#173A2B',
             light: '#FFFFFF',
           },
           border: {
-            dark: '#26304A',
+            dark: '#2F5D46',
             light: '#E7E2D7', // Warm border
           },
           brand: {
-            DEFAULT: '#8B5CF6',
-            light: '#7C3AED',
+            DEFAULT: '#1E4D3B',
+            light: '#173D2E',
           },
           mint: {
-            DEFAULT: '#2DD4BF',
-            light: '#0D9488',
+            DEFAULT: '#D97706',
+            light: '#B45309',
           },
           rose: {
-            DEFAULT: '#FB7185',
+            DEFAULT: '#E07856',
             light: '#E11D48',
           },
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
       },
     },
   },

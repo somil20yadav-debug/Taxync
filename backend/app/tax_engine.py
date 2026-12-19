@@ -143,18 +143,20 @@ def process_tax_calculation(req: TaxCalculationRequest) -> Dict[str, Any]:
     # Old Regime deductions breakdown
     old_deductions = {
         "standard_deduction": old_std_deduction,
-        "section80C": min(req.section80C, 150000.0),
-        "section80D": min(req.section80D, 100000.0),
-        "hra": min(req.hra, req.income * 0.5),  # HRA capped at 50% max
-        "home_loan_interest": min(req.home_loan_interest, 200000.0),
-        "edu_loan_interest": req.edu_loan_interest,
-        "donations": req.donations,
+        "section80C": min(max(req.section80C, 0.0), 150000.0),
+        "section80D": min(max(req.section80D, 0.0), 100000.0),
+        "hra": min(max(req.hra, 0.0), req.income * 0.5),  # HRA capped at 50% max
+        "home_loan_interest": min(max(req.home_loan_interest, 0.0), 200000.0),
+        "edu_loan_interest": max(req.edu_loan_interest, 0.0),
+        "donations": max(req.donations, 0.0),
         "advanced_deductions": adv_ded,
     }
     
     total_old_deductions = sum(old_deductions.values())
     old_tax = calculate_old_regime_tax(req.income, total_old_deductions)
-    new_tax = calculate_new_regime_tax(req.income, req.standard_deduction)
+    # Cap at the statutory limit: an uncapped/corrupt standard_deduction
+    # previously wiped New Regime tax to 0 at any income (18L bug).
+    new_tax = calculate_new_regime_tax(req.income, min(max(req.standard_deduction, 0.0), 75000.0))
 
     # WINNER LOGIC: The LOWER tax MUST win!
     # Savings is the positive difference saved by choosing the winner.
