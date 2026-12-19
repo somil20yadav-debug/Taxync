@@ -61,16 +61,20 @@ export function Login() {
         {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
       </button>
 
-      {/* Badi tax curve: poori chaudi mein sweep, logo ke peeche */}
-      <svg className="pointer-events-none absolute inset-x-0 top-[16%] z-0 h-[46vh] w-full" viewBox="0 0 1000 320" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <motion.path d="M-20 300 C220 292 400 238 590 148 C740 78 880 34 1020 42 L1020 320 L-20 320 Z" fill="#1E4D3B" fillOpacity="0.07"
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.9 }} />
-        <motion.path d="M-20 300 C220 292 400 238 590 148 C740 78 880 34 1020 42" className="stroke-[#1E4D3B] dark:stroke-[#7FC8A4]" strokeOpacity="0.85" strokeWidth="9" strokeLinecap="round" vectorEffect="non-scaling-stroke"
-          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
-        <motion.circle cx="880" cy="40" r="17" fill="#D97706" stroke="#F5F2EB" strokeWidth="5"
+      {/* Naram tax curve: headline ke peeche halki uthaan, text ko kaate nahi */}
+      <div className="pointer-events-none absolute inset-x-0 top-[30%] z-0 h-[20vh]" aria-hidden="true">
+        <svg className="h-full w-full" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none">
+          <motion.path d="M-20 168 C240 160 430 132 620 104 C770 82 900 74 1020 82 L1020 200 L-20 200 Z" fill="#1E4D3B" fillOpacity="0.035"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.9 }} />
+          <motion.path d="M-20 168 C240 160 430 132 620 104 C770 82 900 74 1020 82" className="stroke-[#1E4D3B] dark:stroke-[#7FC8A4]" strokeOpacity="0.4" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke"
+            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
+        </svg>
+        <motion.span
           initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 1.65, type: 'spring', stiffness: 320, damping: 12 }} style={{ transformOrigin: '880px 40px' }} />
-      </svg>
+          transition={{ delay: 1.65, type: 'spring', stiffness: 320, damping: 12 }}
+          className="absolute right-[15%] top-[30%] block h-5 w-5 shrink-0 rounded-full bg-[#D97706] ring-4 ring-[#F5F2EB] dark:ring-[#06120C]"
+        />
+      </div>
 
       <div className="relative z-10 w-full max-w-sm text-center">
         <motion.div {...fadeUp(0)} className="relative">
