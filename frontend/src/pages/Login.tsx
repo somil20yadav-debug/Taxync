@@ -62,8 +62,19 @@ export function Login() {
       </button>
 
       <div className="relative z-10 w-full max-w-sm text-center">
-        <motion.div {...fadeUp(0)}>
+        <motion.div {...fadeUp(0)} className="relative">
+          <svg className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-40 w-[140%] max-w-none -translate-x-1/2 -translate-y-[62%]" viewBox="0 0 600 200" fill="none" aria-hidden="true">
+            <motion.path d="M10 175 C150 170 230 150 320 95 C400 46 480 22 590 14" stroke="#1E4D3B" strokeOpacity="0.28" strokeWidth="3" strokeLinecap="round"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, delay: 0.25, ease: 'easeOut' }} />
+            <motion.path d="M10 188 C170 186 280 168 380 122 C460 86 525 58 590 46" stroke="#D97706" strokeOpacity="0.35" strokeWidth="2.5" strokeLinecap="round"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, delay: 0.45, ease: 'easeOut' }} />
+            <motion.circle cx="590" cy="14" r="9" fill="#D97706"
+              initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 1.55, type: 'spring', stiffness: 380, damping: 13 }} style={{ transformOrigin: '590px 14px' }} />
+          </svg>
+          <div className="relative z-10">
           <AnimatedLogo className="text-6xl sm:text-7xl" />
+          </div>
           <h1 className="mt-5 font-serif text-xl sm:text-2xl font-medium text-[#1E4D3B]/80 dark:text-[#F5F2EB]/85">
             Your tax, finally clear.
           </h1>
@@ -71,7 +82,7 @@ export function Login() {
 
         <div className="mt-14 space-y-3">
           <motion.button {...fadeUp(0.35)} type="button" disabled={isLoading}
-            onClick={() => setError('Google login jald aa raha hai — abhi Try Demo se andar jao.')}
+            onClick={() => setError('Google login is coming soon — use Try Demo for now.')}
             className="w-full py-4 rounded-full bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] text-base font-semibold text-slate-900 dark:text-white shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.8c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>
             Continue with Google
@@ -79,7 +90,7 @@ export function Login() {
 
           <motion.button {...fadeUp(0.5)} type="button" disabled={isLoading} onClick={handleOneClickDemo}
             className="w-full py-4 rounded-full bg-[#1E4D3B] hover:bg-[#173D2E] text-base font-semibold text-[#F5F2EB] shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50">
-            {isLoading ? 'Khul raha hai…' : 'Try Demo'}
+            {isLoading ? 'Opening…' : 'Try Demo'}
           </motion.button>
         </div>
 
@@ -87,7 +98,7 @@ export function Login() {
           {!showEmailForm ? (
             <button type="button" onClick={() => { setShowEmailForm(true); setError(''); }}
               className="text-sm font-medium text-slate-500 dark:text-[#B9CFC0] underline decoration-[#D97706] decoration-2 underline-offset-4 hover:text-[#1E4D3B] dark:hover:text-white transition-colors">
-              Email se login karo
+              Log in with email
             </button>
           ) : (
             <motion.form onSubmit={handleLogin}
@@ -114,7 +125,7 @@ export function Login() {
                 Sign In <ArrowRight className="h-4 w-4" />
               </button>
               <p className="pt-1 text-center text-xs text-slate-500 dark:text-[#B9CFC0]">
-                Account nahi hai?{' '}
+                No account yet?{' '}
                 <Link to="/signup" className="font-semibold text-[#1E4D3B] dark:text-[#7FC8A4] hover:underline">Create free account</Link>
               </p>
             </motion.form>
@@ -136,7 +147,7 @@ export function Login() {
               transition={{ duration: 1.0, ease: 'easeOut' }}
               className="mb-6 block h-7 w-7 rounded-full bg-[#D97706]" />
             <p className="font-serif text-5xl font-semibold text-[#F5F2EB]">Taxync<span className="text-[#D97706]">.</span></p>
-            <p className="mt-3 text-base text-[#F5F2EB]/85">Dashboard khul raha hai…</p>
+            <p className="mt-3 text-base text-[#F5F2EB]/85">Opening your dashboard…</p>
           </motion.div>
         )}
       </AnimatePresence>

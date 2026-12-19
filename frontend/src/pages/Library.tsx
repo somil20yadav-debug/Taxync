@@ -320,10 +320,10 @@ export function Library() {
       >
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D97706]">Taxync Library</p>
         <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] text-[#1E4D3B] dark:text-[#F5F2EB] sm:text-6xl">
-          Tax, samjho<span className="text-[#D97706]">.</span>
+          Tax, understood<span className="text-[#D97706]">.</span>
         </h1>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-[#B9CFC0]">
-          Har section, saaf bhasha mein — limit kitni hai, kitna bachega, aur asli example ke saath.
+          Every section in plain language — the limit, what you save, and a real example.
         </p>
 
         {/* Bada search */}
@@ -333,7 +333,7 @@ export function Library() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search karo — 80C, HRA, NPS, 112A…"
+            placeholder="Search — 80C, HRA, NPS, 112A…"
             className="w-full rounded-full border border-[#E7E2D7] bg-white py-4 pl-14 pr-5 text-base font-medium text-slate-900 shadow-sm outline-none transition focus:border-[#1E4D3B] focus:ring-4 focus:ring-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B] dark:text-white dark:placeholder:text-[#B9CFC0]/60"
           />
         </div>
@@ -364,7 +364,7 @@ export function Library() {
       {filteredLaws.length === 0 ? (
         <div className="mt-14 text-center">
           <p className="font-serif text-2xl text-[#1E4D3B] dark:text-[#F5F2EB]">Kuch nahi mila<span className="text-[#D97706]">.</span></p>
-          <p className="mt-2 text-sm text-slate-500 dark:text-[#B9CFC0]">Doosra shabd try karo, jaise 80C ya HRA.</p>
+          <p className="mt-2 text-sm text-slate-500 dark:text-[#B9CFC0]">Try another term, like 80C or HRA.</p>
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -408,7 +408,7 @@ export function Library() {
                     <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">{item.maxLimit}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#D97706]">Max bachat</div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#D97706]">Max saving</div>
                     <div className="mt-1 text-sm font-bold text-[#1E4D3B] dark:text-[#F5A524]">{item.maxTaxSaved}</div>
                   </div>
                 </div>
@@ -419,7 +419,7 @@ export function Library() {
                   className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[#1E4D3B]/25 px-4 py-2.5 text-sm font-bold text-[#1E4D3B] transition active:scale-95 dark:border-[#7FC8A4]/40 dark:text-[#7FC8A4]"
                 >
                   <Lightbulb className="h-4 w-4 text-[#D97706]" />
-                  {isExpanded ? 'Example band karo' : 'Asli example dekho'}
+                  {isExpanded ? 'Hide example' : 'See a real example'}
                   <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
                 </button>
 
