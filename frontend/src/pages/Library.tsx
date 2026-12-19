@@ -418,7 +418,6 @@ export function Library() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : (i % 2) * 0.16, ease: EASE }}
                 whileHover={reduce ? undefined : { y: -5 }}
-                whileTap={reduce ? undefined : { scale: 0.985 }}
                 className="flex min-w-0 flex-col rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-7"
               >
                 <div className="flex items-center justify-between gap-3">
@@ -462,27 +461,30 @@ export function Library() {
 
                 <button
                   type="button"
+                  aria-expanded={isExpanded}
                   onClick={() => setExpandedId(isExpanded ? null : item.id)}
                   className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[#1E4D3B]/25 px-4 py-2.5 text-sm font-bold text-[#1E4D3B] transition active:scale-95 dark:border-[#7FC8A4]/40 dark:text-[#7FC8A4]"
                 >
                   <Lightbulb className="h-4 w-4 text-[#D97706]" />
                   {isExpanded ? 'Hide example' : 'See a real example'}
-                  <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isExpanded ? 'rotate-180' : ''}`} />
                 </button>
 
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {isExpanded && (
                     <motion.div
-                      initial={{ opacity: 0, y: reduce ? 0 : -10, scale: reduce ? 1 : 0.985 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: reduce ? 0 : -6, scale: reduce ? 1 : 0.99 }}
-                      transition={{ duration: reduce ? 0.15 : 0.65, ease: EASE }}
-                      style={{ transformOrigin: '50% 0%' }}
+                      key="example"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reduce ? 0.15 : 0.55, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="mt-4 rounded-2xl border-l-4 border-[#D97706] bg-[#D97706]/5 p-4 text-sm leading-7 text-slate-700 dark:text-slate-200">
-                        {item.realWorldExample}
-                      </p>
+                      <div className="pt-4">
+                        <p className="rounded-2xl border-l-4 border-[#D97706] bg-[#D97706]/5 p-4 text-sm leading-7 text-slate-700 dark:text-slate-200">
+                          {item.realWorldExample}
+                        </p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
