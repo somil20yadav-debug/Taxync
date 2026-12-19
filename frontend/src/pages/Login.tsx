@@ -61,17 +61,19 @@ export function Login() {
         {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
       </button>
 
+      {/* Badi tax curve: poori chaudi mein sweep, logo ke peeche */}
+      <svg className="pointer-events-none absolute inset-x-0 top-[16%] z-0 h-[46vh] w-full" viewBox="0 0 1000 320" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <motion.path d="M-20 300 C220 292 400 238 590 148 C740 78 880 34 1020 42 L1020 320 L-20 320 Z" fill="#1E4D3B" fillOpacity="0.07"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.9 }} />
+        <motion.path d="M-20 300 C220 292 400 238 590 148 C740 78 880 34 1020 42" className="stroke-[#1E4D3B] dark:stroke-[#7FC8A4]" strokeOpacity="0.85" strokeWidth="9" strokeLinecap="round" vectorEffect="non-scaling-stroke"
+          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
+        <motion.circle cx="880" cy="40" r="17" fill="#D97706" stroke="#F5F2EB" strokeWidth="5"
+          initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 1.65, type: 'spring', stiffness: 320, damping: 12 }} style={{ transformOrigin: '880px 40px' }} />
+      </svg>
+
       <div className="relative z-10 w-full max-w-sm text-center">
         <motion.div {...fadeUp(0)} className="relative">
-          <svg className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-40 w-[140%] max-w-none -translate-x-1/2 -translate-y-[62%]" viewBox="0 0 600 200" fill="none" aria-hidden="true">
-            <motion.path d="M10 175 C150 170 230 150 320 95 C400 46 480 22 590 14" stroke="#1E4D3B" strokeOpacity="0.28" strokeWidth="3" strokeLinecap="round"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, delay: 0.25, ease: 'easeOut' }} />
-            <motion.path d="M10 188 C170 186 280 168 380 122 C460 86 525 58 590 46" stroke="#D97706" strokeOpacity="0.35" strokeWidth="2.5" strokeLinecap="round"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, delay: 0.45, ease: 'easeOut' }} />
-            <motion.circle cx="590" cy="14" r="9" fill="#D97706"
-              initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 1.55, type: 'spring', stiffness: 380, damping: 13 }} style={{ transformOrigin: '590px 14px' }} />
-          </svg>
           <div className="relative z-10">
           <AnimatedLogo className="text-6xl sm:text-7xl" />
           </div>
