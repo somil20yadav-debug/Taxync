@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { useLocation, useOutlet } from 'react-router-dom';

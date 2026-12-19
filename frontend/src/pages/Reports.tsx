@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { CurveMark, LivingCurve, MiniBars, ProgressRing, EASE } from '../components/motion';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
@@ -50,7 +50,7 @@ export function Reports() {
             old_regime_tax: 163800,
             new_regime_tax: 0,
             savings: 163800,
-            recommended_regime: 'New Regime'
+            winner: 'New Regime'
           },
           timestamp: new Date().toISOString()
         });
@@ -108,7 +108,7 @@ export function Reports() {
     try {
       const s = localStorage.getItem('taxync_user_profile');
       if (s) return JSON.parse(s);
-    } catch (e) {}
+    } catch { /* ignore */ }
     return null;
   })();
   const taxpayerName = savedProfile?.name || '[Your Name]';

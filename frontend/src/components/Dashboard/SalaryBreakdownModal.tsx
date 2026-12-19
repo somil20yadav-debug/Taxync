@@ -1,17 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Building2, 
-  HelpCircle, 
-  IndianRupee, 
-  Minus, 
-  Plus, 
-  ShieldCheck, 
-  Wallet, 
+import {
+  Wallet,
   X,
-  CreditCard,
-  Briefcase,
-  AlertCircle
+  AlertCircle,
 } from 'lucide-react';
 
 interface SalaryBreakdownModalProps {

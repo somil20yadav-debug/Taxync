@@ -9,26 +9,21 @@ import { TaxForm } from '../components/Dashboard/TaxForm';
 import { TaxSummaryCards } from '../components/Dashboard/TaxSummaryCards';
 import { TaxAnalytics } from '../components/Dashboard/TaxAnalytics';
 import { animateResultBeats } from '../components/Dashboard/gsapMotion';
-import { TaxAdvisor } from '../components/Dashboard/TaxAdvisor';
+
 import { TaxSimulator } from '../components/Dashboard/TaxSimulator';
 import { WealthCompoundingCard } from '../components/Dashboard/WealthCompoundingCard';
-import { March31ActionPlan } from '../components/Dashboard/March31ActionPlan';
+
 import { InHandWaterfall, RegimeBattle, SavingsJourney, VerdictShareCard } from '../components/Dashboard/ResultStories';
 import { ResultCarousel } from '../components/Dashboard/ResultCarousel';
-import { 
-  Sun, 
-  Moon, 
-  ChevronDown, 
-  Sparkles, 
-  Check, 
-  Download, 
-  Wallet, 
-  FileText,
+import {
+  ChevronDown,
+  Sparkles,
+  Check,
+  Download,
   Lightbulb,
   CalendarClock,
-  ArrowUpRight
+  ArrowUpRight,
 } from 'lucide-react';
-import { useTheme } from '../contexts/ThemeContext';
 
 // Band rehne wale heavy overlays lazy: scanner ka pdfjs aur onboarding
 // dashboard ke pehle render/main bundle mein nahi aate — pehli baar
@@ -84,14 +79,13 @@ const SCENARIOS = [
 ];
 
 export const Dashboard: React.FC = () => {
-  const { theme, toggleTheme } = useTheme();
   const [formData, setFormData] = useState<TaxFormData>(() => {
     try {
       const saved = localStorage.getItem('taxync_saved_form');
       // Merge over defaults + sanitise: raw saved state (missing/corrupt
       // fields) previously flowed into the calculation and could zero it.
       if (saved) return { ...INITIAL_FORM, ...sanitizeTaxFormData(JSON.parse(saved)) };
-    } catch (e) {}
+    } catch { /* ignore */ }
     return INITIAL_FORM;
   });
   const [taxResult, setTaxResult] = useState<TaxResult | null>(null);
@@ -116,7 +110,7 @@ export const Dashboard: React.FC = () => {
   // (scanner ka bada pdfjs nahi — wo sirf khulne par aayega)
   useEffect(() => {
     const t = setTimeout(() => {
-      const idle = (window as any).requestIdleCallback as ((cb: () => void) => void) | undefined;
+      const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
       const load = () => {
         import('../components/OnboardingWizard');
         import('../components/Dashboard/TaxInsightsDrawer');
@@ -129,10 +123,10 @@ export const Dashboard: React.FC = () => {
   const resultRef = useRef<HTMLDivElement>(null);
   // Login ke turant baad aaye hain to cards stagger se uthenge
   const [justLoggedIn] = useState(() => {
-    try { return sessionStorage.getItem('taxync_just_logged_in') === '1'; } catch (e) { return false; }
+    try { return sessionStorage.getItem('taxync_just_logged_in') === '1'; } catch { return false; }
   });
   useEffect(() => {
-    try { sessionStorage.removeItem('taxync_just_logged_in'); } catch (e) {}
+    try { sessionStorage.removeItem('taxync_just_logged_in'); } catch { /* ignore */ }
   }, []);
 
   // Calculate result beats GSAP timeline se (sirf result, baaki framer-motion)
@@ -175,11 +169,11 @@ export const Dashboard: React.FC = () => {
   useEffect(() => {
     const mainEl = document.querySelector('main');
     let frame = 0;
-    const handleScroll = (e: any) => {
+    const handleScroll = (e: Event) => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const scrollPos = e.target.scrollTop || window.scrollY || 0;
+        const scrollPos = (e.target as HTMLElement | null)?.scrollTop || window.scrollY || 0;
         const next = Math.min(1, scrollPos / 180);
         setHeroShrink((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
       });
@@ -197,7 +191,7 @@ export const Dashboard: React.FC = () => {
     setFormData(updated);
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
-    } catch (e) {}
+    } catch { /* ignore */ }
     setShowResult(false);
   };
 
@@ -233,7 +227,7 @@ export const Dashboard: React.FC = () => {
           updatedAt: Date.now()
         }));
         window.dispatchEvent(new Event('savingsSurplusUpdated'));
-      } catch (e) {}
+      } catch { /* ignore */ }
     } catch (err) {
       console.error('Calculation error:', err);
     } finally {
@@ -247,7 +241,7 @@ export const Dashboard: React.FC = () => {
     setFormData(updated);
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
-    } catch (e) {}
+    } catch { /* ignore */ }
     setShowResult(false);
   };
 
@@ -258,7 +252,7 @@ export const Dashboard: React.FC = () => {
     setFormData(updated);
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
-    } catch (e) {}
+    } catch { /* ignore */ }
     setShowResult(false);
   };
 
@@ -267,7 +261,7 @@ export const Dashboard: React.FC = () => {
     setFormData(INITIAL_FORM);
     try {
       localStorage.removeItem('taxync_saved_form');
-    } catch (e) {}
+    } catch { /* ignore */ }
     setShowResult(false);
   };
 
@@ -286,8 +280,8 @@ export const Dashboard: React.FC = () => {
   useEffect(() => {
 
     const handleScannerOpen = () => setIsScannerOpen(true);
-    const handleLoadScenario = (e: any) => {
-      const targetId = e.detail;
+    const handleLoadScenario = (e: Event) => {
+      const targetId = (e as CustomEvent<string>).detail;
       const found = SCENARIOS.find(s => s.id === targetId);
       if (found) {
         handleScenarioSelect(found);
@@ -310,7 +304,7 @@ export const Dashboard: React.FC = () => {
     }
   }, [hasSeenOnboarding]);
 
-  const handleOnboardingComplete = (data: any) => {
+  const handleOnboardingComplete = (data: { income?: string }) => {
     if (data.income) {
       const updated = { ...formData, income: Number(data.income) };
       setFormData(updated);

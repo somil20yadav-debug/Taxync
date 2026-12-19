@@ -1,33 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useLocation } from 'react-router-dom';
-import { getSharedReport } from '../api';
+import { getSharedReport, type SharedReportData } from '../api';
 import { motion } from 'framer-motion';
 import { BarChart3, Calculator, CheckCircle, IndianRupee, AlertCircle, Server, FileQuestion } from 'lucide-react';
-
-// Interfaces for data structure
-interface TaxFormData {
-  income: number;
-  standardDeduction: number;
-  section80C: number;
-  hra: number;
-  section80D: number;
-  homeLoanInterest: number;
-  educationLoan: number;
-  donations: number;
-}
-
-interface TaxResult {
-  old_regime_tax: number;
-  new_regime_tax: number;
-  savings: number;
-  suggestions?: string[];
-}
-
-interface SharedReportData {
-  formData: TaxFormData;
-  taxResult: TaxResult;
-}
-
 
 export function SharedReport() {
   const { reportId } = useParams<{ reportId: string }>();
@@ -43,7 +18,7 @@ export function SharedReport() {
       while (b64.length % 4) b64 += '=';
       // decodeURIComponent(escape(atob())) ensures UTF-8 correctness
       return decodeURIComponent(escape(atob(b64)));
-    } catch (e) {
+    } catch {
       throw new Error('Invalid share data encoding');
     }
   };
@@ -60,7 +35,7 @@ export function SharedReport() {
             throw new Error('Missing share data');
           }
           const json = base64UrlDecode(enc);
-          const parsed = JSON.parse(json) as { formData: TaxFormData; taxResult: TaxResult };
+          const parsed = JSON.parse(json) as SharedReportData;
           if (!parsed?.formData || !parsed?.taxResult) {
             throw new Error('Malformed share payload');
           }
@@ -84,7 +59,7 @@ export function SharedReport() {
       if (reportId) {
         try {
           setLoading(true);
-          const rawData: any = await getSharedReport(reportId);
+          const rawData = await getSharedReport(reportId);
           const data: SharedReportData = {
             formData: rawData.formData,
             taxResult: rawData.taxResult,

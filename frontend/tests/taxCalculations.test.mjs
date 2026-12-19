@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   calculateTaxLocally,
+  calculateOldRegimeTax,
+  calculateNewRegimeTax,
   sanitizeTaxFormData,
   isPlausibleTaxResult,
 } from '../src/utils/taxCalculations.ts';
@@ -49,4 +51,18 @@ test('12L zero-tax rebate still works locally', () => {
   const r = calculateTaxLocally({ ...SAMPLE_18L, income: 1200000, section80C: 0, hra: 0, section80D: 0 });
   assert.equal(r.new_regime_tax, 0);
   assert.equal(r.old_regime_tax, 163800);
+});
+
+test('surcharge >50L matches backend tax_engine.py (60L HNI case)', () => {
+  // Same numbers as backend/tests/test_tax_cases.py::test_hni_surcharge_calculation
+  assert.equal(calculateNewRegimeTax(6000000, 75000), 1552980);
+  assert.equal(calculateOldRegimeTax(6000000, 50000), 1827540);
+  const r = calculateTaxLocally({ income: 6000000 });
+  assert.equal(r.new_regime_tax, 1552980);
+  assert.equal(r.old_regime_tax, 1827540);
+});
+
+test('missing standardDeduction defaults to backend default 75000, explicit 0 stays 0', () => {
+  assert.equal(sanitizeTaxFormData({ income: 1800000 }).standardDeduction, 75000);
+  assert.equal(sanitizeTaxFormData({ income: 1800000, standardDeduction: 0 }).standardDeduction, 0);
 });

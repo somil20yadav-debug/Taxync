@@ -34,8 +34,8 @@ export const TaxAdvisor: React.FC<TaxAdvisorProps> = ({ taxResult, hideHeader = 
             Optimization Roadmap
           </div>
           <div className="grid grid-cols-1 gap-2">
-            {suggestions.map((item: any, idx: number) => {
-              const text = typeof item === 'string' ? item : item.description || item.title;
+            {suggestions.map((item, idx: number) => {
+              const text = typeof item === 'string' ? item : item.description || item.title || '';
               return (
                 <div 
                   key={idx}

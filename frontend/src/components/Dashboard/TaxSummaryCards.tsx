@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  CheckCircle, 
-  Share2, 
-  Check, 
-  Award, 
+import {
+  CheckCircle,
+  Share2,
+  Check,
+  Award,
   TrendingUp,
-  Sparkles,
   ShieldCheck,
-  Wallet
+  Wallet,
 } from 'lucide-react';
 import { TaxResult, TaxFormData, createShareableLink } from '../../api';
 import { AnimatedCounter } from '../AnimatedCounter';

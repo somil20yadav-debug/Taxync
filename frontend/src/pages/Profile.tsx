@@ -31,7 +31,7 @@ export function Profile() {
     try {
       const saved = localStorage.getItem('taxync_user_profile');
       if (saved) return { ...defaults, ...JSON.parse(saved) };
-    } catch (e) {}
+    } catch { /* ignore */ }
     return defaults;
   });
 
@@ -45,7 +45,7 @@ export function Profile() {
 
   const handleSignOut = () => {
     localStorage.removeItem('isLoggedIn');
-    try { sessionStorage.removeItem('taxync_splash_seen'); } catch {}
+    try { sessionStorage.removeItem('taxync_splash_seen'); } catch { /* ignore */ }
     navigate('/login');
   };
 

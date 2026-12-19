@@ -1,19 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  CalendarClock, 
-  CheckCircle2, 
-  Circle, 
-  Sparkles, 
-  ArrowRight, 
-  ShieldCheck, 
-  AlertCircle, 
-  TrendingUp, 
-  Check, 
-  Clock,
-  Layers,
+import {
+  CalendarClock,
+  CheckCircle2,
+  Circle,
+  ArrowRight,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
 } from 'lucide-react';
 import { TaxFormData, TaxResult } from '../../api';
 
@@ -26,7 +19,6 @@ interface March31ActionPlanProps {
 
 export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
   formData,
-  taxResult,
   onUpdateField,
   hideHeader = false
 }) => {
@@ -34,7 +26,7 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
     try {
       const saved = localStorage.getItem('taxync_march31_tasks');
       return saved ? JSON.parse(saved) : {};
-    } catch (e) {
+    } catch {
       return {};
     }
   });
@@ -55,7 +47,7 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
     setCompletedTasks(updated);
     try {
       localStorage.setItem('taxync_march31_tasks', JSON.stringify(updated));
-    } catch (e) {}
+    } catch { /* ignore */ }
   };
 
   const c80Gap = Math.max(0, 150000 - (Number(formData.section80C) || 0));

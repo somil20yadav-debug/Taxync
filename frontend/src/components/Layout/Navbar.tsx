@@ -1,18 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  LayoutDashboard, 
-  FileSpreadsheet, 
-  BookMarked, 
-  UserCircle, 
-  Sun, 
-  Moon, 
+import {
+  LayoutDashboard,
+  FileSpreadsheet,
+  BookMarked,
+  UserCircle,
+  Sun,
+  Moon,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
-  Coins,
-  Search
+  Search,
 } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { Logo } from '../Logo';
@@ -28,7 +26,7 @@ export function Navbar() {
         const parsed = JSON.parse(saved);
         if (parsed.name) return parsed.name;
       }
-    } catch (e) {}
+    } catch { /* ignore */ }
     return 'Taxpayer';
   });
 
@@ -40,7 +38,7 @@ export function Navbar() {
           const parsed = JSON.parse(saved);
           if (parsed.name) setUserName(parsed.name);
         }
-      } catch (e) {}
+      } catch { /* ignore */ }
     };
 
     window.addEventListener('profileUpdated', handleUpdate);

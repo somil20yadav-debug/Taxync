@@ -89,7 +89,7 @@ def generate_excel_report(form_data: dict, tax_data: dict) -> io.BytesIO:
 
     rows = [
         ['Gross Income', form_data.get('income', 0), form_data.get('income', 0)],
-        ['Standard Deduction', form_data.get('standardDeduction', 50000), 75000],
+        ['Standard Deduction', form_data.get('standard_deduction', form_data.get('standardDeduction', 50000)), 75000],
         ['Section 80C', form_data.get('section80C', 0), 0],
         ['Section 80D', form_data.get('section80D', 0), 0],
         ['HRA', form_data.get('hra', 0), 0],

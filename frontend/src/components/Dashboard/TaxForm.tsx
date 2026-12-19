@@ -1,17 +1,15 @@
 import React from 'react';
-import { 
-  Calculator, 
-  Home, 
-  PiggyBank, 
-  Heart, 
-  GraduationCap, 
-  Gift, 
-  ChevronDown, 
+import {
+  Calculator,
+  Home,
+  PiggyBank,
+  Heart,
+  GraduationCap,
+  ChevronDown,
   RefreshCw,
   Check,
   AlertCircle,
-  FileText,
-  Sparkles
+  Sparkles,
 } from 'lucide-react';
 import { TaxFormData } from '../../api';
 import { AnimatedCounter } from '../AnimatedCounter';

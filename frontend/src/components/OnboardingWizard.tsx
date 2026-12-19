@@ -319,7 +319,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                     key={option.value}
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.99 }}
-                    onClick={() => setOnboardingData({ ...onboardingData, taxGoal: option.value as any })}
+                    onClick={() => setOnboardingData({ ...onboardingData, taxGoal: option.value as OnboardingData['taxGoal'] })}
                     className={`w-full p-4 rounded-xl border-2 text-left transition-all duration-200 ${
                       onboardingData.taxGoal === option.value
                         ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
@@ -340,7 +340,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
           </div>
         );
 
-      case 'mode':
+      case 'mode': {
         const recommendedMode = getRecommendedMode();
         return (
           <div className="space-y-4">
@@ -379,6 +379,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
             />
           </div>
         );
+      }
 
       case 'complete':
         return (

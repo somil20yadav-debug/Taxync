@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { TrendingUp, Sparkles, Coins, HelpCircle } from 'lucide-react';
-import { AnimatedCounter } from '../AnimatedCounter';
+
+import { Coins } from 'lucide-react';
 
 interface WealthCompoundingCardProps {
   annualSavings: number;

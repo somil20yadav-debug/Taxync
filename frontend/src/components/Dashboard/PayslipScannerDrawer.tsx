@@ -1,17 +1,15 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as pdfjsLib from 'pdfjs-dist';
-import { 
-  X, 
-  UploadCloud, 
-  FileText, 
-  CheckCircle, 
-  Sparkles, 
-  ArrowRight, 
+import {
+  X,
+  UploadCloud,
+  FileText,
+  Sparkles,
+  ArrowRight,
   ShieldCheck,
   RefreshCw,
   FileCheck,
-  AlertCircle
 } from 'lucide-react';
 import { TaxFormData } from '../../api';
 
@@ -80,7 +78,7 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
       const page = await pdf.getPage(i);
       const textContent = await page.getTextContent();
       const pageText = textContent.items
-        .map((item: any) => item.str || '')
+        .map((item) => ('str' in item ? item.str : ''))
         .join(' ');
       fullText += ' ' + pageText;
     }

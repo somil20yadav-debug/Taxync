@@ -8,7 +8,7 @@ let ctx: AudioContext | null = null;
 export function playCoinTan() {
   try {
     if (localStorage.getItem('taxync_muted') === 'true') return;
-    const AC = window.AudioContext || (window as any).webkitAudioContext;
+    const AC = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     ctx = ctx || new AC();
     if (ctx.state === 'suspended') void ctx.resume();

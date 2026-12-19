@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { BarChart3, PieChart as PieIcon, LineChart as LineIcon, CheckCircle, Lightbulb } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { BarChart3, PieChart as PieIcon, LineChart as LineIcon, Lightbulb } from 'lucide-react';
 import { TaxResult, TaxFormData } from '../../api';
 import { animateTaxCurve } from './gsapMotion';
 
@@ -327,7 +327,6 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeWidth="3.5"
                 strokeLinecap="round"
               />
-
 
               {/* ₹12L Zero-Tax Horizon Marker */}
               <line x1="187" y1="10" x2="187" y2="150" stroke="#F5A524" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />

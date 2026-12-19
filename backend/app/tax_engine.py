@@ -4,9 +4,9 @@ from app.models import TaxCalculationRequest
 def calculate_advanced_deductions(req: TaxCalculationRequest) -> float:
     """Calculates specific Old Regime deductions with legal caps."""
     sec_80u = 125000.0 if req.section80U == "severe" else (75000.0 if req.section80U == "standard" else 0.0)
-    royalty = min(req.royaltyIncome, 300000.0)
-    political = min(req.politicalDonation, req.income)
-    ev_loan = min(req.evLoanInterest, 150000.0)
+    royalty = min(max(req.royaltyIncome, 0.0), 300000.0)
+    political = min(max(req.politicalDonation, 0.0), max(req.income, 0.0))
+    ev_loan = min(max(req.evLoanInterest, 0.0), 150000.0)
     return sec_80u + royalty + political + ev_loan
 
 def compute_surcharge(taxable_income: float, base_tax: float, is_new_regime: bool = True) -> float:
@@ -94,7 +94,7 @@ def calculate_new_regime_tax(income: float, standard_deduction: float = 75000.0)
     return float(round(total_tax * 1.04))
 
 def generate_suggestions(req: TaxCalculationRequest, deductions: Dict[str, float], is_new_winner: bool, savings: float) -> tuple[List[str], List[str]]:
-    """Generates dynamic, highly personalized, mathematically precise tax advice."""
+    """Tax advice strings for the result (action items, wealth tips)."""
     action_items = []
     wealth_tips = []
     income = req.income
@@ -134,7 +134,7 @@ def generate_suggestions(req: TaxCalculationRequest, deductions: Dict[str, float
     return action_items[:4], wealth_tips
 
 def process_tax_calculation(req: TaxCalculationRequest) -> Dict[str, Any]:
-    """Orchestrates full tax evaluation with corrected Old vs New deductions and winner logic."""
+    """Full Old vs New evaluation. Mirror: frontend calculateTaxLocally()."""
     adv_ded = calculate_advanced_deductions(req)
     
     # Old Regime Standard Deduction is ₹50,000 (New Regime is ₹75,000)
@@ -145,7 +145,7 @@ def process_tax_calculation(req: TaxCalculationRequest) -> Dict[str, Any]:
         "standard_deduction": old_std_deduction,
         "section80C": min(max(req.section80C, 0.0), 150000.0),
         "section80D": min(max(req.section80D, 0.0), 100000.0),
-        "hra": min(max(req.hra, 0.0), req.income * 0.5),  # HRA capped at 50% max
+        "hra": min(max(req.hra, 0.0), max(req.income, 0.0) * 0.5),  # HRA capped at 50% max
         "home_loan_interest": min(max(req.home_loan_interest, 0.0), 200000.0),
         "edu_loan_interest": max(req.edu_loan_interest, 0.0),
         "donations": max(req.donations, 0.0),
@@ -158,8 +158,7 @@ def process_tax_calculation(req: TaxCalculationRequest) -> Dict[str, Any]:
     # previously wiped New Regime tax to 0 at any income (18L bug).
     new_tax = calculate_new_regime_tax(req.income, min(max(req.standard_deduction, 0.0), 75000.0))
 
-    # WINNER LOGIC: The LOWER tax MUST win!
-    # Savings is the positive difference saved by choosing the winner.
+    # Lower tax wins; savings is the positive difference.
     if new_tax < old_tax:
         winner = "New Regime"
         savings = old_tax - new_tax

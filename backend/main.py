@@ -1,11 +1,11 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, Response
 
 from app.models import TaxCalculationRequest, ExportRequest, ShareRequest
-from app.tax_engine import process_tax_calculation, calculate_old_regime_tax, calculate_new_regime_tax
+from app.tax_engine import process_tax_calculation
 from app.export_service import generate_pdf_report, generate_excel_report
 from app.storage import set_cache, get_cache
 
@@ -60,7 +60,7 @@ async def create_share_link(request: ShareRequest):
     payload = {
         "formData": request.formData,
         "taxResult": request.taxResult,
-        "createdAt": datetime.utcnow().isoformat()
+        "createdAt": datetime.now(timezone.utc).isoformat()
     }
     set_cache(f"report:{report_id}", payload, ttl_seconds=86400)
     return {"reportId": report_id}

@@ -1,21 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { CurveMark, LivingCurve, MiniBars, EASE } from '../components/motion';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { 
-  TrendingUp, 
-  Coins, 
-  PiggyBank, 
-  Sparkles, 
-  ShieldCheck, 
-  ArrowRight, 
-  RotateCcw,
-  Clock,
-  Layers,
-  HelpCircle,
+import {
+  TrendingUp,
+  Sparkles,
+  ShieldCheck,
   Lightbulb,
   Shield,
-  Rocket
+  Rocket,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -40,7 +33,7 @@ export function Investments() {
     try {
       const saved = localStorage.getItem('taxync_savings_surplus');
       return saved ? JSON.parse(saved) : null;
-    } catch (e) {
+    } catch {
       return null;
     }
   });
@@ -52,7 +45,7 @@ export function Investments() {
       try {
         const saved = localStorage.getItem('taxync_savings_surplus');
         if (saved) setSyncedData(JSON.parse(saved));
-      } catch (e) {}
+      } catch { /* ignore */ }
     };
 
     window.addEventListener('savingsSurplusUpdated', handleUpdate);
@@ -76,7 +69,7 @@ export function Investments() {
   const [initialCorpus, setInitialCorpus] = useState<number>(10000000); // 1 Crore
   const [monthlyWithdrawal, setMonthlyWithdrawal] = useState<number>(60000); // 60k/mo
   const [swpGrowthRate, setSwpGrowthRate] = useState<number>(9); // 9% conservative hybrid
-  const [swpYears, setSwpYears] = useState<number>(25);
+  const swpYears = 25; // fixed projection horizon
 
   // --- SIP Calculations ---
   // Monthly SIP FV = P * [((1 + i)^n - 1) / i] * (1 + i)

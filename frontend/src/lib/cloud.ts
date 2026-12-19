@@ -50,14 +50,3 @@ export async function saveScenarioCloud(form: unknown, result: unknown) {
   } catch { /* ignore */ }
 }
 
-export async function listScenariosCloud() {
-  if (!supabase) return [];
-  try {
-    const { data } = await supabase
-      .from('saved_scenarios')
-      .select('id, form, result, created_at')
-      .order('created_at', { ascending: false })
-      .limit(20);
-    return data ?? [];
-  } catch { return []; }
-}

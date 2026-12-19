@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Zap, Shield, CheckCircle, TrendingUp } from 'lucide-react';
+import { Zap, Shield, CheckCircle, TrendingUp, type LucideIcon } from 'lucide-react';
 
 export type CalculationMode = 'quick-comparison' | 'old-regime-optimizer' | 'new-regime-direct';
 
@@ -7,7 +7,7 @@ interface Mode {
   id: CalculationMode;
   title: string;
   description: string;
-  icon: any;
+  icon: LucideIcon;
   color: string;
   recommended?: boolean;
 }

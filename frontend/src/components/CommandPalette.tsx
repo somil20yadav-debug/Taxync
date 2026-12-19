@@ -12,12 +12,12 @@ import {
   Moon,
   Sun,
   Sparkles,
-  ArrowRight,
   ShieldCheck,
   CheckCircle,
   Zap,
   CornerDownLeft,
-  X
+  X,
+  type LucideIcon
 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -26,7 +26,7 @@ interface PaletteItem {
   category: 'Navigation' | 'Actions' | 'Tax Benchmarks' | 'Tax Laws';
   title: string;
   subtitle: string;
-  icon: any;
+  icon: LucideIcon;
   action: () => void;
   keywords: string[];
 }

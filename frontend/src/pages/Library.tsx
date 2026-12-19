@@ -334,7 +334,7 @@ export function Library() {
         <LivingCurve className="mt-3 h-16 w-full sm:h-24" />
 
         {/* Bada search */}
-        <motion.div whileFocusWithin={reduce ? undefined : { scale: 1.012 }} transition={{ duration: 0.45, ease: EASE }} className="relative mt-5" style={{ transformOrigin: "50% 50%" }}>
+        <motion.div transition={{ duration: 0.45, ease: EASE }} className="relative mt-5" style={{ transformOrigin: "50% 50%" }}>
           <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#1E4D3B] dark:text-[#7FC8A4]" />
           <input
             type="text"

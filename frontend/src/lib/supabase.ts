@@ -21,6 +21,3 @@ export async function signInWithGoogle(): Promise<boolean> {
   return !error;
 }
 
-export async function signOutCloud(): Promise<void> {
-  try { await supabase?.auth.signOut(); } catch { /* demo mode */ }
-}
