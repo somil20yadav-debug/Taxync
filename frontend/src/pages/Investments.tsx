@@ -134,7 +134,7 @@ export function Investments() {
       <motion.header
         initial={{ opacity: 0, y: reduce ? 0 : 28 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduce ? 0.2 : 1.0, delay: 0.08, ease: EASE }}
+        transition={{ duration: reduce ? 0.2 : 0.6, delay: 0.08, ease: EASE }}
         style={{ willChange: 'transform, opacity' }}
       >
         <div className="flex items-end justify-between gap-4">
@@ -468,8 +468,8 @@ export function Investments() {
                 key={idx}
                 initial={{ opacity: 0, y: reduce ? 0 : 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : idx * 0.14, ease: EASE }}
+                viewport={{ once: true, margin: '80px' }}
+                transition={{ duration: reduce ? 0.2 : 0.6, delay: reduce ? 0 : idx * 0.14, ease: EASE }}
                 whileHover={reduce ? undefined : { y: -5 }}
                 style={{ willChange: 'transform, opacity' }}
                 className="min-w-0 space-y-2 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]"

@@ -6,6 +6,7 @@ import { Dashboard } from './pages/Dashboard';
 import { Profile } from './pages/Profile';
 import { Library } from './pages/Library';
 import { Investments } from './pages/Investments';
+import { Reports } from './pages/Reports';
 import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
@@ -18,7 +19,9 @@ import { SalaryTaxPage, Section80CPage, HraPage, Section80DPage, TaxFaqPage } fr
 import { Toaster } from 'sonner';
 import { MotionConfig } from 'framer-motion';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
-const Reports = lazy(() => import('./pages/Reports').then(module => ({ default: module.Reports })));
+// Reports main tab hai — lazy rakha to pehle tap par chunk fetch +
+// App-level Suspense poora Layout/Navbar unmount kar deta tha (atakna).
+// Sirf SharedReport lazy hai, apne alag Suspense ke saath.
 const SharedReport = lazy(() => import('./pages/SharedReport').then(module => ({ default: module.SharedReport })));
 
 function App() {
@@ -38,12 +41,11 @@ function App() {
       <Router>
         <LoginTransition />
         <ConsentBanner />
-        <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] text-slate-500">Loading Taxync...</div>}>
-          <TooltipProvider>
+        <TooltipProvider>
             <Routes>
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
-              <Route path="/shared-report/:reportId" element={<SharedReport />} />
+              <Route path="/shared-report/:reportId" element={<Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#F5F2EB] dark:bg-[#06120C] text-slate-500">Loading Taxync...</div>}><SharedReport /></Suspense>} />
               {/* Public SEO guides (no login) */}
               <Route path="/salary-tax/10-lakh" element={<SalaryTaxPage lakh={10} />} />
               <Route path="/salary-tax/15-lakh" element={<SalaryTaxPage lakh={15} />} />
@@ -72,8 +74,7 @@ function App() {
               </Route>
             </Routes>
             <Toaster />
-          </TooltipProvider>
-        </Suspense>
+        </TooltipProvider>
       </Router>
     </MotionConfig>
     </ThemeProvider>

@@ -1,15 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
-import { AnimatePresence, motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { useLocation, useOutlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { CommandPalette } from '../CommandPalette';
 import { PageShell } from '../motion';
 
 export function Layout() {
-  // Outlet element yahin pakda — AnimatePresence exit ke dauraan purana
-  // page hi dikhta hai, naya page uske peeche atak nahi sakta
   const outlet = useOutlet();
+  const lenisRef = useRef<Lenis | null>(null);
   const mainRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
@@ -34,6 +33,7 @@ export function Layout() {
       touchMultiplier: 1.15,
     });
 
+    lenisRef.current = lenis;
     // GSAP ScrollTrigger sync ke liye lenis bahar rakha (dashboard curve)
     (window as unknown as { __taxyncLenis?: Lenis }).__taxyncLenis = lenis;
 
@@ -45,15 +45,24 @@ export function Layout() {
     animationFrameId = requestAnimationFrame(raf);
 
     return () => {
+      lenisRef.current = null;
       cancelAnimationFrame(animationFrameId);
       delete (window as unknown as { __taxyncLenis?: Lenis }).__taxyncLenis;
       lenis.destroy();
     };
   }, [reduce]);
 
-  // Page badle to upar se shuru
+  // Page badle to upar se shuru — Lenis ke through hi, warna uska
+  // andar wala scroll purani jagah par atka rehta tha aur naya page
+  // aadha kata / jump karta dikhta tha
   useEffect(() => {
-    mainRef.current?.scrollTo({ top: 0 });
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true, force: true });
+      lenis.resize();
+    } else {
+      mainRef.current?.scrollTo({ top: 0 });
+    }
   }, [location.pathname]);
 
   return (
@@ -67,9 +76,10 @@ export function Layout() {
       <CommandPalette />
       <main id="taxync-scroll" ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
         <div ref={contentRef} className="w-full max-w-full min-h-full pb-28 md:pb-10">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <PageShell key={location.pathname}>{outlet}</PageShell>
-          </AnimatePresence>
+          {/* Exit animation nahi: popLayout mein purana+naya page ek saath
+              mount hote the, phone par atakna aur aadha render hota tha.
+              Sirf halka enter fade hai, page turant dikhta hai. */}
+          <PageShell key={location.pathname}>{outlet}</PageShell>
         </div>
       </main>
     </div>

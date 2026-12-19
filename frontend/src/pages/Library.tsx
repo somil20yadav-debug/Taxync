@@ -415,8 +415,8 @@ export function Library() {
                 layout={!reduce}
                 initial={{ opacity: 0, y: reduce ? 0 : 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : (i % 2) * 0.16, ease: EASE }}
+                viewport={{ once: true, margin: '80px' }}
+                transition={{ duration: reduce ? 0.2 : 0.6, delay: reduce ? 0 : (i % 2) * 0.16, ease: EASE }}
                 whileHover={reduce ? undefined : { y: -5 }}
                 className="flex min-w-0 flex-col rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-7"
               >

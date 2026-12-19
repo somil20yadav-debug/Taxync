@@ -62,24 +62,24 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
       className={className}
       initial={{ opacity: 0, y: reduce ? 0 : 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: reduce ? 0.2 : 1.0, delay, ease: EASE }}
+      viewport={{ once: true, margin: '80px' }}
+      transition={{ duration: reduce ? 0.2 : 0.6, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Page badalte hi curve wali feeling: halka uthaan + fade. */
+/** Page badalte hi halka uthaan + fade — tez, taaki page turant poora
+ * dikhe. Exit animation jaan-boojh kar nahi (do page ek saath mount
+ * hone se phone par atakna hota tha). */
 export function PageShell({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: reduce ? 0 : 26 }}
+      initial={{ opacity: 0, y: reduce ? 0 : 14 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: reduce ? 0 : -12, transition: { duration: reduce ? 0.15 : 0.5, ease: EASE } }}
-      transition={{ duration: reduce ? 0.15 : 0.95, ease: EASE }}
-      style={{ willChange: 'transform, opacity' }}
+      transition={{ duration: reduce ? 0.15 : 0.45, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -155,7 +155,7 @@ export function ProgressRing({ fraction, size = 64, children }: { fraction: numb
           strokeDasharray={c}
           initial={{ strokeDashoffset: reduce ? c * (1 - clamped) : c }}
           whileInView={{ strokeDashoffset: c * (1 - clamped) }}
-          viewport={{ once: true, margin: '-30px' }}
+          viewport={{ once: true, margin: '80px' }}
           transition={{ duration: reduce ? 0 : 1.5, ease: EASE }}
         />
       </svg>
@@ -177,7 +177,7 @@ export function MiniBars({ tone = '#1E4D3B', className = 'h-10' }: { tone?: stri
           style={{ height: `${h * 100}%`, backgroundColor: i === heights.length - 1 ? '#D97706' : tone, opacity: 0.35 + h * 0.6, transformOrigin: '50% 100%', willChange: 'transform' }}
           initial={{ scaleY: reduce ? 1 : 0 }}
           whileInView={{ scaleY: 1 }}
-          viewport={{ once: true, margin: '-30px' }}
+          viewport={{ once: true, margin: '80px' }}
           transition={{ duration: reduce ? 0 : 0.9, delay: i * 0.09, ease: EASE }}
         />
       ))}

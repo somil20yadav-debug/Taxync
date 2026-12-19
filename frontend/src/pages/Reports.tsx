@@ -161,7 +161,7 @@ ${taxpayerId}`;
       <motion.header
         initial={{ opacity: 0, y: reduce ? 0 : 28 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduce ? 0.2 : 1.0, delay: 0.08, ease: EASE }}
+        transition={{ duration: reduce ? 0.2 : 0.6, delay: 0.08, ease: EASE }}
         style={{ willChange: 'transform, opacity' }}
       >
         <div className="flex items-end justify-between gap-4">
@@ -215,7 +215,7 @@ ${taxpayerId}`;
           {/* Export Action Cards (4 Cards Grid) */}
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {/* 1. PDF Card */}
-            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.00, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#1E4D3B] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '80px' }} transition={{ duration: reduce ? 0.2 : 0.6, delay: reduce ? 0 : 0.00, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#1E4D3B] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
               <div className="space-y-2.5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-rose-50 dark:bg-rose-950/40 text-[#E07856]">
                   <FileText className="h-5 w-5" />
@@ -239,7 +239,7 @@ ${taxpayerId}`;
             </motion.div>
 
             {/* 2. Excel Card */}
-            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.14, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#D97706] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '80px' }} transition={{ duration: reduce ? 0.2 : 0.6, delay: reduce ? 0 : 0.14, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#D97706] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
               <div className="space-y-2.5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524]">
                   <FileSpreadsheet className="h-5 w-5" />
@@ -263,7 +263,7 @@ ${taxpayerId}`;
             </motion.div>
 
             {/* 3. 1-Click HR Payroll Declaration Email Card */}
-            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.28, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#173D2E] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '80px' }} transition={{ duration: reduce ? 0.2 : 0.6, delay: reduce ? 0 : 0.28, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-[#173D2E] hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
               <div className="space-y-2.5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4]">
                   <Mail className="h-5 w-5" />
@@ -286,7 +286,7 @@ ${taxpayerId}`;
             </motion.div>
 
             {/* 4. Shareable Web Link Card */}
-            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.42, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-slate-400 hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '80px' }} transition={{ duration: reduce ? 0.2 : 0.6, delay: reduce ? 0 : 0.42, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:border-slate-400 hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
               <div className="space-y-2.5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 dark:bg-[#1E4A37] text-slate-700 dark:text-slate-300">
                   <Share2 className="h-5 w-5" />
@@ -311,7 +311,7 @@ ${taxpayerId}`;
           </div>
 
           {/* Audit Computation Sheet */}
-          <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.15, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="mt-6 min-w-0 overflow-hidden rounded-[28px] border border-[#E7E2D7] bg-white shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B]">
+          <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '80px' }} transition={{ duration: reduce ? 0.2 : 0.6, delay: reduce ? 0 : 0.15, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="mt-6 min-w-0 overflow-hidden rounded-[28px] border border-[#E7E2D7] bg-white shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B]">
             <div className="p-4 sm:p-5 border-b border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">Audit Summary &amp; Computation Sheet</h3>
