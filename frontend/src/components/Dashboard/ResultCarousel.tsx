@@ -27,7 +27,8 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
   useLayoutEffect(() => {
     const el = contentRefs.current[active];
     if (!el) return;
-    const measure = () => setTrackHeight(el.scrollHeight);
+    // +10 buffer: card ka upari hissa (caption/tabs) clip na ho
+    const measure = () => setTrackHeight(el.scrollHeight + 10);
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -118,7 +119,7 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
             key={slide.id}
             role="tabpanel"
             aria-label={slide.label}
-            className="w-full shrink-0 snap-center snap-always px-0.5"
+            className="w-full shrink-0 snap-center snap-always px-0.5 pt-1"
           >
             <div
               ref={(el) => { contentRefs.current[i] = el; }}

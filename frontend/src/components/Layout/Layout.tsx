@@ -1,16 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { AnimatePresence, motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useOutlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { CommandPalette } from '../CommandPalette';
 import { PageShell } from '../motion';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-export function Layout({ children }: LayoutProps) {
+export function Layout() {
+  // Outlet element yahin pakda — AnimatePresence exit ke dauraan purana
+  // page hi dikhta hai, naya page uske peeche atak nahi sakta
+  const outlet = useOutlet();
   const mainRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
@@ -69,7 +68,7 @@ export function Layout({ children }: LayoutProps) {
       <main id="taxync-scroll" ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
         <div ref={contentRef} className="w-full max-w-full min-h-full pb-28 md:pb-10">
           <AnimatePresence mode="popLayout" initial={false}>
-            <PageShell key={location.pathname}>{children}</PageShell>
+            <PageShell key={location.pathname}>{outlet}</PageShell>
           </AnimatePresence>
         </div>
       </main>

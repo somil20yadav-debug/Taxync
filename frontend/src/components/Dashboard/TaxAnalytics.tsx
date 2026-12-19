@@ -272,6 +272,10 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
       {/* Tab 3: Interactive SVG Micro-Curves with Scrubber Needle */}
       {activeTab === 'curve' && (
         <div className="py-2 text-xs space-y-4">
+          {/* Caption upar poora dikhe — carousel clipping se bahar rakha */}
+          <p className="pt-1 text-[11px] font-semibold text-slate-500 dark:text-[#B9CFC0]">
+            Interactive Cross-Over Curve <span className="font-normal text-slate-400">(₹4L – ₹32L)</span>
+          </p>
           <div className="flex items-center justify-between gap-2 whitespace-nowrap text-[11px]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
@@ -281,9 +285,6 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 <span className="aspect-square w-2.5 h-2.5 shrink-0 rounded-full bg-[#1E4D3B]" /> Old Regime
               </span>
             </div>
-            <span className="text-[10px] text-slate-400">
-              ₹4L – ₹32L
-            </span>
           </div>
 
           {/* SVG Canvas */}

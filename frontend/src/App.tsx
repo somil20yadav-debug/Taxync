@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { Layout } from './components/Layout/Layout';
 import { Dashboard } from './pages/Dashboard';
@@ -30,24 +30,23 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/shared-report/:reportId" element={<SharedReport />} />
-              
-              {/* Protected Routes with Layout */}
-              <Route 
-                path="/*" 
+
+              {/* Protected pages: flat routes + Outlet (descendant Routes
+                  AnimatePresence ke saath atak sakta tha, page khulta nahi tha) */}
+              <Route
                 element={
                   <ProtectedRoute>
-                    <Layout>
-                      <Routes>
-                        <Route path="/" element={<Dashboard />} />
-                        <Route path="/investments" element={<Investments />} />
-                        <Route path="/reports" element={<Reports />} />
-                        <Route path="/profile" element={<Profile />} />
-                        <Route path="/library" element={<Library />} />
-                      </Routes>
-                    </Layout>
+                    <Layout />
                   </ProtectedRoute>
                 }
-              />
+              >
+                <Route index element={<Dashboard />} />
+                <Route path="/investments" element={<Investments />} />
+                <Route path="/reports" element={<Reports />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/library" element={<Library />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Route>
             </Routes>
             <Toaster />
           </TooltipProvider>

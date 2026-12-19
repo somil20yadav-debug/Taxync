@@ -166,7 +166,7 @@ export function Navbar() {
       </header>
 
       {/* 2. MOBILE PHONE CHROME BOTTOM TAB BAR (One-Thumb Ergonomics) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 pb-[env(safe-area-inset-bottom)] bg-[#FAF8F5]/95 dark:bg-[#173A2B]/95 backdrop-blur-lg border-t border-[#E7E2D7] dark:border-[#2F5D46] px-2 py-1.5 flex items-center justify-around shadow-lg">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-[60] pb-[env(safe-area-inset-bottom)] bg-[#FAF8F5]/95 dark:bg-[#173A2B]/95 backdrop-blur-lg border-t border-[#E7E2D7] dark:border-[#2F5D46] px-2 py-1.5 flex items-center justify-around shadow-lg">
         {[
           { name: 'Dashboard', href: '/', icon: LayoutDashboard },
           { name: 'Invest', href: '/investments', icon: TrendingUp },
