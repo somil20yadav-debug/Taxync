@@ -283,21 +283,21 @@ export const CommandPalette: React.FC = () => {
         data-lenis-prevent
         onWheel={(e) => e.stopPropagation()}
         onClick={() => setIsOpen(false)}
-        className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-start justify-center pt-20 sm:pt-28 z-50 p-4"
+        className="fixed inset-0 bg-stone-950/70 backdrop-blur-sm flex items-start justify-center pt-20 sm:pt-28 z-50 p-4"
       >
         <motion.div
           initial={{ scale: 0.95, opacity: 0, y: -20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: -20 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden flex flex-col max-h-[75vh]"
+          className="bg-[#FFFCF5] dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden flex flex-col max-h-[75vh]"
         >
           {/* Search Header */}
           <div className="p-4 border-b border-[#E7E2D7] dark:border-[#2F5D46] flex items-center gap-3">
-            <Search className="h-5 w-5 text-slate-400 shrink-0" />
+            <Search className="h-5 w-5 text-stone-400 shrink-0" />
             <input
               ref={inputRef}
               type="text"
@@ -308,17 +308,17 @@ export const CommandPalette: React.FC = () => {
               }}
               onKeyDown={handleKeyDown}
               placeholder="Search sections, actions, scenarios, or tax laws..."
-              className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
+              className="w-full bg-transparent text-sm text-stone-900 dark:text-white placeholder-stone-400 focus:outline-none"
             />
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                className="p-1 text-stone-400 hover:text-stone-600 dark:hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             )}
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1E4A37] border border-slate-200 dark:border-[#2F5D46] text-[10px] font-mono text-slate-500 dark:text-[#B9CFC0] shadow-xs">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-stone-100 dark:bg-[#1E4A37] border border-stone-200 dark:border-[#2F5D46] text-[10px] font-mono text-stone-500 dark:text-[#B9CFC0] shadow-xs">
               ESC
             </kbd>
           </div>
@@ -330,7 +330,7 @@ export const CommandPalette: React.FC = () => {
             className="overflow-y-auto flex-1 p-2 space-y-1"
           >
             {filteredItems.length === 0 ? (
-              <div className="p-4 sm:p-8 text-center text-slate-500 dark:text-[#B9CFC0] text-sm">
+              <div className="p-4 sm:p-8 text-center text-stone-500 dark:text-[#B9CFC0] text-sm">
                 No matching results found for "{query}".
               </div>
             ) : (
@@ -344,8 +344,8 @@ export const CommandPalette: React.FC = () => {
                     onClick={() => item.action()}
                     className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all ${
                       isSelected
-                        ? 'bg-[#1E4D3B]/10 dark:bg-[#1E4D3B]/20 border border-[#1E4D3B]/30 text-slate-900 dark:text-white'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#183327]'
+                        ? 'bg-[#1E4D3B]/10 dark:bg-[#1E4D3B]/20 border border-[#1E4D3B]/30 text-stone-900 dark:text-white'
+                        : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-[#183327]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -353,7 +353,7 @@ export const CommandPalette: React.FC = () => {
                         className={`p-2 rounded-xl shrink-0 ${
                           isSelected
                             ? 'bg-[#1E4D3B] text-white shadow-sm'
-                            : 'bg-slate-100 dark:bg-[#1E4A37] text-slate-500 dark:text-[#B9CFC0]'
+                            : 'bg-stone-100 dark:bg-[#1E4A37] text-stone-500 dark:text-[#B9CFC0]'
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -363,11 +363,11 @@ export const CommandPalette: React.FC = () => {
                           <span className="text-xs font-bold truncate">
                             {item.title}
                           </span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#1E4A37] text-slate-500 dark:text-[#B9CFC0] font-medium">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-stone-100 dark:bg-[#1E4A37] text-stone-500 dark:text-[#B9CFC0] font-medium">
                             {item.category}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] truncate">
+                        <p className="text-[11px] text-stone-500 dark:text-[#B9CFC0] truncate">
                           {item.subtitle}
                         </p>
                       </div>
@@ -388,15 +388,15 @@ export const CommandPalette: React.FC = () => {
           </div>
 
           {/* Footer Shortcuts */}
-          <div className="p-2.5 px-4 bg-slate-50 dark:bg-[#0D2419] border-t border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between text-[11px] text-slate-500 dark:text-[#B9CFC0]">
+          <div className="p-2.5 px-4 bg-stone-50 dark:bg-[#0D2419] border-t border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between text-[11px] text-stone-500 dark:text-[#B9CFC0]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="px-1 bg-white dark:bg-[#1E4A37] rounded border border-slate-300 dark:border-[#2F5D46] font-mono text-[9px]">↑</kbd>
-                <kbd className="px-1 bg-white dark:bg-[#1E4A37] rounded border border-slate-300 dark:border-[#2F5D46] font-mono text-[9px]">↓</kbd>
+                <kbd className="px-1 bg-white dark:bg-[#1E4A37] rounded border border-stone-300 dark:border-[#2F5D46] font-mono text-[9px]">↑</kbd>
+                <kbd className="px-1 bg-white dark:bg-[#1E4A37] rounded border border-stone-300 dark:border-[#2F5D46] font-mono text-[9px]">↓</kbd>
                 <span>Navigate</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 bg-white dark:bg-[#1E4A37] rounded border border-slate-300 dark:border-[#2F5D46] font-mono text-[9px]">↵</kbd>
+                <kbd className="px-1.5 bg-white dark:bg-[#1E4A37] rounded border border-stone-300 dark:border-[#2F5D46] font-mono text-[9px]">↵</kbd>
                 <span>Open</span>
               </span>
             </div>

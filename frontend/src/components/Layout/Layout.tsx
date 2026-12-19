@@ -58,7 +58,7 @@ export function Layout({ children }: LayoutProps) {
   }, [location.pathname]);
 
   return (
-    <div className="relative h-[100dvh] max-h-[100dvh] flex flex-col bg-[#F5F2EB] dark:bg-[#06120C] text-slate-800 dark:text-slate-100 transition-colors duration-300 overflow-hidden">
+    <div className="relative h-[100dvh] max-h-[100dvh] flex flex-col bg-[#F5F2EB] dark:bg-[#06120C] text-stone-800 dark:text-stone-100 transition-colors duration-300 overflow-hidden">
       <Navbar />
       <motion.div
         aria-hidden="true"

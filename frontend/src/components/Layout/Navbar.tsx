@@ -78,14 +78,14 @@ export function Navbar() {
               <Logo className="text-[22px] leading-none" />
             </NavLink>
 
-            <span className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-[10px] text-slate-600 dark:text-[#B9CFC0] font-semibold">
+            <span className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stone-100 dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-[10px] text-stone-600 dark:text-[#B9CFC0] font-semibold">
               <ShieldCheck className="h-3 w-3 text-[#1E4D3B] dark:text-[#F5A524]" />
               <span>FY 2025-26</span>
             </span>
           </div>
 
           {/* Center: Desktop Navigation Pills (Stripe/Vercel Style) */}
-          <nav className="hidden md:flex items-center space-x-1 bg-slate-100/70 dark:bg-[#06120C]/60 p-1 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46]">
+          <nav className="hidden md:flex items-center space-x-1 bg-stone-100/70 dark:bg-[#06120C]/60 p-1 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46]">
             {navItems.map((item) => {
               const isActive = location.pathname === item.href;
               const Icon = item.icon;
@@ -95,19 +95,19 @@ export function Navbar() {
                   to={item.href}
                   className={`relative px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
                     isActive
-                      ? 'text-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-[#B9CFC0] hover:text-slate-900 dark:hover:text-white'
+                      ? 'text-stone-900 dark:text-white'
+                      : 'text-stone-600 dark:text-[#B9CFC0] hover:text-stone-900 dark:hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="topNavPill"
                       className="absolute inset-0 bg-white dark:bg-[#173A2B] rounded-xl shadow-sm border border-[#E7E2D7] dark:border-[#2F5D46]"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5">
-                    <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[#1E4D3B] dark:text-[#F5A524]' : 'text-slate-400'}`} />
+                    <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[#1E4D3B] dark:text-[#F5A524]' : 'text-stone-400'}`} />
                     <span>{item.name}</span>
                   </span>
                 </NavLink>
@@ -121,11 +121,11 @@ export function Navbar() {
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('openCommandPalette'))}
               aria-label="Open command palette"
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-slate-600 dark:text-[#B9CFC0] hover:text-slate-900 dark:hover:text-white transition-all active:scale-95 shadow-sm text-xs"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-stone-600 dark:text-[#B9CFC0] hover:text-stone-900 dark:hover:text-white transition-all active:scale-95 shadow-sm text-xs"
             >
-              <Search className="h-3.5 w-3.5 text-slate-400" />
+              <Search className="h-3.5 w-3.5 text-stone-400" />
               <span className="hidden lg:inline text-[11px] font-medium">Quick Jump</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1E4A37] border border-slate-200 dark:border-[#2F5D46] text-[10px] font-mono text-slate-500 dark:text-[#B9CFC0]">
+              <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-stone-100 dark:bg-[#1E4A37] border border-stone-200 dark:border-[#2F5D46] text-[10px] font-mono text-stone-500 dark:text-[#B9CFC0]">
                 ⌘K
               </kbd>
             </button>
@@ -134,9 +134,9 @@ export function Navbar() {
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="p-2 rounded-xl bg-white dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all active:scale-95 shadow-sm"
+              className="p-2 rounded-xl bg-white dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-all active:scale-95 shadow-sm"
             >
-              {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
+              {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-stone-600" />}
             </button>
 
             {/* Profile Pill (Web Standard Top-Right) */}
@@ -145,14 +145,14 @@ export function Navbar() {
               className={`flex items-center space-x-2 p-1.5 sm:px-3 sm:py-1.5 rounded-xl border transition-all active:scale-95 shadow-sm ${
                 location.pathname === '/profile'
                   ? 'bg-[#D97706]/10 border-[#D97706]/40 text-[#1E4D3B] dark:text-[#F5A524]'
-                  : 'bg-white dark:bg-[#06120C] border-[#E7E2D7] dark:border-[#2F5D46] text-slate-700 dark:text-slate-200 hover:border-[#1E4D3B]/50'
+                  : 'bg-white dark:bg-[#06120C] border-[#E7E2D7] dark:border-[#2F5D46] text-stone-700 dark:text-stone-200 hover:border-[#1E4D3B]/50'
               }`}
             >
               <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#1E4D3B] to-[#173D2E] text-white flex items-center justify-center font-bold text-xs shadow-sm">
                 {getInitials(userName)}
               </div>
               <div className="hidden sm:block text-left text-xs leading-none">
-                <span className="font-bold text-slate-900 dark:text-white block text-[11px] truncate max-w-[120px]">
+                <span className="font-bold text-stone-900 dark:text-white block text-[11px] truncate max-w-[120px]">
                   {userName}
                 </span>
                 <span className="text-[9px] text-[#1E4D3B] dark:text-[#F5A524] font-semibold flex items-center gap-1 mt-0.5">
@@ -180,14 +180,24 @@ export function Navbar() {
             <NavLink
               key={item.name}
               to={item.href}
-              className={`flex flex-1 min-w-0 flex-col items-center justify-center py-1 px-1 rounded-xl transition-all ${
+              className={`relative flex flex-1 min-w-0 flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-colors duration-300 ${
                 isActive
                   ? 'text-[#1E4D3B] dark:text-[#F5A524] font-bold'
-                  : 'text-slate-500 dark:text-[#B9CFC0]'
+                  : 'text-stone-500 dark:text-[#B9CFC0]'
               }`}
             >
-              <Icon className="h-5 w-5" />
-              <span className="text-[10px] mt-0.5 max-w-full truncate">{item.name}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="bottomNavPill"
+                  className="absolute inset-0 rounded-2xl bg-[#1E4D3B]/[0.07] dark:bg-[#F5A524]/10"
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                />
+              )}
+              <span className="relative z-10 flex flex-col items-center">
+                <Icon className="h-5 w-5" />
+                <span className="text-[10px] mt-0.5 max-w-full truncate">{item.name}</span>
+                <span className={`mt-0.5 h-1 w-1 rounded-full transition-opacity duration-300 ${isActive ? 'bg-[#D97706] opacity-100' : 'opacity-0'}`} />
+              </span>
             </NavLink>
           );
         })}

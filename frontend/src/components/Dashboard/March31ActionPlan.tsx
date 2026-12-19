@@ -127,16 +127,16 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
     <div className="space-y-3 pt-2">
       {/* Mini Progress bar if hideHeader */}
       {hideHeader && (
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0D2419] border border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between gap-3 mb-2">
+        <div className="p-3.5 rounded-xl bg-stone-50 dark:bg-[#0D2419] border border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between gap-3 mb-2">
           <div>
-            <div className="text-xs font-bold text-slate-900 dark:text-white">
+            <div className="text-xs font-bold text-stone-900 dark:text-white">
               {completedCount} of {totalTasks} Completed
             </div>
-            <div className="text-[10px] text-slate-500 dark:text-[#B9CFC0]">
+            <div className="text-[10px] text-stone-500 dark:text-[#B9CFC0]">
               {progressPercent}% Tax Readiness
             </div>
           </div>
-          <div className="w-24 bg-slate-200 dark:bg-[#2F5D46] rounded-full h-2 overflow-hidden">
+          <div className="w-24 bg-stone-200 dark:bg-[#2F5D46] rounded-full h-2 overflow-hidden">
             <div 
               className="bg-gradient-to-r from-[#1E4D3B] to-[#D97706] h-full transition-all duration-500 rounded-full"
               style={{ width: `${progressPercent}%` }}
@@ -152,7 +152,7 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
             key={task.id}
             className={`p-3.5 rounded-xl border transition-all duration-200 ${
               isDone
-                ? 'bg-slate-50/60 dark:bg-[#06120C]/40 border-[#E7E2D7] dark:border-[#2F5D46] opacity-75'
+                ? 'bg-stone-50/60 dark:bg-[#06120C]/40 border-[#E7E2D7] dark:border-[#2F5D46] opacity-75'
                 : 'bg-white dark:bg-[#173A2B] border-[#E7E2D7] dark:border-[#2F5D46] shadow-xs'
             }`}
           >
@@ -162,8 +162,8 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
                 onClick={() => toggleTask(task.id)}
                 className={`mt-0.5 p-1 rounded-lg transition-all ${
                   isDone
-                    ? 'bg-[#D97706] text-slate-900'
-                    : 'text-slate-400 hover:text-slate-600 dark:hover:text-white'
+                    ? 'bg-[#D97706] text-stone-900'
+                    : 'text-stone-400 hover:text-stone-600 dark:hover:text-white'
                 }`}
                 aria-label={isDone ? 'Mark as incomplete' : 'Mark as complete'}
               >
@@ -175,14 +175,14 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
                   <span
                     className={`text-xs font-bold ${
                       isDone
-                        ? 'line-through text-slate-400 dark:text-[#93AC9B]'
-                        : 'text-slate-900 dark:text-white'
+                        ? 'line-through text-stone-400 dark:text-[#93AC9B]'
+                        : 'text-stone-900 dark:text-white'
                     }`}
                   >
                     {task.title}
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#06120C] text-slate-500">
+                    <span className="text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded bg-stone-100 dark:bg-[#06120C] text-stone-500">
                       {task.category}
                     </span>
                     {task.isUrgent && !isDone && (
@@ -193,7 +193,7 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] leading-relaxed">
+                <p className="text-[11px] text-stone-500 dark:text-[#B9CFC0] leading-relaxed">
                   {task.description}
                 </p>
 
@@ -231,14 +231,14 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-black text-stone-900 dark:text-white">
                 March 31 Tax-Saving Action Plan
               </h2>
               <span className="px-2 py-0.5 text-[10px] font-black uppercase rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                 {daysRemaining} Days Left
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mt-0.5">
+            <p className="text-xs text-stone-500 dark:text-[#B9CFC0] mt-0.5">
               Actionable checklist to eliminate last-minute February & March salary TDS shock
             </p>
           </div>
@@ -247,14 +247,14 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
         {/* Progress Tracker */}
         <div className="flex items-center gap-3 shrink-0">
           <div className="text-right">
-            <div className="text-xs font-bold text-slate-900 dark:text-white">
+            <div className="text-xs font-bold text-stone-900 dark:text-white">
               {completedCount} of {totalTasks} Completed
             </div>
-            <div className="text-[10px] text-slate-500 dark:text-[#B9CFC0]">
+            <div className="text-[10px] text-stone-500 dark:text-[#B9CFC0]">
               {progressPercent}% Tax Readiness
             </div>
           </div>
-          <div className="w-16 bg-slate-100 dark:bg-[#1E4A37] rounded-full h-2.5 overflow-hidden">
+          <div className="w-16 bg-stone-100 dark:bg-[#1E4A37] rounded-full h-2.5 overflow-hidden">
             <div 
               className="bg-gradient-to-r from-[#1E4D3B] to-[#D97706] h-full transition-all duration-500 rounded-full"
               style={{ width: `${progressPercent}%` }}
@@ -262,7 +262,7 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
           </div>
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] text-slate-500 hover:text-slate-900 dark:hover:text-white transition-all ml-1"
+            className="p-1.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] text-stone-500 hover:text-stone-900 dark:hover:text-white transition-all ml-1"
             aria-label="Toggle section"
           >
             {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}

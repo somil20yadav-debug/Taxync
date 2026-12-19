@@ -219,7 +219,7 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50"
+            className="fixed inset-0 bg-stone-950/60 backdrop-blur-sm z-50"
           />
 
           {/* Slide-Over Drawer */}
@@ -227,10 +227,10 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             data-lenis-prevent
             onWheel={(e) => e.stopPropagation()}
-            className="fixed top-0 right-0 bottom-0 w-full sm:w-[480px] bg-white dark:bg-[#173A2B] border-l border-[#E7E2D7] dark:border-[#2F5D46] shadow-2xl z-50 flex flex-col transition-colors duration-300"
+            className="fixed top-0 right-0 bottom-0 w-full sm:w-[480px] bg-[#FFFCF5] dark:bg-[#173A2B] border-l border-[#E7E2D7] dark:border-[#2F5D46] shadow-2xl z-50 flex flex-col transition-colors duration-300"
           >
             {/* Header */}
             <div className="p-4 sm:p-6 border-b border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between">
@@ -239,13 +239,13 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-base">Payslip / Form 16 Scanner</h3>
-                  <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0]">Zero-typing salary parser</p>
+                  <h3 className="font-bold text-stone-900 dark:text-white text-base">Payslip / Form 16 Scanner</h3>
+                  <p className="text-[11px] text-stone-500 dark:text-[#B9CFC0]">Zero-typing salary parser</p>
                 </div>
               </div>
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#0B1F16]"
+                className="p-2 rounded-xl text-stone-400 hover:text-stone-800 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-[#0B1F16]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -254,9 +254,9 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
             {/* Body */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs">
               {/* Privacy Stamp */}
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] flex items-center gap-2.5">
+              <div className="p-3 rounded-xl bg-stone-50 dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] flex items-center gap-2.5">
                 <ShieldCheck className="h-4 w-4 text-[#1E4D3B] dark:text-[#F5A524] shrink-0" />
-                <span className="text-[11px] text-slate-600 dark:text-[#B9CFC0]">
+                <span className="text-[11px] text-stone-600 dark:text-[#B9CFC0]">
                   Parsed on-device. Your salary slip is never uploaded to any remote server.
                 </span>
               </div>
@@ -289,10 +289,10 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
                 }`}>
                   <UploadCloud className="h-6 w-6" />
                 </div>
-                <div className="font-bold text-slate-900 dark:text-white text-sm mb-1">
+                <div className="font-bold text-stone-900 dark:text-white text-sm mb-1">
                   {isDragging ? 'Release to upload file' : 'Drop your Salary Slip or Form 16 (PDF/Image)'}
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-[#B9CFC0] mb-3">
+                <p className="text-[11px] text-stone-500 dark:text-[#B9CFC0] mb-3">
                   Click to browse from your computer or drag & drop here
                 </p>
                 <button
@@ -321,12 +321,12 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
 
               {/* Scanning Animation */}
               {isScanning && (
-                <div className="p-4 sm:p-8 rounded-2xl bg-slate-50 dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-center space-y-3">
+                <div className="p-4 sm:p-8 rounded-2xl bg-stone-50 dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] text-center space-y-3">
                   <RefreshCw className="h-6 w-6 animate-spin text-[#173D2E] dark:text-[#7FC8A4] mx-auto" />
-                  <div className="font-bold text-slate-900 dark:text-white">
+                  <div className="font-bold text-stone-900 dark:text-white">
                     Parsing {activeFileName || 'document'}...
                   </div>
-                  <p className="text-[11px] text-slate-400">Extracting Basic, HRA, Provident Fund, and Allowances</p>
+                  <p className="text-[11px] text-stone-400">Extracting Basic, HRA, Provident Fund, and Allowances</p>
                 </div>
               )}
 
@@ -340,7 +340,7 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <FileCheck className="h-4 w-4 text-[#1E4D3B] dark:text-[#F5A524]" />
-                      <span className="font-bold text-slate-900 dark:text-white text-xs truncate max-w-[260px]">
+                      <span className="font-bold text-stone-900 dark:text-white text-xs truncate max-w-[260px]">
                         {scannedResult.fileName}
                       </span>
                     </div>
@@ -349,11 +349,11 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
                     </span>
                   </div>
 
-                  <div className="divide-y divide-slate-200/50 dark:divide-slate-800 text-xs">
+                  <div className="divide-y divide-stone-200/50 dark:divide-stone-800 text-xs">
                     {scannedResult.breakdown.map((row, idx) => (
                       <div key={idx} className="py-2 flex justify-between">
-                        <span className="text-slate-600 dark:text-[#B9CFC0]">{row.label}</span>
-                        <span className="font-mono font-bold text-slate-900 dark:text-white">{row.amount}</span>
+                        <span className="text-stone-600 dark:text-[#B9CFC0]">{row.label}</span>
+                        <span className="font-mono font-bold text-stone-900 dark:text-white">{row.amount}</span>
                       </div>
                     ))}
                   </div>
