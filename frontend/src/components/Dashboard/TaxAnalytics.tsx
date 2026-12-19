@@ -125,8 +125,9 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
 
               <motion.div
                 initial={{ height: 0 }}
-                animate={{ height: `${oldHeightPct}%` }}
-                transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
+                whileInView={{ height: `${oldHeightPct}%` }}
+                viewport={{ once: false, margin: '-40px' }}
+                transition={{ duration: 1.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                 className={`w-full rounded-t-xl transition-all ${
                   isOldWinner
                     ? 'bg-[#D97706] shadow-[0_0_20px_rgba(45,212,191,0.45)]'
@@ -161,8 +162,9 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
 
               <motion.div
                 initial={{ height: 0 }}
-                animate={{ height: `${newHeightPct}%` }}
-                transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+                whileInView={{ height: `${newHeightPct}%` }}
+                viewport={{ once: false, margin: '-40px' }}
+                transition={{ duration: 1.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className={`w-full rounded-t-xl transition-all ${
                   isNewWinner
                     ? 'bg-[#D97706] shadow-[0_0_20px_rgba(45,212,191,0.45)]'
@@ -211,7 +213,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeDasharray="238.7"
                 initial={{ strokeDashoffset: 238.7 }}
                 animate={{ strokeDashoffset: 238.7 * (1 - Math.min(1, totalDeductions / (formData.income || 1))) }}
-                transition={{ duration: 1.3, ease: 'easeOut' }}
+                transition={{ duration: 2, ease: [0.16,1,0.3,1] }}
                 fill="transparent"
                 strokeLinecap="round"
               />
@@ -282,27 +284,36 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
 
               {/* Old Regime Curve (Violet) */}
               <motion.path
-                d="M 0 150 Q 150 145, 230 115 T 500 20"
+                id="oldCurvePath" d="M 0 150 Q 150 145, 230 115 T 500 20"
                 fill="none"
                 stroke="currentColor"
                 className="text-[#1E4D3B] dark:text-[#7FC8A4]"
                 strokeWidth="2.5"
                 initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 2.4, ease: 'easeInOut' }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: false, margin: '-40px' }}
+                transition={{ duration: 2.6, ease: 'easeInOut' }}
               />
 
               {/* New Regime Curve (Mint - flat up to 12L due to 87A rebate, then climbs gentler) */}
               <motion.path
-                d="M 0 150 L 187 150 Q 250 140, 340 100 T 500 45"
+                id="newCurvePath" d="M 0 150 L 187 150 Q 250 140, 340 100 T 500 45"
                 fill="none"
                 stroke="currentColor"
                 className="text-[#D97706] dark:text-[#F5A524]"
                 strokeWidth="2.5"
                 initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 2.4, ease: 'easeInOut', delay: 0.3 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: false, margin: '-40px' }}
+                transition={{ duration: 2.6, ease: 'easeInOut', delay: 0.35 }}
               />
+
+              {/* Amber bindu line ke sire par daudta hai */}
+              <circle r="7" fill="#D97706" stroke="#FFFFFF" strokeWidth="2.5">
+                <animateMotion dur="2.6s" begin="0.35s" fill="freeze">
+                  <mpath href="#newCurvePath" />
+                </animateMotion>
+              </circle>
 
               {/* ₹12L Zero-Tax Horizon Marker */}
               <line x1="187" y1="10" x2="187" y2="150" stroke="#F5A524" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />

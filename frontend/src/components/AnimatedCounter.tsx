@@ -10,10 +10,10 @@ interface AnimatedCounterProps {
 export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   value,
   prefix = '₹',
-  durationMs = 1800,
+  durationMs = 2200,
   className = '',
 }) => {
-  const [displayValue, setDisplayValue] = useState(value);
+  const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
     let startTimestamp: number | null = null;

@@ -81,10 +81,11 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
     <div className="space-y-4">
       {/* 1. HIERARCHY: VERDICT IS THE BIGGEST (Gradient used strictly here) */}
       <motion.div
-        layout
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3 }}
+        key={`verdict-${isNewWinner ? 'new' : 'old'}-${savings}`}
+        initial={{ opacity: 0, scale: 1.35, rotate: -2.5, y: 24 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
+        viewport={{ once: false, margin: '-40px' }}
+        transition={{ type: 'spring', stiffness: 110, damping: 13, mass: 0.9 }}
         className="relative overflow-hidden rounded-2xl p-4 sm:p-6 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white shadow-lg shadow-[#1E4D3B]/15"
       >
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -155,7 +156,10 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Old Regime Card */}
         <motion.div
-          layout
+          initial={{ opacity: 0, y: 48 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-30px' }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           onMouseMove={handleMouseMove}
           className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#173A2B] shadow-sm relative overflow-hidden group ${
             isOldWinner 
@@ -179,7 +183,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                 <motion.span
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 200 }}
+                  transition={{ type: 'spring', stiffness: 160, damping: 11, delay: 0.55 }}
                   className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30 flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" /> WINNER
@@ -204,7 +208,10 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
         {/* New Regime Card */}
         <motion.div
-          layout
+          initial={{ opacity: 0, y: 48 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-30px' }}
+          transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           onMouseMove={handleMouseMove}
           className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#173A2B] shadow-sm relative overflow-hidden group ${
             isNewWinner 
@@ -228,7 +235,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                 <motion.span
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 200 }}
+                  transition={{ type: 'spring', stiffness: 160, damping: 11, delay: 0.55 }}
                   className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30 flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" /> WINNER
@@ -269,7 +276,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
           <motion.div 
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(100, Math.max(5, taxResult.optimization_score || 0))}%` }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            transition={{ duration: 1.4, ease: [0.16,1,0.3,1] }}
             className="bg-[#D97706] h-full rounded-full"
           />
         </div>

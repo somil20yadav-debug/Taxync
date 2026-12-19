@@ -1,21 +1,7 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Search, 
-  BookMarked, 
-  Info, 
-  ChevronDown, 
-  Sparkles, 
-  Coins, 
-  ShieldCheck,
-  TrendingUp,
-  FileText,
-  Building,
-  Heart,
-  GraduationCap,
-  Zap,
-  HelpCircle,
-  Lightbulb
+import {
+  Search, ChevronDown, Lightbulb, TrendingUp, PiggyBank, Home,
+  HeartPulse, GraduationCap, Wallet
 } from 'lucide-react';
 
 interface TaxLawItem {
@@ -299,169 +285,164 @@ const TAX_LIBRARY: TaxLawItem[] = [
 
 const CATEGORIES = ['All', 'Capital Gains', 'Investment', 'Housing', 'Health', 'Education', 'Salary Allowances'];
 
+const CATEGORY_ICONS: Record<string, React.ReactNode> = {
+  'Capital Gains': <TrendingUp className="h-4 w-4" />,
+  'Investment': <PiggyBank className="h-4 w-4" />,
+  'Housing': <Home className="h-4 w-4" />,
+  'Health': <HeartPulse className="h-4 w-4" />,
+  'Education': <GraduationCap className="h-4 w-4" />,
+  'Salary Allowances': <Wallet className="h-4 w-4" />,
+};
+
 export function Library() {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const toggleExample = (id: string) => {
-    setExpandedId(prev => prev === id ? null : id);
-  };
-
   const filteredLaws = TAX_LIBRARY.filter((law) => {
     const matchesCategory = selectedCategory === 'All' || law.category === selectedCategory;
-    const matchesSearch = 
-      law.section.toLowerCase().includes(search.toLowerCase()) ||
-      law.title.toLowerCase().includes(search.toLowerCase()) ||
-      law.humanExplanation.toLowerCase().includes(search.toLowerCase()) ||
-      law.realWorldExample.toLowerCase().includes(search.toLowerCase());
+    const q = search.toLowerCase();
+    const matchesSearch =
+      law.section.toLowerCase().includes(q) ||
+      law.title.toLowerCase().includes(q) ||
+      law.humanExplanation.toLowerCase().includes(q) ||
+      law.realWorldExample.toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-5 sm:space-y-7">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
+    <div className="mx-auto w-full max-w-5xl px-4 pb-10 pt-6 sm:px-8 sm:pt-10">
+      {/* Header — khula, bada, saaf */}
+      <motion.header
+        initial={{ opacity: 0, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-[#173A2B] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300"
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="flex items-center gap-3 mb-2">
-          <div className="p-2.5 bg-[#1E4D3B]/10 text-[#173D2E] dark:text-[#7FC8A4] rounded-xl shadow-sm">
-            <BookMarked className="h-6 w-6" />
-          </div>
-          <div>
-            <h1 className="font-serif text-[22px] leading-snug sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
-              <span>Comprehensive Tax & Capital Gains Library</span>
-            </h1>
-            <p className="text-xs text-slate-500 dark:text-[#B9CFC0] mt-0.5">
-              Authoritative, plain-English breakdown of all Indian Income Tax exemptions, legal limits, and practical calculation examples.
-            </p>
-          </div>
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D97706]">Taxync Library</p>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] text-[#1E4D3B] dark:text-[#F5F2EB] sm:text-6xl">
+          Tax, samjho<span className="text-[#D97706]">.</span>
+        </h1>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-[#B9CFC0]">
+          Har section, saaf bhasha mein — limit kitni hai, kitna bachega, aur asli example ke saath.
+        </p>
+
+        {/* Bada search */}
+        <div className="relative mt-7">
+          <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#1E4D3B] dark:text-[#7FC8A4]" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search karo — 80C, HRA, NPS, 112A…"
+            className="w-full rounded-full border border-[#E7E2D7] bg-white py-4 pl-14 pr-5 text-base font-medium text-slate-900 shadow-sm outline-none transition focus:border-[#1E4D3B] focus:ring-4 focus:ring-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B] dark:text-white dark:placeholder:text-[#B9CFC0]/60"
+          />
         </div>
 
-        {/* Search & Filter Bar */}
-        <div className="mt-5 flex flex-col md:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by section or keyword (e.g. 112A, 80C, HRA, NPS, Gratuity, 80D)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#FAF8F5] dark:bg-[#06120C] text-xs text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B] transition-all font-medium"
-            />
-          </div>
-
-          {/* Category Chips */}
-          <div className="flex flex-wrap gap-1.5 items-center">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all active:scale-95 ${
-                  selectedCategory === cat
-                    ? 'bg-[#173D2E] dark:bg-[#1E4D3B] text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-[#06120C] text-slate-600 dark:text-[#B9CFC0] hover:text-slate-900 dark:hover:text-white border border-transparent dark:border-[#2F5D46]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Results Count */}
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500 dark:text-[#B9CFC0] px-1">
-        <span>Showing <strong>{filteredLaws.length}</strong> tax laws & allowances</span>
-        <span>Click <strong>ℹ️ Practical Example</strong> for case studies</span>
-      </div>
-
-      {/* Cards Grid (Smooth, zero jerk) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        {filteredLaws.map((item) => {
-          const isExpanded = expandedId === item.id;
-          return (
-            <div
-              key={item.id}
-              className="bg-white dark:bg-[#173A2B] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm flex flex-col justify-between hover:border-[#1E4D3B]/50 transition-colors duration-200 space-y-4"
+        {/* Category chips — ek line, scrollable */}
+        <div className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold transition-all active:scale-95 ${
+                selectedCategory === cat
+                  ? 'bg-[#1E4D3B] text-white shadow-md'
+                  : 'border border-[#E7E2D7] bg-white text-slate-600 dark:border-[#2F5D46] dark:bg-[#173A2B] dark:text-[#B9CFC0]'
+              }`}
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-black bg-slate-100 dark:bg-[#06120C] text-[#173D2E] dark:text-[#7FC8A4] font-mono border border-[#E7E2D7] dark:border-[#2F5D46]">
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-4 text-sm text-slate-500 dark:text-[#B9CFC0]">
+          <strong className="text-[#1E4D3B] dark:text-[#F5A524]">{filteredLaws.length}</strong> sections mil rahe hain
+        </p>
+      </motion.header>
+
+      {/* Cards — phone 1 column, stagger scroll par */}
+      {filteredLaws.length === 0 ? (
+        <div className="mt-14 text-center">
+          <p className="font-serif text-2xl text-[#1E4D3B] dark:text-[#F5F2EB]">Kuch nahi mila<span className="text-[#D97706]">.</span></p>
+          <p className="mt-2 text-sm text-slate-500 dark:text-[#B9CFC0]">Doosra shabd try karo, jaise 80C ya HRA.</p>
+        </div>
+      ) : (
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {filteredLaws.map((item, i) => {
+            const isExpanded = expandedId === item.id;
+            return (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.7, delay: (i % 2) * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.985 }}
+                className="flex flex-col rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-7"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#D97706]">
+                    {CATEGORY_ICONS[item.category]}
                     {item.section}
                   </span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
                     item.appliesTo === 'Both Regimes'
-                      ? 'bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30'
-                      : item.appliesTo === 'New Regime Only'
-                      ? 'bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-800'
-                      : 'bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#7FC8A4] border border-[#1E4D3B]/30'
+                      ? 'bg-[#D97706]/15 text-[#92400E] dark:text-[#F5A524]'
+                      : 'bg-[#1E4D3B]/10 text-[#1E4D3B] dark:text-[#7FC8A4]'
                   }`}>
                     {item.appliesTo}
                   </span>
                 </div>
 
-                <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug">
+                <h2 className="mt-3 font-serif text-[22px] font-semibold leading-snug text-slate-900 dark:text-white sm:text-2xl">
                   {item.title}
-                </h3>
-
-                <p className="text-xs text-slate-600 dark:text-[#B9CFC0] mt-2.5 leading-relaxed font-normal">
+                </h2>
+                <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-[#B9CFC0]">
                   {item.humanExplanation}
                 </p>
 
-                {/* Example Toggle Button (ℹ️ Real-Life Example) */}
-                <div className="mt-3.5">
-                  <button
-                    type="button"
-                    onClick={() => toggleExample(item.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#FAF8F5] dark:bg-[#06120C] text-[#173D2E] dark:text-[#7FC8A4] border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#1E4D3B] transition-all"
-                  >
-                    <Info className="h-3.5 w-3.5" />
-                    <span>{isExpanded ? 'Hide Practical Case Study' : 'Show Practical Case Study'}</span>
-                    <ChevronDown className={`h-3 w-3 transform transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
-                  </button>
+                <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-[#FAF8F5] p-4 dark:bg-[#06120C]">
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Limit</div>
+                    <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">{item.maxLimit}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#D97706]">Max bachat</div>
+                    <div className="mt-1 text-sm font-bold text-[#1E4D3B] dark:text-[#F5A524]">{item.maxTaxSaved}</div>
+                  </div>
+                </div>
 
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden mt-2"
-                      >
-                        <div className="p-3.5 rounded-xl bg-[#D97706]/5 border border-[#D97706]/25 text-xs text-slate-800 dark:text-slate-200 space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-[#1E4D3B] dark:text-[#F5A524] flex items-center gap-1.5 tracking-wider">
-                            <Lightbulb className="h-3 w-3" />
-                            <span>Real-World Numerical Example</span>
-                          </span>
-                          <p className="text-[11px] leading-relaxed">
-                            {item.realWorldExample}
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </div>
+                <button
+                  type="button"
+                  onClick={() => setExpandedId(isExpanded ? null : item.id)}
+                  className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[#1E4D3B]/25 px-4 py-2.5 text-sm font-bold text-[#1E4D3B] transition active:scale-95 dark:border-[#7FC8A4]/40 dark:text-[#7FC8A4]"
+                >
+                  <Lightbulb className="h-4 w-4 text-[#D97706]" />
+                  {isExpanded ? 'Example band karo' : 'Asli example dekho'}
+                  <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
+                </button>
 
-              {/* Stats Footer */}
-              <div className="pt-3.5 border-t border-slate-100 dark:border-[#2F5D46] flex items-center justify-between text-xs">
-                <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Statutory Limit</div>
-                  <div className="font-bold text-slate-900 dark:text-white font-mono">{item.maxLimit}</div>
-                </div>
-                <div className="text-right">
-                  <div className="text-[10px] text-[#1E4D3B] dark:text-[#F5A524] uppercase font-semibold">Max Relief</div>
-                  <div className="font-bold text-[#1E4D3B] dark:text-[#F5A524] font-mono">{item.maxTaxSaved}</div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="mt-4 rounded-2xl border-l-4 border-[#D97706] bg-[#D97706]/5 p-4 text-sm leading-7 text-slate-700 dark:text-slate-200">
+                        {item.realWorldExample}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
