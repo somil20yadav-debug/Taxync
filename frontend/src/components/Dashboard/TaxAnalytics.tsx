@@ -40,7 +40,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
   const taxPayable = isNewWinner ? newTax : oldTax;
 
   return (
-    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-6 border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300">
+    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-4 sm:p-6 border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300">
       {/* Header with 3 Graph Tabs & Timeframe */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-[#E7E2D7] dark:border-[#274435] gap-3">
         {/* Graph Tabs */}
@@ -115,7 +115,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
             </span>
           </div>
 
-          <div className="h-52 flex items-end justify-center gap-8 sm:gap-16 px-4 relative">
+          <div className="h-48 sm:h-52 flex items-end justify-center gap-6 sm:gap-16 px-2 sm:px-4 relative">
             {/* Old Regime Bar */}
             <div className="flex flex-col items-center flex-1 max-w-[110px] h-full justify-end">
               {/* Value label above bar */}
@@ -180,7 +180,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
           </div>
 
           {/* Legend */}
-          <div className="mt-6 pt-3 border-t border-[#E7E2D7] dark:border-[#274435] flex items-center justify-center gap-6 text-[11px] text-slate-500 dark:text-[#A8BCAE]">
+          <div className="mt-6 pt-3 border-t border-[#E7E2D7] dark:border-[#274435] flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] text-slate-500 dark:text-[#A8BCAE]">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#D97706] shadow-sm shadow-[#D97706]" />
               <span>Lower Tax Winner (Mint)</span>
@@ -196,7 +196,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
       {/* Tab 2: Interactive SVG Donut Draw-On */}
       {activeTab === 'donut' && (
         <div className="py-4 flex flex-col sm:flex-row items-center justify-around gap-6">
-          <div className="relative w-44 h-44 flex items-center justify-center">
+          <div className="relative w-40 h-40 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center">
             <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
               {/* Background ring */}
               <circle cx="50" cy="50" r="38" stroke="currentColor" strokeWidth="12" fill="transparent" className="text-slate-100 dark:text-[#0B1F16]" />

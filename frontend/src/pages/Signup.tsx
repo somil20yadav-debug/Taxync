@@ -149,7 +149,7 @@ export function Signup() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.5 }}
-          className="bg-white/90 dark:bg-[#122A20]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#274435] p-6 sm:p-8"
+          className="bg-white/90 dark:bg-[#122A20]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#274435] p-5 sm:p-8"
         >
           <form onSubmit={handleSignup} className="space-y-4">
             {/* Full Name */}
@@ -305,7 +305,7 @@ export function Signup() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.8, opacity: 0 }}
               transition={{ type: 'spring', damping: 20 }}
-              className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl relative overflow-hidden"
+              className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-3xl p-4 sm:p-8 max-w-sm w-full text-center shadow-2xl relative overflow-hidden"
             >
               <div className="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
                 <motion.div

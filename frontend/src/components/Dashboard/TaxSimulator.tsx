@@ -18,7 +18,7 @@ export const TaxSimulator: React.FC<TaxSimulatorProps> = ({ formData, taxResult 
   const taxSavedWithExtra = Math.round(extraInvestment * 0.20); // 20% slab estimation
 
   return (
-    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-6 border border-[#E7E2D7] dark:border-slate-800 shadow-sm space-y-5 transition-colors duration-200">
+    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-4 sm:p-6 border border-[#E7E2D7] dark:border-slate-800 shadow-sm space-y-5 transition-colors duration-200">
       <div className="flex items-center space-x-3 pb-3 border-b border-[#E7E2D7] dark:border-slate-800">
         <div className="p-2.5 bg-[#1E4D3B]/10 text-[#173D2E] dark:text-[#1E4D3B] rounded-xl">
           <Sliders className="h-5 w-5" />

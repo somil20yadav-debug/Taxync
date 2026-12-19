@@ -222,7 +222,7 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
   }
 
   return (
-    <div className="bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] p-5 sm:p-6 shadow-sm transition-all duration-300">
+    <div className="bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] p-4 sm:p-6 shadow-sm transition-all duration-300">
       {/* Top Banner Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E7E2D7] dark:border-[#274435]">
         <div className="flex items-center gap-3">

@@ -319,19 +319,19 @@ export function Library() {
   });
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-7">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-5 sm:space-y-7">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300"
+        className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300"
       >
         <div className="flex items-center gap-3 mb-2">
           <div className="p-2.5 bg-[#1E4D3B]/10 text-[#173D2E] dark:text-[#1E4D3B] rounded-xl shadow-sm">
             <BookMarked className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
+            <h1 className="font-serif text-[22px] leading-snug sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
               <span>Comprehensive Tax & Capital Gains Library</span>
             </h1>
             <p className="text-xs text-slate-500 dark:text-[#A8BCAE] mt-0.5">
@@ -373,19 +373,19 @@ export function Library() {
       </motion.div>
 
       {/* Results Count */}
-      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#A8BCAE] px-1">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500 dark:text-[#A8BCAE] px-1">
         <span>Showing <strong>{filteredLaws.length}</strong> tax laws & allowances</span>
         <span>Click <strong>ℹ️ Practical Example</strong> for case studies</span>
       </div>
 
       {/* Cards Grid (Smooth, zero jerk) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         {filteredLaws.map((item) => {
           const isExpanded = expandedId === item.id;
           return (
             <div
               key={item.id}
-              className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#1E4D3B]/50 transition-colors duration-200 space-y-4"
+              className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#1E4D3B]/50 transition-colors duration-200 space-y-4"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">

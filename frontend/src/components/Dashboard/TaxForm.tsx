@@ -51,7 +51,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-6 sm:p-7 border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300">
+    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-4 sm:p-7 border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-5 border-b border-[#E7E2D7] dark:border-[#274435] gap-3">
         <div className="flex items-center space-x-3">

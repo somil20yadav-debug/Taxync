@@ -23,7 +23,7 @@ export const WealthCompoundingCard: React.FC<WealthCompoundingCardProps> = ({ an
   const inLakhs = (futureWealth / 100000).toFixed(1);
 
   return (
-    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-6 border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-5 transition-colors duration-300">
+    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-4 sm:p-6 border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-5 transition-colors duration-300">
       <div className="flex items-center space-x-3 pb-3 border-b border-[#E7E2D7] dark:border-[#274435]">
         <div className="p-2.5 bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] rounded-xl">
           <Coins className="h-5 w-5" />
@@ -42,7 +42,7 @@ export const WealthCompoundingCard: React.FC<WealthCompoundingCardProps> = ({ an
       </div>
 
       {/* Hero Compounded Value Display */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-[#122A20] text-white border border-[#274435] shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-[#122A20] text-white border border-[#274435] shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
             Compounded Wealth ({years} Years @ {rate}% CAGR)

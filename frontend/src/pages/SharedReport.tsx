@@ -145,14 +145,14 @@ export function SharedReport() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800 p-8">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800 p-4 sm:p-8">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         className="max-w-4xl mx-auto"
       >
-        <div className="text-center mb-10 p-6 bg-white/50 dark:bg-gray-800/50 rounded-2xl shadow-lg backdrop-blur-sm">
+        <div className="text-center mb-10 p-4 sm:p-6 bg-white/50 dark:bg-gray-800/50 rounded-2xl shadow-lg backdrop-blur-sm">
           <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-yellow-500">Tax Analysis Report</h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">This is a shared, read-only view of a tax calculation.</p>
         </div>
@@ -166,7 +166,7 @@ export function SharedReport() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300"
+                className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300"
               >
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">{stat.title}</h3>
@@ -181,7 +181,7 @@ export function SharedReport() {
         </div>
 
         {taxResult.suggestions && taxResult.suggestions.length > 0 && (
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
+          <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Tax Optimization Suggestions</h3>
             <ul className="space-y-3">
               {taxResult.suggestions.map((suggestion: string, index: number) => (

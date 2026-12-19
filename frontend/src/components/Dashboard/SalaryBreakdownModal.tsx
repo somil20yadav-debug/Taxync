@@ -54,7 +54,7 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
         data-lenis-prevent
         onWheel={(e) => e.stopPropagation()}
         onClick={onClose}
-        className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+        className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 p-0 sm:p-4"
       >
         <motion.div
           initial={{ scale: 0.95, opacity: 0, y: 15 }}
@@ -64,10 +64,10 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+          className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-t-3xl sm:rounded-2xl shadow-2xl max-w-lg w-full max-h-[92dvh] overflow-y-auto"
         >
           {/* Header */}
-          <div className="p-5 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between bg-slate-50/50 dark:bg-[#0B1F16]/40">
+          <div className="p-4 sm:p-5 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between bg-slate-50/50 dark:bg-[#0B1F16]/40">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-xl bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706]">
                 <Wallet className="h-5 w-5" />
@@ -89,7 +89,7 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
             </button>
           </div>
 
-          <div className="p-6 space-y-5">
+          <div className="p-4 sm:p-6 space-y-5">
             {/* EPF Preference Selector */}
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100/70 dark:bg-[#0B1F16]/60 border border-[#E7E2D7] dark:border-[#274435]">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">

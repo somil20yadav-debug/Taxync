@@ -41,12 +41,12 @@ export function Layout({ children }: LayoutProps) {
   }, []);
 
   return (
-    <div className="relative h-screen flex flex-col bg-[#F5F2EB] dark:bg-[#0B1F16] text-slate-800 dark:text-slate-100 transition-colors duration-300 overflow-hidden">
+    <div className="relative h-[100dvh] max-h-[100dvh] flex flex-col bg-[#F5F2EB] dark:bg-[#0B1F16] text-slate-800 dark:text-slate-100 transition-colors duration-300 overflow-hidden">
       <CoinRain />
       <Navbar />
       <CommandPalette />
-      <main ref={mainRef} className="flex-1 overflow-y-auto pb-24 md:pb-8">
-        <div ref={contentRef} className="w-full min-h-full">
+      <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+        <div ref={contentRef} className="w-full max-w-full min-h-full pb-28 md:pb-10">
           {children}
         </div>
       </main>

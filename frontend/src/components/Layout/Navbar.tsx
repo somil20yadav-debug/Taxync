@@ -70,7 +70,7 @@ export function Navbar() {
     <>
       {/* 1. TOP HEADER (Sticky, Glassmorphic on Desktop & Mobile) */}
       <header className="sticky top-0 z-40 w-full bg-[#FAF8F5]/90 dark:bg-[#122A20]/90 backdrop-blur-md border-b border-[#E7E2D7] dark:border-[#274435] transition-colors duration-300">
-        <div className="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="w-full px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Left: Brand & Compliance Badge */}
           <div className="flex items-center space-x-3 shrink-0">
@@ -166,7 +166,7 @@ export function Navbar() {
       </header>
 
       {/* 2. MOBILE PHONE CHROME BOTTOM TAB BAR (One-Thumb Ergonomics) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF8F5]/95 dark:bg-[#122A20]/95 backdrop-blur-lg border-t border-[#E7E2D7] dark:border-[#274435] px-2 py-1.5 flex items-center justify-around shadow-lg">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 pb-[env(safe-area-inset-bottom)] bg-[#FAF8F5]/95 dark:bg-[#122A20]/95 backdrop-blur-lg border-t border-[#E7E2D7] dark:border-[#274435] px-2 py-1.5 flex items-center justify-around shadow-lg">
         {[
           { name: 'Dashboard', href: '/', icon: LayoutDashboard },
           { name: 'Invest', href: '/investments', icon: TrendingUp },
@@ -180,14 +180,14 @@ export function Navbar() {
             <NavLink
               key={item.name}
               to={item.href}
-              className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
+              className={`flex flex-1 min-w-0 flex-col items-center justify-center py-1 px-1 rounded-xl transition-all ${
                 isActive
                   ? 'text-[#1E4D3B] dark:text-[#D97706] font-bold'
                   : 'text-slate-500 dark:text-[#A8BCAE]'
               }`}
             >
               <Icon className="h-5 w-5" />
-              <span className="text-[10px] mt-0.5">{item.name}</span>
+              <span className="text-[10px] mt-0.5 max-w-full truncate">{item.name}</span>
             </NavLink>
           );
         })}

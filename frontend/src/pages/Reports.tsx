@@ -154,11 +154,11 @@ ${taxpayerId}`;
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm"
       >
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">Tax Dossier & Export Center</h1>
+            <h1 className="font-serif text-2xl sm:text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">Tax Dossier & Export Center</h1>
             <span className="px-2 py-0.5 text-xs font-semibold bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] rounded-md border border-[#D97706]/30">
               FY 2025-26
             </span>
@@ -195,7 +195,7 @@ ${taxpayerId}`;
           {/* Export Action Cards (4 Cards Grid) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {/* 1. PDF Card */}
-            <div className="bg-white dark:bg-[#122A20] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#1E4D3B] transition-all">
+            <div className="bg-white dark:bg-[#122A20] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#1E4D3B] transition-all">
               <div className="space-y-2.5">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-[#E07856] flex items-center justify-center">
                   <FileText className="h-5 w-5" />
@@ -218,7 +218,7 @@ ${taxpayerId}`;
             </div>
 
             {/* 2. Excel Card */}
-            <div className="bg-white dark:bg-[#122A20] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#D97706] transition-all">
+            <div className="bg-white dark:bg-[#122A20] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#D97706] transition-all">
               <div className="space-y-2.5">
                 <div className="w-10 h-10 rounded-xl bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] flex items-center justify-center">
                   <FileSpreadsheet className="h-5 w-5" />
@@ -241,7 +241,7 @@ ${taxpayerId}`;
             </div>
 
             {/* 3. 1-Click HR Payroll Declaration Email Card */}
-            <div className="bg-white dark:bg-[#122A20] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#173D2E] transition-all">
+            <div className="bg-white dark:bg-[#122A20] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-[#173D2E] transition-all">
               <div className="space-y-2.5">
                 <div className="w-10 h-10 rounded-xl bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B] flex items-center justify-center">
                   <Mail className="h-5 w-5" />
@@ -263,7 +263,7 @@ ${taxpayerId}`;
             </div>
 
             {/* 4. Shareable Web Link Card */}
-            <div className="bg-white dark:bg-[#122A20] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-slate-400 transition-all">
+            <div className="bg-white dark:bg-[#122A20] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col justify-between hover:border-slate-400 transition-all">
               <div className="space-y-2.5">
                 <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center">
                   <Share2 className="h-5 w-5" />
@@ -288,7 +288,7 @@ ${taxpayerId}`;
 
           {/* Audit Computation Sheet */}
           <div className="bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm overflow-hidden">
-            <div className="p-5 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between">
+            <div className="p-4 sm:p-5 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-slate-900 dark:text-white text-base">Audit Summary & Computation Sheet</h3>
                 <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">Values as per latest calculation session</p>
@@ -299,41 +299,41 @@ ${taxpayerId}`;
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full min-w-[340px] text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-600 dark:text-[#A8BCAE] font-semibold border-b border-[#E7E2D7] dark:border-[#274435]">
-                    <th className="py-3 px-5">Financial Parameter</th>
-                    <th className="py-3 px-5 text-right">Old Regime Claim</th>
-                    <th className="py-3 px-5 text-right">New Regime Claim</th>
+                    <th className="py-3 px-3 sm:px-5">Financial Parameter</th>
+                    <th className="py-3 px-3 sm:px-5 text-right">Old Regime Claim</th>
+                    <th className="py-3 px-3 sm:px-5 text-right">New Regime Claim</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
                   <tr>
-                    <td className="py-3 px-5 font-medium">Standard Deduction</td>
-                    <td className="py-3 px-5 text-right font-mono">₹50,000</td>
-                    <td className="py-3 px-5 text-right font-mono text-[#1E4D3B] dark:text-[#D97706] font-bold">₹75,000</td>
+                    <td className="py-3 px-3 sm:px-5 font-medium">Standard Deduction</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono">₹50,000</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono text-[#1E4D3B] dark:text-[#D97706] font-bold">₹75,000</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-5 font-medium">Section 80C (PPF, ELSS, EPF)</td>
-                    <td className="py-3 px-5 text-right font-mono">₹{(formData?.section80C || 0).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
+                    <td className="py-3 px-3 sm:px-5 font-medium">Section 80C (PPF, ELSS, EPF)</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono">₹{(formData?.section80C || 0).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-5 font-medium">Section 80D (Health Insurance)</td>
-                    <td className="py-3 px-5 text-right font-mono">₹{(formData?.section80D || 0).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
+                    <td className="py-3 px-3 sm:px-5 font-medium">Section 80D (Health Insurance)</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono">₹{(formData?.section80D || 0).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-5 font-medium">House Rent Allowance (HRA)</td>
-                    <td className="py-3 px-5 text-right font-mono">₹{(formData?.hra || 0).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
+                    <td className="py-3 px-3 sm:px-5 font-medium">House Rent Allowance (HRA)</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono">₹{(formData?.hra || 0).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
                   </tr>
                   <tr className="bg-[#FAF8F5]/80 dark:bg-[#0B1F16]/40 font-bold">
-                    <td className="py-3.5 px-5 text-slate-900 dark:text-white">Total Tax Payable</td>
-                    <td className="py-3.5 px-5 text-right font-mono text-slate-900 dark:text-white">
+                    <td className="py-3.5 px-3 sm:px-5 text-slate-900 dark:text-white">Total Tax Payable</td>
+                    <td className="py-3.5 px-3 sm:px-5 text-right font-mono text-slate-900 dark:text-white">
                       ₹{(result?.old_regime_tax || 0).toLocaleString('en-IN')}
                     </td>
-                    <td className="py-3.5 px-5 text-right font-mono text-[#1E4D3B] dark:text-[#D97706]">
+                    <td className="py-3.5 px-3 sm:px-5 text-right font-mono text-[#1E4D3B] dark:text-[#D97706]">
                       ₹{(result?.new_regime_tax || 0).toLocaleString('en-IN')}
                     </td>
                   </tr>
@@ -348,7 +348,7 @@ ${taxpayerId}`;
               <div 
                 data-lenis-prevent
                 onWheel={(e) => e.stopPropagation()}
-                className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+                className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -356,7 +356,7 @@ ${taxpayerId}`;
                   exit={{ opacity: 0, scale: 0.95 }}
                   data-lenis-prevent
                   onWheel={(e) => e.stopPropagation()}
-                  className="bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-2xl max-w-xl w-full p-6 space-y-4"
+                  className="bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-2xl max-w-xl w-full p-4 sm:p-6 space-y-4"
                 >
                   <div className="flex items-center justify-between border-b border-[#E7E2D7] dark:border-[#274435] pb-3">
                     <div className="flex items-center gap-2">

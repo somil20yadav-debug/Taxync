@@ -32,7 +32,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
   if (!taxResult) {
     return (
-      <div className="bg-white dark:bg-[#122A20] rounded-2xl p-8 border border-[#E7E2D7] dark:border-[#274435] text-center shadow-sm">
+      <div className="bg-white dark:bg-[#122A20] rounded-2xl p-4 sm:p-8 border border-[#E7E2D7] dark:border-[#274435] text-center shadow-sm">
         <div className="w-14 h-14 mx-auto mb-3 bg-[#1E4D3B]/10 rounded-2xl flex items-center justify-center text-[#173D2E] dark:text-[#1E4D3B]">
           <TrendingUp className="h-7 w-7" />
         </div>
@@ -85,7 +85,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="relative overflow-hidden rounded-2xl p-6 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white shadow-lg shadow-[#1E4D3B]/15"
+        className="relative overflow-hidden rounded-2xl p-4 sm:p-6 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white shadow-lg shadow-[#1E4D3B]/15"
       >
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
@@ -101,7 +101,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             </div>
 
             {/* Verdict Number */}
-            <div className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
+            <div className="text-[32px] leading-tight sm:text-5xl font-black tracking-tight leading-tight">
               {isTie ? (
                 'Equal Tax Liability'
               ) : (
@@ -157,7 +157,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         <motion.div
           layout
           onMouseMove={handleMouseMove}
-          className={`p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#122A20] shadow-sm relative overflow-hidden group ${
+          className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#122A20] shadow-sm relative overflow-hidden group ${
             isOldWinner 
               ? 'border-[#D97706] ring-2 ring-[#D97706]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
               : 'border-[#E7E2D7] dark:border-[#274435]'
@@ -188,7 +188,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             </AnimatePresence>
           </div>
 
-          <div className="text-3xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
+          <div className="text-2xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
               value={oldTax} 
               className={isOldWinner ? 'text-[#1E4D3B] dark:text-[#D97706]' : 'text-[#E07856]'}
@@ -206,7 +206,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         <motion.div
           layout
           onMouseMove={handleMouseMove}
-          className={`p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#122A20] shadow-sm relative overflow-hidden group ${
+          className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#122A20] shadow-sm relative overflow-hidden group ${
             isNewWinner 
               ? 'border-[#D97706] ring-2 ring-[#D97706]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
               : 'border-[#E7E2D7] dark:border-[#274435]'
@@ -237,7 +237,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             </AnimatePresence>
           </div>
 
-          <div className="text-3xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
+          <div className="text-2xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
               value={newTax} 
               className={isNewWinner ? 'text-[#1E4D3B] dark:text-[#D97706]' : 'text-[#E07856]'}

@@ -330,7 +330,7 @@ export const CommandPalette: React.FC = () => {
             className="overflow-y-auto flex-1 p-2 space-y-1"
           >
             {filteredItems.length === 0 ? (
-              <div className="p-8 text-center text-slate-500 dark:text-[#A8BCAE] text-sm">
+              <div className="p-4 sm:p-8 text-center text-slate-500 dark:text-[#A8BCAE] text-sm">
                 No matching results found for "{query}".
               </div>
             ) : (

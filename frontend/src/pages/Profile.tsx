@@ -69,7 +69,7 @@ export function Profile() {
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
+        className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
       >
         <div className="flex items-center gap-4">
           <div className="h-16 w-16 rounded-2xl bg-gradient-to-tr from-[#1E4D3B] to-[#D97706] flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-[#1E4D3B]/20">
@@ -77,7 +77,7 @@ export function Profile() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
+              <h1 className="font-serif text-2xl sm:text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
                 {displayName}
               </h1>
               <span className="px-2 py-0.5 text-xs font-bold bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] rounded-md border border-[#D97706]/30">
@@ -99,7 +99,7 @@ export function Profile() {
       {/* Profile Form Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Left Column: Taxpayer Profile Settings (2 cols) */}
-        <div className="md:col-span-2 bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300">
+        <div className="md:col-span-2 bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300">
           <h2 className="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
             <UserCircle className="h-5 w-5 text-[#173D2E] dark:text-[#1E4D3B]" />
             <span>Taxpayer Filing Profile</span>
@@ -198,7 +198,7 @@ export function Profile() {
         {/* Right Column: Storage & Security Controls */}
         <div className="space-y-5">
           {/* Security & Compliance Card */}
-          <div className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-2">
+          <div className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-2">
             <div className="flex items-center gap-2 text-[#1E4D3B] dark:text-[#D97706] font-bold text-sm">
               <ShieldCheck className="h-5 w-5" />
               <span>Zero-Storage Privacy</span>
@@ -209,7 +209,7 @@ export function Profile() {
           </div>
 
           {/* Local Data Reset */}
-          <div className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-3">
+          <div className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-3">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm">Session & Cache</h3>
             <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
               Clear saved tax calculations, reset blueprints, or erase local session memory.

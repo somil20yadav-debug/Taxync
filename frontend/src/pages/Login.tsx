@@ -124,7 +124,7 @@ export function Login() {
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
-          className="bg-white/90 dark:bg-[#122A20]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#274435] p-6 sm:p-8"
+          className="bg-white/90 dark:bg-[#122A20]/90 backdrop-blur-xl rounded-3xl shadow-xl border border-[#E7E2D7] dark:border-[#274435] p-5 sm:p-8"
         >
           {/* Quick Demo Login Action */}
           <div className="mb-6">

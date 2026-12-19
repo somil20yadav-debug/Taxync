@@ -78,7 +78,7 @@ export const TaxAdvisor: React.FC<TaxAdvisorProps> = ({ taxResult, hideHeader = 
   }
 
   return (
-    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-6 border border-[#E7E2D7] dark:border-slate-800 shadow-sm transition-colors duration-200">
+    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-4 sm:p-6 border border-[#E7E2D7] dark:border-slate-800 shadow-sm transition-colors duration-200">
       {content}
     </div>
   );

@@ -10,9 +10,11 @@
   color-scheme: dark;
 }
 
-@media (max-width: 640px) {
-  html { font-size: 17.5px; }
+html, body, #root {
+  max-width: 100%;
+  overflow-x: clip;
 }
+img, svg, canvas, video { max-width: 100%; }
 
 body {
   margin: 0;

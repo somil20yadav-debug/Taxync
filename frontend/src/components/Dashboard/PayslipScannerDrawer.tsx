@@ -233,7 +233,7 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
             className="fixed top-0 right-0 bottom-0 w-full sm:w-[480px] bg-white dark:bg-[#122A20] border-l border-[#E7E2D7] dark:border-[#274435] shadow-2xl z-50 flex flex-col transition-colors duration-300"
           >
             {/* Header */}
-            <div className="p-6 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between">
+            <div className="p-4 sm:p-6 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 bg-[#1E4D3B]/10 text-[#173D2E] dark:text-[#1E4D3B] rounded-xl">
                   <FileText className="h-5 w-5" />
@@ -252,7 +252,7 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs">
               {/* Privacy Stamp */}
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0B1F16] border border-[#E7E2D7] dark:border-[#274435] flex items-center gap-2.5">
                 <ShieldCheck className="h-4 w-4 text-[#1E4D3B] dark:text-[#D97706] shrink-0" />
@@ -276,7 +276,7 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
-                className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all ${
+                className={`border-2 border-dashed rounded-2xl p-4 sm:p-6 text-center cursor-pointer transition-all ${
                   isDragging
                     ? 'border-[#D97706] bg-[#D97706]/10 scale-[1.02]'
                     : 'border-[#E7E2D7] dark:border-[#274435] hover:border-[#1E4D3B] bg-[#FAF8F5] dark:bg-[#0B1F16]/40'
@@ -321,7 +321,7 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
 
               {/* Scanning Animation */}
               {isScanning && (
-                <div className="p-8 rounded-2xl bg-slate-50 dark:bg-[#0B1F16] border border-[#E7E2D7] dark:border-[#274435] text-center space-y-3">
+                <div className="p-4 sm:p-8 rounded-2xl bg-slate-50 dark:bg-[#0B1F16] border border-[#E7E2D7] dark:border-[#274435] text-center space-y-3">
                   <RefreshCw className="h-6 w-6 animate-spin text-[#173D2E] dark:text-[#1E4D3B] mx-auto" />
                   <div className="font-bold text-slate-900 dark:text-white">
                     Parsing {activeFileName || 'document'}...

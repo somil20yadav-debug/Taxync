@@ -262,7 +262,7 @@ export const Dashboard: React.FC = () => {
   const monthlyInHand = Math.max(0, Math.round((formData.income - bestTax) / 12));
 
   return (
-    <div className="w-full px-5 sm:px-8 lg:px-10 py-6 space-y-6 relative overflow-x-hidden">
+    <div className="w-full max-w-full px-3.5 sm:px-8 lg:px-10 py-4 sm:py-6 space-y-6 relative overflow-x-hidden">
       {/* 1. Taxync Signature Floating "Verdict HUD" (Heads-Up Display) */}
       <AnimatePresence>
         {showFloatingHUD && taxResult && (
@@ -271,7 +271,7 @@ export const Dashboard: React.FC = () => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -60, opacity: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed top-20 left-4 right-4 z-30 max-w-3xl mx-auto bg-white/95 dark:bg-[#122A20]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-xl flex items-center justify-between gap-3 text-xs"
+            className="fixed top-[4.25rem] sm:top-20 left-3 right-3 sm:left-4 sm:right-4 z-30 max-w-3xl mx-auto bg-white/95 dark:bg-[#122A20]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-xl flex items-center justify-between gap-3 text-xs"
           >
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#D97706] animate-pulse shrink-0" />
@@ -316,12 +316,12 @@ export const Dashboard: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
         style={{ transform: `scale(${1 - heroShrink * 0.035})`, opacity: 1 - heroShrink * 0.25, transformOrigin: 'top center' }}
-        className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#122A20] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300"
+        className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#122A20] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300"
       >
         {/* Title & Badge (Zero clipping, fully padded) */}
         <div className="space-y-0.5">
-          <div className="flex items-center gap-2.5">
-            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] tracking-tight">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <h1 className="font-serif text-[26px] leading-tight sm:text-4xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] tracking-tight">
               Taxync Dashboard
             </h1>
             <span className="px-2 py-0.5 text-[10px] font-bold bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] border border-[#D97706]/30 rounded-md">
@@ -334,13 +334,13 @@ export const Dashboard: React.FC = () => {
         </div>
 
         {/* Actions: Custom Animated Scenario Pill & Theme Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex w-full sm:w-auto items-center gap-3">
           {/* Custom Scenario Dropdown Pill */}
-          <div className="relative" ref={scenarioDropdownRef}>
+          <div className="relative w-full sm:w-auto" ref={scenarioDropdownRef}>
             <button
               type="button"
               onClick={() => setShowScenarioMenu(!showScenarioMenu)}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-800 dark:text-slate-200 border border-[#E7E2D7] dark:border-[#274435] hover:border-[#1E4D3B] transition-all flex items-center gap-2 active:scale-95 shadow-sm"
+              className="w-full sm:w-auto justify-center px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-800 dark:text-slate-200 border border-[#E7E2D7] dark:border-[#274435] hover:border-[#1E4D3B] transition-all flex items-center gap-2 active:scale-95 shadow-sm"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#173D2E] dark:text-[#1E4D3B]" />
               <span>
@@ -359,7 +359,7 @@ export const Dashboard: React.FC = () => {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 8 }}
                   transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-2xl p-1.5 z-50 divide-y divide-slate-100 dark:divide-slate-800/80"
+                  className="absolute left-0 sm:left-auto right-0 top-full mt-2 w-full min-w-[260px] sm:w-80 bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-2xl p-1.5 z-50 divide-y divide-slate-100 dark:divide-slate-800/80"
                 >
                   <div className="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                     Select a Tax Profile
@@ -402,7 +402,7 @@ export const Dashboard: React.FC = () => {
       </motion.div>
 
       {/* 3. Linear Full-Width Narrative Flow: One Section After Another (Zero Side Gaps) */}
-      <div className="max-w-5xl mx-auto space-y-7">
+      <div className="max-w-5xl mx-auto space-y-5 sm:space-y-7">
         {/* Step 1: Input Parameters & Auto-Scan */}
         <section>
           <TaxForm
@@ -444,7 +444,7 @@ export const Dashboard: React.FC = () => {
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2 }}
             onClick={() => openDrawer('advisor')}
-            className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] hover:border-[#1E4D3B]/50 shadow-sm hover:shadow-lg hover:shadow-[#1E4D3B]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
+            className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] hover:border-[#1E4D3B]/50 shadow-sm hover:shadow-lg hover:shadow-[#1E4D3B]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
@@ -500,7 +500,7 @@ export const Dashboard: React.FC = () => {
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2 }}
             onClick={() => openDrawer('march31')}
-            className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] hover:border-[#D97706]/50 shadow-sm hover:shadow-lg hover:shadow-[#D97706]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
+            className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] hover:border-[#D97706]/50 shadow-sm hover:shadow-lg hover:shadow-[#D97706]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">

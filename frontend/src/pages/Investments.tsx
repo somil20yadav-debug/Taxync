@@ -126,19 +126,19 @@ export function Investments() {
   const swpYearsLasted = depletedMonth > 0 ? (depletedMonth / 12).toFixed(1) : `${swpYears}+`;
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-7">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-5 sm:space-y-7">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
+        className="bg-white dark:bg-[#122A20] p-4 sm:p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
       >
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] rounded-2xl shadow-sm">
             <TrendingUp className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
+            <h1 className="font-serif text-2xl sm:text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
               <span>Investment & Wealth Engine</span>
               <span className="px-2 py-0.5 text-[10px] font-bold bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B] border border-[#1E4D3B]/30 rounded-md">
                 Compounding Lab
@@ -224,7 +224,7 @@ export function Investments() {
       {activeTab === 'sip' && (
         <div className="space-y-6">
           {/* Main Calculator Card */}
-          <div className="bg-white dark:bg-[#122A20] p-6 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-6 transition-colors duration-300">
+          <div className="bg-white dark:bg-[#122A20] p-4 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-6 transition-colors duration-300">
             {/* Type Selector (Monthly SIP vs Lumpsum) */}
             <div className="flex items-center justify-between pb-4 border-b border-[#E7E2D7] dark:border-[#274435]">
               <div className="flex items-center gap-2">
@@ -376,12 +376,12 @@ export function Investments() {
               </div>
 
               {/* Right Column: Hero Result Card (5 cols) */}
-              <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-[#122A20] text-white p-6 rounded-2xl border border-[#274435] shadow-xl space-y-5">
+              <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-[#122A20] text-white p-4 sm:p-6 rounded-2xl border border-[#274435] shadow-xl space-y-5">
                 <div>
                   <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
                     Projected Maturity Corpus ({years} Yrs)
                   </span>
-                  <div className="text-3xl sm:text-4xl font-black font-mono text-[#D97706] mt-1">
+                  <div className="text-3xl sm:text-3xl sm:text-4xl font-black font-mono text-[#D97706] mt-1">
                     {futureValue >= 10000000 ? `₹${inCrores} Crores` : `₹${inLakhs} Lakhs`}
                   </div>
                   <p className="text-[11px] text-slate-400 mt-1">
@@ -450,7 +450,7 @@ export function Investments() {
                 amount: Math.round(investmentType === 'sip' ? sipAmount * ((Math.pow(1 + monthlyRate, 300) - 1) / monthlyRate) * (1 + monthlyRate) : lumpAmount * Math.pow(1 + returnRate / 100, 25)),
               },
             ].map((m, idx) => (
-              <div key={idx} className="bg-white dark:bg-[#122A20] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-2">
+              <div key={idx} className="bg-white dark:bg-[#122A20] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500 dark:text-[#A8BCAE]">{m.period}</span>
                   <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B]">
@@ -469,7 +469,7 @@ export function Investments() {
 
       {/* TAB 2: SWP (SYSTEMATIC WITHDRAWAL PLAN) */}
       {activeTab === 'swp' && (
-        <div className="bg-white dark:bg-[#122A20] p-6 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-6 transition-colors duration-300">
+        <div className="bg-white dark:bg-[#122A20] p-4 sm:p-7 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-6 transition-colors duration-300">
           <div className="space-y-1 pb-4 border-b border-[#E7E2D7] dark:border-[#274435]">
             <h3 className="font-bold text-slate-900 dark:text-white text-base">
               Systematic Withdrawal Plan (SWP) Simulator
@@ -538,12 +538,12 @@ export function Investments() {
             </div>
 
             {/* SWP Verdict Card (5 cols) */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-[#122A20] text-white p-6 rounded-2xl border border-[#274435] shadow-xl space-y-4 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-[#122A20] text-white p-4 sm:p-6 rounded-2xl border border-[#274435] shadow-xl space-y-4 flex flex-col justify-between">
               <div>
                 <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
                   Corpus Longevity Verdict
                 </span>
-                <div className="text-2xl sm:text-3xl font-black text-[#D97706] mt-1 font-mono">
+                <div className="text-2xl sm:text-2xl sm:text-3xl font-black text-[#D97706] mt-1 font-mono">
                   {isCorpusPerpetual ? 'Never Depletes (Perpetual)' : `Lasts ${swpYearsLasted} Years`}
                 </div>
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">

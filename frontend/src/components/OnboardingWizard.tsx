@@ -218,7 +218,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 />
               </div>
               
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {['500000', '1000000', '2000000'].map((amount) => (
                   <button
                     key={amount}
@@ -258,7 +258,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setOnboardingData({ ...onboardingData, hasInvestments: true })}
-                className={`p-6 rounded-xl border-2 transition-all duration-200 ${
+                className={`p-4 sm:p-6 rounded-xl border-2 transition-all duration-200 ${
                   onboardingData.hasInvestments
                     ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
                     : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-emerald-300'
@@ -273,7 +273,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setOnboardingData({ ...onboardingData, hasInvestments: false })}
-                className={`p-6 rounded-xl border-2 transition-all duration-200 ${
+                className={`p-4 sm:p-6 rounded-xl border-2 transition-all duration-200 ${
                   !onboardingData.hasInvestments
                     ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
                     : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-emerald-300'
@@ -401,7 +401,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
               </p>
             </div>
 
-            <div className="bg-gradient-to-r from-emerald-50 to-emerald-50 dark:from-emerald-900/20 dark:to-emerald-900/20 rounded-xl p-5 border border-emerald-200 dark:border-emerald-700">
+            <div className="bg-gradient-to-r from-emerald-50 to-emerald-50 dark:from-emerald-900/20 dark:to-emerald-900/20 rounded-xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-700">
               <h3 className="font-bold text-xs uppercase tracking-wider text-emerald-900 dark:text-emerald-100 mb-3">Your Profile Summary</h3>
               <div className="space-y-2 text-left text-xs">
                 <div className="flex justify-between py-1 border-b border-emerald-100 dark:border-emerald-800/40">
@@ -448,7 +448,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
         exit={{ opacity: 0 }}
         data-lenis-prevent
         onWheel={(e) => e.stopPropagation()}
-        className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+        className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 p-0 sm:p-4"
       >
         <motion.div
           initial={{ scale: 0.95, opacity: 0 }}
@@ -457,9 +457,9 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
           transition={{ type: 'spring', damping: 25 }}
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-3xl shadow-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto"
+          className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-2xl w-full max-h-[92dvh] sm:max-h-[88vh] overflow-y-auto"
         >
-          <div className="p-8">
+          <div className="p-4 sm:p-8">
             {/* Progress Bar */}
             <div className="mb-8">
               <div className="flex items-center justify-between mb-2">

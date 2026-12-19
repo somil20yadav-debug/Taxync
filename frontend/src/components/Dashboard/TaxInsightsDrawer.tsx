@@ -77,7 +77,7 @@ export const TaxInsightsDrawer: React.FC<TaxInsightsDrawerProps> = ({
                   </div>
                 )}
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-black text-slate-900 dark:text-white">
                       {isAdvisor ? 'Strategic Tax Advisor' : 'March 31 Action Plan'}
                     </h3>
