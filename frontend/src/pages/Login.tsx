@@ -60,45 +60,45 @@ export function Login() {
       </button>
 
       {/* Andakar curve logo ko gher-ti hai, bada amber bindu upar */}
-      <div className="pointer-events-none absolute left-1/2 top-[16%] z-0 h-[300px] w-[560px] max-w-[150vw] -translate-x-1/2 sm:top-[18%]" aria-hidden="true">
-        <svg className="h-full w-full overflow-visible" viewBox="0 0 560 300" fill="none">
-          <motion.ellipse cx="280" cy="150" rx="255" ry="118" transform="rotate(-14 280 150)"
-            className="stroke-[#1E4D3B] dark:stroke-[#7FC8A4]" strokeWidth="3" strokeLinecap="round"
+      <div className="pointer-events-none absolute left-1/2 top-[20%] z-0 h-[180px] w-[340px] max-w-[92vw] -translate-x-1/2 sm:top-[22%]" aria-hidden="true">
+        <svg className="h-full w-full overflow-visible" viewBox="0 0 340 180" fill="none">
+          <motion.ellipse cx="170" cy="90" rx="155" ry="68" transform="rotate(-14 170 90)"
+            className="stroke-[#1E4D3B] dark:stroke-[#7FC8A4]" strokeWidth="2.5" strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.85 }}
             transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
         </svg>
         <motion.span
           initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 1.5, type: 'spring', stiffness: 300, damping: 12 }}
-          className="absolute left-[62%] top-[2%] block h-7 w-7 shrink-0 rounded-full bg-[#D97706]"
+          className="absolute left-[64%] top-[0%] block h-5 w-5 shrink-0 rounded-full bg-[#D97706]"
         />
       </div>
 
       <div className="relative z-10 w-full max-w-sm text-center">
         <motion.div {...fadeUp(0)} className="relative">
           <div className="relative z-10">
-          <AnimatedLogo className="text-6xl sm:text-7xl" />
+          <AnimatedLogo className="text-5xl" />
           </div>
-          <h1 className="mt-5 font-serif text-xl sm:text-2xl font-medium text-[#1E4D3B]/80 dark:text-[#F5F2EB]/85">
+          <h1 className="mt-3 font-serif text-base font-medium text-[#1E4D3B]/80 dark:text-[#F5F2EB]/85">
             Your tax, finally clear.
           </h1>
         </motion.div>
 
-        <div className="mt-14 space-y-3">
+        <div className="mx-auto mt-12 w-full max-w-xs space-y-2.5">
           <motion.button {...fadeUp(0.35)} type="button" disabled={isLoading}
             onClick={() => setError('Google login is coming soon — use Try Demo for now.')}
-            className="w-full py-4 rounded-full bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] text-base font-semibold text-slate-900 dark:text-white shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">
+            className="w-full py-3 rounded-full bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] text-sm font-semibold text-slate-900 dark:text-white shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.8c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>
             Continue with Google
           </motion.button>
 
           <motion.button {...fadeUp(0.5)} type="button" disabled={isLoading} onClick={handleOneClickDemo}
-            className="w-full py-4 rounded-full bg-[#1E4D3B] hover:bg-[#173D2E] text-base font-semibold text-[#F5F2EB] shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50">
+            className="w-full py-3 rounded-full bg-[#1E4D3B] hover:bg-[#173D2E] text-sm font-semibold text-[#F5F2EB] shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50">
             {isLoading ? 'Opening…' : <>Continue as Demo <ArrowRight className="inline h-4 w-4 ml-1" /></>}
           </motion.button>
         </div>
 
-        <motion.div {...fadeUp(0.65)} className="mt-10">
+        <motion.div {...fadeUp(0.65)} className="mx-auto mt-8 w-full max-w-xs">
           {!showEmailForm ? (
             <button type="button" onClick={() => { setShowEmailForm(true); setError(''); }}
               className="text-sm font-medium text-slate-500 dark:text-[#B9CFC0] underline decoration-[#D97706] decoration-2 underline-offset-4 hover:text-[#1E4D3B] dark:hover:text-white transition-colors">
