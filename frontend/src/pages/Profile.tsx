@@ -2,21 +2,13 @@ import React, { useState } from 'react';
 import { CurveMark, LivingCurve, MiniBars, EASE } from '../components/motion';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { 
-  UserCircle, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Briefcase, 
-  ShieldCheck, 
-  Save, 
+import {
+  UserCircle,
+  ShieldCheck,
+  Save,
   Check,
-  CreditCard,
-  Building,
   RotateCcw,
-  LogOut,
-  Sparkles,
-  City
+  LogOut
 } from 'lucide-react';
 
 export function Profile() {
@@ -24,11 +16,7 @@ export function Profile() {
   const navigate = useNavigate();
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [profile, setProfile] = useState(() => {
-    const saved = localStorage.getItem('taxync_user_profile');
-    if (saved) {
-      try { return JSON.parse(saved); } catch (e) {}
-    }
-    return {
+    const defaults = {
       name: '',
       email: '',
       phone: '',
@@ -40,6 +28,11 @@ export function Profile() {
       taxRegimePreference: 'New Regime (FY 2025-26)',
       assessmentYear: 'AY 2026-27',
     };
+    try {
+      const saved = localStorage.getItem('taxync_user_profile');
+      if (saved) return { ...defaults, ...JSON.parse(saved) };
+    } catch (e) {}
+    return defaults;
   });
 
   const handleSave = (e: React.FormEvent) => {
@@ -63,7 +56,7 @@ export function Profile() {
     }
   };
 
-  const displayName = profile.name.trim() || 'Taxpayer';
+  const displayName = (profile.name || '').trim() || 'Taxpayer';
 
   return (
     <div className="mx-auto w-full max-w-5xl overflow-x-clip px-4 pb-10 pt-6 sm:px-8 sm:pt-10">
@@ -116,7 +109,7 @@ export function Profile() {
       {/* Profile Form Grid */}
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
         {/* Left Column: Taxpayer Profile Settings (2 cols) */}
-        <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.1, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-8 md:col-span-2">
+        <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.1, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm dark:border-[#2F5D46] dark:bg-[#173A2B] sm:p-8 md:col-span-2">
           <h2 className="mb-5 flex items-center gap-2 font-serif text-2xl font-semibold text-slate-900 dark:text-white">
             <UserCircle className="h-5 w-5 text-[#173D2E] dark:text-[#7FC8A4]" />
             <span>Taxpayer Filing Profile</span>
@@ -124,7 +117,7 @@ export function Profile() {
 
           <form onSubmit={handleSave} className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.08, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
+              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.08, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[#B9CFC0]">Full Legal Name</label>
                 <input
                   type="text"
@@ -135,7 +128,7 @@ export function Profile() {
                 />
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.17, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
+              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.17, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[#B9CFC0]">Email Address</label>
                 <input
                   type="email"
@@ -146,7 +139,7 @@ export function Profile() {
                 />
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.26, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
+              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.26, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[#B9CFC0]">Phone Number</label>
                 <input
                   type="text"
@@ -157,7 +150,7 @@ export function Profile() {
                 />
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.35, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
+              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.35, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[#B9CFC0]">Permanent Account Number (PAN)</label>
                 <input
                   type="text"
@@ -169,7 +162,7 @@ export function Profile() {
                 />
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.44, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
+              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.44, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[#B9CFC0]">City / HRA Jurisdiction</label>
                 <select
                   value={profile.cityType}
@@ -181,7 +174,7 @@ export function Profile() {
                 </select>
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.53, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
+              <motion.div initial={{ opacity: 0, y: reduce ? 0 : 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 0.85, delay: reduce ? 0 : 0.53, ease: EASE }} style={{ willChange: 'transform, opacity' }} className="min-w-0">
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[#B9CFC0]">Employment Category</label>
                 <select
                   value={profile.employmentType}
@@ -228,7 +221,7 @@ export function Profile() {
         {/* Right Column: Storage & Security Controls */}
         <div className="min-w-0 space-y-5">
           {/* Security & Compliance Card */}
-          <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.24, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="min-w-0 space-y-2 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
+          <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.24, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="min-w-0 space-y-2 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
             <div className="flex items-center gap-2 font-serif text-xl font-semibold text-[#1E4D3B] dark:text-[#F5A524]">
               <ShieldCheck className="h-5 w-5" />
               <span>Zero-Storage Privacy</span>
@@ -240,7 +233,7 @@ export function Profile() {
           </motion.div>
 
           {/* Local Data Reset */}
-          <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.38, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="min-w-0 space-y-3 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
+          <motion.div initial={{ opacity: 0, y: reduce ? 0 : 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.2 : 1.0, delay: reduce ? 0 : 0.38, ease: EASE }} whileHover={reduce ? undefined : { y: -5 }} style={{ willChange: 'transform, opacity' }} className="min-w-0 space-y-3 rounded-[28px] border border-[#E7E2D7] bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-[#1E4D3B]/10 dark:border-[#2F5D46] dark:bg-[#173A2B]">
             <h3 className="font-serif text-xl font-semibold text-slate-900 dark:text-white">Session &amp; Cache</h3>
             <p className="text-xs text-slate-500 dark:text-[#B9CFC0]">
               Clear saved tax calculations, reset blueprints, or erase local session memory.

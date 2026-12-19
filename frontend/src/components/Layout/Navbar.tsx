@@ -180,7 +180,7 @@ export function Navbar() {
             <NavLink
               key={item.name}
               to={item.href}
-              className={`relative flex flex-1 min-w-0 flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-colors duration-300 ${
+              className={`relative flex flex-1 min-w-0 touch-manipulation select-none flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-colors duration-300 ${
                 isActive
                   ? 'text-[#1E4D3B] dark:text-[#F5A524] font-bold'
                   : 'text-stone-500 dark:text-[#B9CFC0]'
