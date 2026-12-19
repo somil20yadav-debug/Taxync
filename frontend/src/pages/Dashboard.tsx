@@ -445,24 +445,25 @@ export const Dashboard: React.FC = () => {
               className="space-y-3 scroll-mt-20"
             >
           {/* Verdict upar chipka rahega, neeche Instagram-jaisa swipe carousel */}
-          <div className="sticky top-2 z-30">
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1E4D3B] to-[#D97706] px-4 py-3 text-white shadow-lg shadow-[#1E4D3B]/20">
-              <div className="relative z-10 flex items-center justify-between gap-3">
+          <div className="pointer-events-none sticky top-1 z-30">
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1E4D3B] to-[#D97706] px-3 py-1.5 text-white shadow-md shadow-[#1E4D3B]/20">
+              <div className="relative z-10 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/80">Verdict</p>
-                  <p className="truncate font-serif text-xl font-semibold leading-tight sm:text-3xl">
+                  <p className="whitespace-normal font-serif text-[15px] font-semibold leading-tight sm:text-xl">
+                    <span className="mr-1.5 align-middle text-[9px] font-black uppercase tracking-widest text-white/80">Verdict</span>
                     {savingsAbs > 0 ? <>Save <AnimatedCounter value={savingsAbs} durationMs={1500} className="font-mono" /> · {winnerName}</> : 'Equal tax, both regimes'}
+                    <span className="ml-2 align-middle text-[11px] font-semibold text-white/85">₹{monthlyInHand.toLocaleString('en-IN')}/mo in hand</span>
                   </p>
-                  <p className="text-[11px] font-semibold text-white/85">₹{monthlyInHand.toLocaleString('en-IN')}/mo in hand</p>
                 </div>
                 <button
                   type="button"
                   onClick={handleQuickExport}
                   disabled={isExportingPDF}
-                  className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-900 shadow-md transition-transform active:scale-95 disabled:opacity-50"
+                  aria-label={isExportingPDF ? 'Exporting PDF' : 'Download PDF'}
+                  title="Download PDF"
+                  className="pointer-events-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-900 shadow-md transition-transform active:scale-95 disabled:opacity-50"
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  {isExportingPDF ? 'Exporting...' : 'PDF'}
+                  <Download className="h-4 w-4" />
                 </button>
               </div>
             </div>

@@ -55,7 +55,7 @@ export async function animateTaxCurve(root: HTMLElement): Promise<Cleanup> {
   if (reduced()) return () => {};
   const { gsap } = await loadGsap();
   const paths = Array.from(root.querySelectorAll<SVGPathElement>('[data-gsap-curve]'));
-  const dot = root.querySelector<SVGCircleElement>('[data-gsap-dot]');
+  const dot = root.querySelector<HTMLElement>('[data-gsap-dot]');
   if (!paths.length) return () => {};
 
   const ctx = gsap.context(() => {
@@ -96,9 +96,9 @@ export async function animateTaxCurve(root: HTMLElement): Promise<Cleanup> {
         },
         onUpdate: () => {
           const pt = amber.getPointAtLength(state.p * len);
-          dot.setAttribute('cx', String(pt.x));
-          dot.setAttribute('cy', String(pt.y));
-          dot.setAttribute('opacity', state.p > 0.02 ? '1' : '0');
+          dot.style.left = `${(pt.x / 500) * 100}%`;
+          dot.style.top = `${(pt.y / 160) * 100}%`;
+          dot.style.opacity = state.p > 0.02 ? '1' : '0';
         },
       });
     }

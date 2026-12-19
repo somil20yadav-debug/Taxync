@@ -271,10 +271,10 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
           <div className="flex items-center justify-between text-[11px]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D97706]" /> New Regime (FY 25-26)
+                <span className="aspect-square w-2.5 h-2.5 shrink-0 rounded-full bg-[#D97706]" /> New Regime (FY 25-26)
               </span>
               <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#1E4D3B]" /> Old Regime
+                <span className="aspect-square w-2.5 h-2.5 shrink-0 rounded-full bg-[#1E4D3B]" /> Old Regime
               </span>
             </div>
             <span className="text-[10px] text-slate-400">
@@ -323,8 +323,6 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeLinecap="round"
               />
 
-              {/* Amber bindu line ke sire par daudta hai */}
-              <circle data-gsap-dot r="7" cx="0" cy="150" fill="#D97706" stroke="#FFFFFF" strokeWidth="2.5" opacity="0" />
 
               {/* ₹12L Zero-Tax Horizon Marker */}
               <line x1="187" y1="10" x2="187" y2="150" stroke="#F5A524" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
@@ -336,11 +334,20 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 return (
                   <g>
                     <line x1={scrubberX} y1="0" x2={scrubberX} y2="155" stroke="#FFFFFF" strokeWidth="2" className="drop-shadow-md" />
-                    <circle cx={scrubberX} cy="148" r="5" fill="#D97706" stroke="#FFFFFF" strokeWidth="2" />
                   </g>
                 );
               })()}
             </svg>
+
+            {/* Gol bindu HTML se — SVG stretch se ande nahi bante */}
+            <div className="pointer-events-none absolute inset-4">
+              <span data-gsap-dot className="absolute aspect-square h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#D97706] opacity-0 shadow" style={{ left: '0%', top: '93.75%' }} />
+              {(() => {
+                const clampedInc = Math.min(3200000, Math.max(400000, formData.income || 1200000));
+                const scrubberPct = ((clampedInc - 400000) / (3200000 - 400000)) * 100;
+                return <span className="absolute aspect-square h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#D97706] shadow" style={{ left: `${scrubberPct}%`, top: '92.5%' }} />;
+              })()}
+            </div>
 
             {/* Income Labels Along Bottom */}
             <div className="absolute bottom-1 left-4 right-4 flex justify-between text-[9px] font-mono text-slate-400 pointer-events-none">
