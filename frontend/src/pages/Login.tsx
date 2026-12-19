@@ -4,7 +4,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { AnimatedLogo } from '../components/Logo';
-import { CoinRain } from '../components/CoinRain';
 import { playCoinTan } from '../utils/coinSound';
 
 export function Login() {
@@ -55,24 +54,23 @@ export function Login() {
 
   return (
     <div className="relative min-h-dvh bg-[#F5F2EB] dark:bg-[#06120C] text-slate-800 dark:text-slate-100 flex items-center justify-center px-6 py-16 overflow-hidden transition-colors duration-500">
-      <CoinRain />
       <button onClick={toggleTheme} aria-label="Toggle theme"
         className="absolute top-5 right-5 z-20 p-2.5 rounded-full text-slate-500 dark:text-[#B9CFC0] hover:bg-white/70 dark:hover:bg-[#173A2B]/70 transition-colors active:scale-95">
         {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
       </button>
 
-      {/* Naram tax curve: headline ke peeche halki uthaan, text ko kaate nahi */}
-      <div className="pointer-events-none absolute inset-x-0 top-[30%] z-0 h-[20vh]" aria-hidden="true">
-        <svg className="h-full w-full" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none">
-          <motion.path d="M-20 168 C240 160 430 132 620 104 C770 82 900 74 1020 82 L1020 200 L-20 200 Z" fill="#1E4D3B" fillOpacity="0.035"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.9 }} />
-          <motion.path d="M-20 168 C240 160 430 132 620 104 C770 82 900 74 1020 82" className="stroke-[#1E4D3B] dark:stroke-[#7FC8A4]" strokeOpacity="0.4" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke"
-            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
+      {/* Andakar curve logo ko gher-ti hai, bada amber bindu upar */}
+      <div className="pointer-events-none absolute left-1/2 top-[16%] z-0 h-[300px] w-[560px] max-w-[150vw] -translate-x-1/2 sm:top-[18%]" aria-hidden="true">
+        <svg className="h-full w-full overflow-visible" viewBox="0 0 560 300" fill="none">
+          <motion.ellipse cx="280" cy="150" rx="255" ry="118" transform="rotate(-14 280 150)"
+            className="stroke-[#1E4D3B] dark:stroke-[#7FC8A4]" strokeWidth="3" strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.85 }}
+            transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
         </svg>
         <motion.span
           initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 1.65, type: 'spring', stiffness: 320, damping: 12 }}
-          className="absolute right-[15%] top-[30%] block h-5 w-5 shrink-0 rounded-full bg-[#D97706] ring-4 ring-[#F5F2EB] dark:ring-[#06120C]"
+          transition={{ delay: 1.5, type: 'spring', stiffness: 300, damping: 12 }}
+          className="absolute left-[62%] top-[2%] block h-7 w-7 shrink-0 rounded-full bg-[#D97706]"
         />
       </div>
 
@@ -96,7 +94,7 @@ export function Login() {
 
           <motion.button {...fadeUp(0.5)} type="button" disabled={isLoading} onClick={handleOneClickDemo}
             className="w-full py-4 rounded-full bg-[#1E4D3B] hover:bg-[#173D2E] text-base font-semibold text-[#F5F2EB] shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50">
-            {isLoading ? 'Opening…' : 'Try Demo'}
+            {isLoading ? 'Opening…' : <>Continue as Demo <ArrowRight className="inline h-4 w-4 ml-1" /></>}
           </motion.button>
         </div>
 
@@ -136,12 +134,20 @@ export function Login() {
               </p>
             </motion.form>
           )}
+          <p className="mt-6 text-xs text-slate-500 dark:text-[#B9CFC0]">
+            New to Taxync?{' '}
+            <Link to="/signup" className="font-semibold text-[#1E4D3B] dark:text-[#7FC8A4] underline underline-offset-2">Create account</Link>
+          </p>
           {error && (
             <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}
               className="mt-5 text-sm font-medium text-[#B45309] dark:text-[#F5A524]">{error}</motion.p>
           )}
         </motion.div>
       </div>
+
+      <footer className="absolute bottom-6 left-0 right-0 z-10 text-center text-xs text-slate-500 dark:text-[#B9CFC0]">
+        Terms &nbsp;·&nbsp; Privacy &nbsp;·&nbsp; Help
+      </footer>
 
       <AnimatePresence>
         {showSuccess && (
