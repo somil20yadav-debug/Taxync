@@ -62,13 +62,13 @@ export const TaxInsightsDrawer: React.FC<TaxInsightsDrawerProps> = ({
             transition={{ type: 'spring', damping: 28, stiffness: 240 }}
             data-lenis-prevent
             onWheel={(e) => e.stopPropagation()}
-            className="fixed top-0 right-0 bottom-0 w-full sm:w-[520px] bg-white dark:bg-[#131A2E] border-l border-[#E7E2D7] dark:border-[#26304A] shadow-2xl z-[101] flex flex-col transition-colors duration-200 overflow-hidden"
+            className="fixed top-0 right-0 bottom-0 w-full sm:w-[520px] bg-white dark:bg-[#122A20] border-l border-[#E7E2D7] dark:border-[#274435] shadow-2xl z-[101] flex flex-col transition-colors duration-200 overflow-hidden"
           >
             {/* Header: Clean, single header specific to the clicked item */}
-            <div className="px-5 py-4 border-b border-[#E7E2D7] dark:border-[#26304A] flex items-center justify-between bg-[#FAF8F5]/80 dark:bg-[#0B1020]/60 shrink-0">
+            <div className="px-5 py-4 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between bg-[#FAF8F5]/80 dark:bg-[#0B1F16]/60 shrink-0">
               <div className="flex items-center gap-3">
                 {isAdvisor ? (
-                  <div className="p-2.5 rounded-xl bg-[#8B5CF6]/15 text-[#7C3AED] dark:text-[#8B5CF6]">
+                  <div className="p-2.5 rounded-xl bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B]">
                     <Lightbulb className="h-5 w-5" />
                   </div>
                 ) : (
@@ -87,7 +87,7 @@ export const TaxInsightsDrawer: React.FC<TaxInsightsDrawerProps> = ({
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-[#A5B0C8]">
+                  <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
                     {isAdvisor 
                       ? 'Actionable steps to legally minimize tax' 
                       : 'Statutory compliance & deduction cutoff checklist'}
@@ -97,7 +97,7 @@ export const TaxInsightsDrawer: React.FC<TaxInsightsDrawerProps> = ({
 
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1A233A] transition-all"
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#183327] transition-all"
                 aria-label="Close drawer"
               >
                 <X className="h-5 w-5" />
@@ -125,12 +125,12 @@ export const TaxInsightsDrawer: React.FC<TaxInsightsDrawerProps> = ({
             </div>
 
             {/* Drawer Footer */}
-            <div className="px-5 py-3.5 bg-slate-50 dark:bg-[#0E1528] border-t border-[#E7E2D7] dark:border-[#26304A] flex items-center justify-between text-xs text-slate-500 shrink-0">
+            <div className="px-5 py-3.5 bg-slate-50 dark:bg-[#0E241A] border-t border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between text-xs text-slate-500 shrink-0">
               <span className="flex items-center gap-1.5 font-medium">
-                <ShieldCheck className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF]" />
+                <ShieldCheck className="h-4 w-4 text-[#1E4D3B] dark:text-[#D97706]" />
                 <span>{isAdvisor ? 'AI Optimization Engine' : 'Statutory Deadlines'}</span>
               </span>
-              <kbd className="px-2 py-0.5 rounded bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-400">
+              <kbd className="px-2 py-0.5 rounded bg-white dark:bg-[#1C3529] border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-400">
                 ESC to close
               </kbd>
             </div>

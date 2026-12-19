@@ -89,6 +89,7 @@ export const Dashboard: React.FC = () => {
   const [showScenarioMenu, setShowScenarioMenu] = useState(false);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string | null>(null);
   const [showFloatingHUD, setShowFloatingHUD] = useState(false);
+  const [heroShrink, setHeroShrink] = useState(0);
   const [isExportingPDF, setIsExportingPDF] = useState(false);
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [activeDrawer, setActiveDrawer] = useState<'advisor' | 'march31' | null>(null);
@@ -120,6 +121,7 @@ export const Dashboard: React.FC = () => {
     const handleScroll = (e: any) => {
       const scrollPos = e.target.scrollTop || window.scrollY || 0;
       setShowFloatingHUD(scrollPos > 280);
+      setHeroShrink(Math.min(1, scrollPos / 220));
     };
 
     if (mainEl) {
@@ -269,16 +271,16 @@ export const Dashboard: React.FC = () => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -60, opacity: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed top-20 left-4 right-4 z-30 max-w-3xl mx-auto bg-white/95 dark:bg-[#131A2E]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-xl flex items-center justify-between gap-3 text-xs"
+            className="fixed top-20 left-4 right-4 z-30 max-w-3xl mx-auto bg-white/95 dark:bg-[#122A20]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-xl flex items-center justify-between gap-3 text-xs"
           >
             <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#2DD4BF] animate-pulse shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#D97706] animate-pulse shrink-0" />
               <div className="flex items-center gap-2">
                 <span className="font-bold text-slate-900 dark:text-white">
                   {winnerName} saves ₹{savingsAbs.toLocaleString('en-IN')}
                 </span>
                 <span className="hidden sm:inline text-slate-400">•</span>
-                <span className="hidden sm:inline font-mono font-semibold text-[#0D9488] dark:text-[#2DD4BF]">
+                <span className="hidden sm:inline font-mono font-semibold text-[#1E4D3B] dark:text-[#D97706]">
                   ₹{monthlyInHand.toLocaleString('en-IN')}/mo In-Hand
                 </span>
               </div>
@@ -288,7 +290,7 @@ export const Dashboard: React.FC = () => {
               <button
                 onClick={handleQuickExport}
                 disabled={isExportingPDF}
-                className="px-3 py-1.5 rounded-xl bg-[#7C3AED] dark:bg-[#8B5CF6] text-white hover:bg-[#6D28D9] text-[11px] font-bold shadow-sm transition-all flex items-center gap-1 active:scale-95 disabled:opacity-50"
+                className="px-3 py-1.5 rounded-xl bg-[#173D2E] dark:bg-[#1E4D3B] text-white hover:bg-[#0F2E22] text-[11px] font-bold shadow-sm transition-all flex items-center gap-1 active:scale-95 disabled:opacity-50"
               >
                 <Download className="h-3 w-3" />
                 <span>{isExportingPDF ? 'Exporting...' : 'PDF'}</span>
@@ -298,7 +300,7 @@ export const Dashboard: React.FC = () => {
                   const mainEl = document.querySelector('main');
                   if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#0B1020]"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#0B1F16]"
                 title="Back to Top"
               >
                 <ArrowUp className="h-3.5 w-3.5" />
@@ -313,19 +315,20 @@ export const Dashboard: React.FC = () => {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#131A2E] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm transition-colors duration-300"
+        style={{ transform: `scale(${1 - heroShrink * 0.035})`, opacity: 1 - heroShrink * 0.25, transformOrigin: 'top center' }}
+        className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#122A20] p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300"
       >
         {/* Title & Badge (Zero clipping, fully padded) */}
         <div className="space-y-0.5">
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] tracking-tight">
               Taxync Dashboard
             </h1>
-            <span className="px-2 py-0.5 text-[10px] font-bold bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF] border border-[#2DD4BF]/30 rounded-md">
+            <span className="px-2 py-0.5 text-[10px] font-bold bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] border border-[#D97706]/30 rounded-md">
               FY 2025-26
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A5B0C8]">
+          <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
             Real-time tax regime optimization & take-home analyzer
           </p>
         </div>
@@ -337,9 +340,9 @@ export const Dashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowScenarioMenu(!showScenarioMenu)}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-800 dark:text-slate-200 border border-[#E7E2D7] dark:border-[#26304A] hover:border-[#8B5CF6] transition-all flex items-center gap-2 active:scale-95 shadow-sm"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-800 dark:text-slate-200 border border-[#E7E2D7] dark:border-[#274435] hover:border-[#1E4D3B] transition-all flex items-center gap-2 active:scale-95 shadow-sm"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#8B5CF6]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#173D2E] dark:text-[#1E4D3B]" />
               <span>
                 {selectedScenarioId 
                   ? SCENARIOS.find(s => s.id === selectedScenarioId)?.title 
@@ -356,7 +359,7 @@ export const Dashboard: React.FC = () => {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 8 }}
                   transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-[#131A2E] rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-2xl p-1.5 z-50 divide-y divide-slate-100 dark:divide-slate-800/80"
+                  className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-2xl p-1.5 z-50 divide-y divide-slate-100 dark:divide-slate-800/80"
                 >
                   <div className="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                     Select a Tax Profile
@@ -371,8 +374,8 @@ export const Dashboard: React.FC = () => {
                           onClick={() => handleScenarioSelect(sc)}
                           className={`w-full p-2.5 rounded-xl text-left transition-all flex items-start justify-between gap-2 ${
                             isSelected 
-                              ? 'bg-[#2DD4BF]/10 text-slate-900 dark:text-white border border-[#2DD4BF]/30' 
-                              : 'hover:bg-[#FAF8F5] dark:hover:bg-[#0B1020] text-slate-700 dark:text-slate-300'
+                              ? 'bg-[#D97706]/10 text-slate-900 dark:text-white border border-[#D97706]/30' 
+                              : 'hover:bg-[#FAF8F5] dark:hover:bg-[#0B1F16] text-slate-700 dark:text-slate-300'
                           }`}
                         >
                           <div>
@@ -382,11 +385,11 @@ export const Dashboard: React.FC = () => {
                                 {sc.tag}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-[#A5B0C8] mt-0.5">
+                            <p className="text-[11px] text-slate-500 dark:text-[#A8BCAE] mt-0.5">
                               {sc.subtitle}
                             </p>
                           </div>
-                          {isSelected && <Check className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF] shrink-0 mt-0.5" />}
+                          {isSelected && <Check className="h-4 w-4 text-[#1E4D3B] dark:text-[#D97706] shrink-0 mt-0.5" />}
                         </button>
                       );
                     })}
@@ -441,12 +444,12 @@ export const Dashboard: React.FC = () => {
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2 }}
             onClick={() => openDrawer('advisor')}
-            className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#131A2E] border border-[#E7E2D7] dark:border-[#26304A] hover:border-[#8B5CF6]/50 shadow-sm hover:shadow-lg hover:shadow-[#8B5CF6]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
+            className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] hover:border-[#1E4D3B]/50 shadow-sm hover:shadow-lg hover:shadow-[#1E4D3B]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-[#8B5CF6]/15 text-[#7C3AED] dark:text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white transition-colors">
+                  <div className="p-2 rounded-xl bg-[#1E4D3B]/15 text-[#173D2E] dark:text-[#1E4D3B] group-hover:bg-[#1E4D3B] group-hover:text-white transition-colors">
                     <Lightbulb className="h-5 w-5" />
                   </div>
                   <div>
@@ -458,35 +461,35 @@ export const Dashboard: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <span className="w-2 h-2 rounded-full bg-[#8B5CF6] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#1E4D3B] animate-pulse" />
               </div>
 
               {/* Dynamic Action Preview Bullets */}
               <div className="space-y-2 text-xs">
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] mt-1.5 shrink-0" />
+                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A8BCAE] leading-relaxed">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
                   <span>
                     {taxResult && formData.income <= 1200000 
                       ? '100% tax rebate under Section 87A (New Regime) pays ₹0 tax.'
                       : `Corporate NPS (Sec 80CCD(2)): Restructure up to 10% basic salary into Employer NPS to legally shield extra tax.`}
                   </span>
                 </div>
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] mt-1.5 shrink-0" />
+                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A8BCAE] leading-relaxed">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
                   <span>
                     {taxResult && taxResult.winner === 'New Regime'
                       ? `New Regime saves ₹${(taxResult.savings || 0).toLocaleString('en-IN')}. Old Regime requires extra deductions to break even.`
                       : `Deduction claims exceed the break-even gap, locking in an Old Regime tax advantage.`}
                   </span>
                 </div>
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] mt-1.5 shrink-0" />
+                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A8BCAE] leading-relaxed">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
                   <span>Reinvest monthly tax surplus into index equity to build long-term wealth without lock-in.</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#26304A] flex items-center justify-between text-xs font-bold text-[#7C3AED] dark:text-[#8B5CF6]">
+            <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between text-xs font-bold text-[#173D2E] dark:text-[#1E4D3B]">
               <span>Open Full Strategy</span>
               <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
@@ -497,12 +500,12 @@ export const Dashboard: React.FC = () => {
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2 }}
             onClick={() => openDrawer('march31')}
-            className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#131A2E] border border-[#E7E2D7] dark:border-[#26304A] hover:border-[#2DD4BF]/50 shadow-sm hover:shadow-lg hover:shadow-[#2DD4BF]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
+            className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] hover:border-[#D97706]/50 shadow-sm hover:shadow-lg hover:shadow-[#D97706]/10 flex flex-col justify-between gap-4 transition-all cursor-pointer group"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF] group-hover:bg-[#2DD4BF] group-hover:text-slate-900 transition-colors">
+                  <div className="p-2 rounded-xl bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] group-hover:bg-[#D97706] group-hover:text-slate-900 transition-colors">
                     <CalendarClock className="h-5 w-5" />
                   </div>
                   <div>
@@ -521,22 +524,22 @@ export const Dashboard: React.FC = () => {
 
               {/* Statutory Compliance Preview Bullets */}
               <div className="space-y-2 text-xs">
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] mt-1.5 shrink-0" />
+                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A8BCAE] leading-relaxed">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
                   <span>Section 80C & 80D deduction headroom deployment cutoff</span>
                 </div>
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] mt-1.5 shrink-0" />
+                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A8BCAE] leading-relaxed">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
                   <span>HRA rent receipts & landlord PAN mandatory payroll verification</span>
                 </div>
-                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A5B0C8] leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] mt-1.5 shrink-0" />
+                <div className="flex items-start gap-2 text-slate-600 dark:text-[#A8BCAE] leading-relaxed">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
                   <span>Harvest up to ₹1.25 Lakh tax-free equity capital gains (Section 112A)</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#26304A] flex items-center justify-between text-xs font-bold text-[#0D9488] dark:text-[#2DD4BF]">
+            <div className="pt-3 border-t border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between text-xs font-bold text-[#1E4D3B] dark:text-[#D97706]">
               <span>Open Compliance Checklist</span>
               <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>

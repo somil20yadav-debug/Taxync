@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { 
   UserCircle, 
   Mail, 
@@ -12,11 +13,13 @@ import {
   CreditCard,
   Building,
   RotateCcw,
+  LogOut,
   Sparkles,
   City
 } from 'lucide-react';
 
 export function Profile() {
+  const navigate = useNavigate();
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [profile, setProfile] = useState(() => {
     const saved = localStorage.getItem('taxync_user_profile');
@@ -45,6 +48,12 @@ export function Profile() {
     setTimeout(() => setSavedSuccess(false), 2500);
   };
 
+  const handleSignOut = () => {
+    localStorage.removeItem('isLoggedIn');
+    try { sessionStorage.removeItem('taxync_splash_seen'); } catch {}
+    navigate('/login');
+  };
+
   const handleClearData = () => {
     if (confirm('Clear all locally saved tax calculations, custom profile, and reset blueprints?')) {
       localStorage.clear();
@@ -60,29 +69,29 @@ export function Profile() {
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-[#131A2E] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
+        className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300"
       >
         <div className="flex items-center gap-4">
-          <div className="h-16 w-16 rounded-2xl bg-gradient-to-tr from-[#8B5CF6] to-[#2DD4BF] flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-[#8B5CF6]/20">
+          <div className="h-16 w-16 rounded-2xl bg-gradient-to-tr from-[#1E4D3B] to-[#D97706] flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-[#1E4D3B]/20">
             {displayName.charAt(0).toUpperCase()}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black text-slate-900 dark:text-white">
+              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1E4D3B] dark:text-[#F5F2EB] flex items-center gap-2">
                 {displayName}
               </h1>
-              <span className="px-2 py-0.5 text-xs font-bold bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF] rounded-md border border-[#2DD4BF]/30">
+              <span className="px-2 py-0.5 text-xs font-bold bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] rounded-md border border-[#D97706]/30">
                 Verified Taxpayer
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-[#A5B0C8] mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-[#A8BCAE] mt-0.5">
               {profile.employmentType} • {profile.location} ({profile.cityType === 'metro' ? 'Metro HRA 50%' : 'Non-Metro HRA 40%'})
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#0D9488] dark:text-[#2DD4BF] font-semibold bg-[#2DD4BF]/10 px-3 py-1.5 rounded-xl border border-[#2DD4BF]/20 self-start sm:self-auto">
-          <span className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-pulse" />
+        <div className="flex items-center gap-2 text-xs text-[#1E4D3B] dark:text-[#D97706] font-semibold bg-[#D97706]/10 px-3 py-1.5 rounded-xl border border-[#D97706]/20 self-start sm:self-auto">
+          <span className="w-2 h-2 rounded-full bg-[#D97706] animate-pulse" />
           <span>Local Device Encrypted</span>
         </div>
       </motion.div>
@@ -90,65 +99,65 @@ export function Profile() {
       {/* Profile Form Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Left Column: Taxpayer Profile Settings (2 cols) */}
-        <div className="md:col-span-2 bg-white dark:bg-[#131A2E] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm transition-colors duration-300">
+        <div className="md:col-span-2 bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm transition-colors duration-300">
           <h2 className="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-            <UserCircle className="h-5 w-5 text-[#7C3AED] dark:text-[#8B5CF6]" />
+            <UserCircle className="h-5 w-5 text-[#173D2E] dark:text-[#1E4D3B]" />
             <span>Taxpayer Filing Profile</span>
           </h2>
 
           <form onSubmit={handleSave} className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-slate-600 dark:text-[#A5B0C8] font-semibold mb-1">Full Legal Name</label>
+                <label className="block text-slate-600 dark:text-[#A8BCAE] font-semibold mb-1">Full Legal Name</label>
                 <input
                   type="text"
                   value={profile.name}
                   onChange={(e) => setProfile({ ...profile, name: e.target.value })}
                   placeholder="e.g. Rahul Sharma"
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white outline-none focus:border-[#8B5CF6] transition-all font-medium"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B] transition-all font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-600 dark:text-[#A5B0C8] font-semibold mb-1">Email Address</label>
+                <label className="block text-slate-600 dark:text-[#A8BCAE] font-semibold mb-1">Email Address</label>
                 <input
                   type="email"
                   value={profile.email}
                   onChange={(e) => setProfile({ ...profile, email: e.target.value })}
                   placeholder="e.g. rahul.sharma@example.com"
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white outline-none focus:border-[#8B5CF6] transition-all font-medium"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B] transition-all font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-600 dark:text-[#A5B0C8] font-semibold mb-1">Phone Number</label>
+                <label className="block text-slate-600 dark:text-[#A8BCAE] font-semibold mb-1">Phone Number</label>
                 <input
                   type="text"
                   value={profile.phone}
                   onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
                   placeholder="e.g. +91 98765 43210"
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white outline-none focus:border-[#8B5CF6] transition-all font-mono"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B] transition-all font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-600 dark:text-[#A5B0C8] font-semibold mb-1">Permanent Account Number (PAN)</label>
+                <label className="block text-slate-600 dark:text-[#A8BCAE] font-semibold mb-1">Permanent Account Number (PAN)</label>
                 <input
                   type="text"
                   value={profile.pan}
                   maxLength={10}
                   onChange={(e) => setProfile({ ...profile, pan: e.target.value.toUpperCase() })}
                   placeholder="e.g. ABCDE1234F"
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white outline-none focus:border-[#8B5CF6] font-mono uppercase font-bold tracking-wider"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B] font-mono uppercase font-bold tracking-wider"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-600 dark:text-[#A5B0C8] font-semibold mb-1">City / HRA Jurisdiction</label>
+                <label className="block text-slate-600 dark:text-[#A8BCAE] font-semibold mb-1">City / HRA Jurisdiction</label>
                 <select
                   value={profile.cityType}
                   onChange={(e) => setProfile({ ...profile, cityType: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B]"
                 >
                   <option value="metro">Metro (Delhi, Mumbai, Kolkata, Chennai) - 50% Basic</option>
                   <option value="non-metro">Non-Metro (All Other Cities) - 40% Basic</option>
@@ -156,11 +165,11 @@ export function Profile() {
               </div>
 
               <div>
-                <label className="block text-slate-600 dark:text-[#A5B0C8] font-semibold mb-1">Employment Category</label>
+                <label className="block text-slate-600 dark:text-[#A8BCAE] font-semibold mb-1">Employment Category</label>
                 <select
                   value={profile.employmentType}
                   onChange={(e) => setProfile({ ...profile, employmentType: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] bg-[#FAF8F5] dark:bg-[#0B1020] text-slate-900 dark:text-white outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E7E2D7] dark:border-[#274435] bg-[#FAF8F5] dark:bg-[#0B1F16] text-slate-900 dark:text-white outline-none focus:border-[#1E4D3B]"
                 >
                   <option value="Salaried IT Professional">Salaried IT / Tech Professional</option>
                   <option value="Content Creator / YouTuber / Influencer">Content Creator / YouTuber / Influencer</option>
@@ -177,7 +186,7 @@ export function Profile() {
             <div className="pt-3 flex items-center justify-end">
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl font-bold text-white bg-[#7C3AED] dark:bg-[#8B5CF6] hover:bg-[#6D28D9] shadow-sm shadow-[#8B5CF6]/20 transition-all flex items-center gap-1.5 active:scale-95"
+                className="px-5 py-2.5 rounded-xl font-bold text-white bg-[#173D2E] dark:bg-[#1E4D3B] hover:bg-[#0F2E22] shadow-sm shadow-[#1E4D3B]/20 transition-all flex items-center gap-1.5 active:scale-95"
               >
                 {savedSuccess ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />}
                 <span>{savedSuccess ? 'Profile Saved Locally!' : 'Save Profile'}</span>
@@ -189,22 +198,29 @@ export function Profile() {
         {/* Right Column: Storage & Security Controls */}
         <div className="space-y-5">
           {/* Security & Compliance Card */}
-          <div className="bg-white dark:bg-[#131A2E] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm space-y-2">
-            <div className="flex items-center gap-2 text-[#0D9488] dark:text-[#2DD4BF] font-bold text-sm">
+          <div className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-2">
+            <div className="flex items-center gap-2 text-[#1E4D3B] dark:text-[#D97706] font-bold text-sm">
               <ShieldCheck className="h-5 w-5" />
               <span>Zero-Storage Privacy</span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-[#A5B0C8] leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-[#A8BCAE] leading-relaxed">
               Taxync operates on an on-device privacy architecture. Your salary slips, PAN, and deduction claims remain solely inside your browser cache.
             </p>
           </div>
 
           {/* Local Data Reset */}
-          <div className="bg-white dark:bg-[#131A2E] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm space-y-3">
+          <div className="bg-white dark:bg-[#122A20] p-6 rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm space-y-3">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm">Session & Cache</h3>
-            <p className="text-xs text-slate-500 dark:text-[#A5B0C8]">
+            <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
               Clear saved tax calculations, reset blueprints, or erase local session memory.
             </p>
+            <button
+              onClick={handleSignOut}
+              className="w-full py-2.5 px-3 rounded-xl bg-[#1E4D3B] hover:bg-[#173D2E] text-[#F5F2EB] text-xs font-semibold transition-all flex items-center justify-center gap-1.5 active:scale-95"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span>Sign Out</span>
+            </button>
             <button
               onClick={handleClearData}
               className="w-full py-2.5 px-3 rounded-xl border border-rose-300 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold transition-all flex items-center justify-center gap-1.5 active:scale-95"

@@ -38,7 +38,7 @@
 * **New Regime (Section 115BAC)**: Enhanced ₹75,000 standard deduction, revamped slabs (0-4L, 4-8L, 8-12L, 12-16L, 16-20L, 20-24L, >24L), and Section 87A rebate providing **₹0 tax liability up to ₹12 Lakhs** taxable income.
 * **Section 87A Marginal Relief**: Prevents cliff-edge taxation by capping tax liability at the exact excess income above the ₹12 Lakh threshold.
 * **Old Regime (Chapter VI-A)**: Enforces statutory caps on Section 80C (₹1.5L), Section 80D (₹25k/₹50k/₹1L), Section 24(b) Home Loan (₹2L), HRA metro/non-metro rules, Section 80E, 80U, and 80GGC.
-* **HNI Surcharge Support**: Automatic computation of 10%–25% surcharge for taxable incomes exceeding ₹50 Lakhs with 4% Health & Education cess.
+* **HNI Surcharge Support**: Automatic computation of 10%–37% surcharge for taxable incomes exceeding ₹50 Lakhs with 4% Health & Education cess.
 
 ### 2. Strategic Tax Advisor & March 31 Action Plan
 * **Two Hero Cards**: Eye-catching cards on the main dashboard providing live, calculated previews of tax-saving opportunities.

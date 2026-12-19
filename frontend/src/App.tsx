@@ -9,6 +9,7 @@ import { Investments } from './pages/Investments';
 import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
+import { Splash } from './components/Splash';
 import { Toaster } from 'sonner';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
 const Reports = lazy(() => import('./pages/Reports').then(module => ({ default: module.Reports })));
@@ -17,8 +18,9 @@ const SharedReport = lazy(() => import('./pages/SharedReport').then(module => ({
 function App() {
   return (
     <ThemeProvider>
+      <Splash />
       <Router>
-        <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1020] text-slate-500">Loading Taxync...</div>}>
+        <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#F5F2EB] dark:bg-[#0B1F16] text-slate-500">Loading Taxync...</div>}>
           <TooltipProvider>
             <Routes>
               <Route path="/login" element={<Login />} />

@@ -55,7 +55,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
       title: 'Welcome to Taxync!',
       subtitle: 'Your Personal Tax Planning Assistant',
       icon: Lightbulb,
-      color: 'from-purple-500 to-indigo-600'
+      color: 'from-emerald-500 to-emerald-600'
     },
     {
       id: 'income',
@@ -83,7 +83,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
       title: 'Choose your calculation mode',
       subtitle: 'Select how you want to approach tax planning',
       icon: Calculator,
-      color: 'from-purple-500 to-pink-600'
+      color: 'from-emerald-500 to-pink-600'
     },
     {
       id: 'complete',
@@ -154,11 +154,11 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-700"
+                className="p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border border-emerald-200 dark:border-emerald-700"
               >
-                <Calculator className="h-8 w-8 text-purple-600 dark:text-purple-400 mb-2" />
-                <h3 className="font-semibold text-purple-900 dark:text-purple-100">Smart Calculations</h3>
-                <p className="text-sm text-purple-700 dark:text-purple-300">FY 2025-26 compliant tax engine</p>
+                <Calculator className="h-8 w-8 text-emerald-600 dark:text-emerald-400 mb-2" />
+                <h3 className="font-semibold text-emerald-900 dark:text-emerald-100">Smart Calculations</h3>
+                <p className="text-sm text-emerald-700 dark:text-emerald-300">FY 2025-26 compliant tax engine</p>
               </motion.div>
               
               <motion.div
@@ -214,7 +214,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                   value={onboardingData.income}
                   onChange={(e) => setOnboardingData({ ...onboardingData, income: e.target.value })}
                   placeholder="Enter your annual income"
-                  className="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white transition-all duration-200"
+                  className="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent dark:bg-gray-800 dark:text-white transition-all duration-200"
                 />
               </div>
               
@@ -223,7 +223,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                   <button
                     key={amount}
                     onClick={() => setOnboardingData({ ...onboardingData, income: amount })}
-                    className="px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-purple-100 dark:hover:bg-purple-900 rounded-lg text-sm font-medium transition-colors duration-200"
+                    className="px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-emerald-100 dark:hover:bg-emerald-900 rounded-lg text-sm font-medium transition-colors duration-200"
                   >
                     ₹{Number(amount).toLocaleString()}
                   </button>
@@ -260,11 +260,11 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 onClick={() => setOnboardingData({ ...onboardingData, hasInvestments: true })}
                 className={`p-6 rounded-xl border-2 transition-all duration-200 ${
                   onboardingData.hasInvestments
-                    ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20'
-                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-purple-300'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
+                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-emerald-300'
                 }`}
               >
-                <PiggyBank className="h-12 w-12 text-purple-600 dark:text-purple-400 mb-3 mx-auto" />
+                <PiggyBank className="h-12 w-12 text-emerald-600 dark:text-emerald-400 mb-3 mx-auto" />
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Yes, I have investments</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">PPF, ELSS, Insurance, Home Loan, etc.</p>
               </motion.button>
@@ -275,11 +275,11 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 onClick={() => setOnboardingData({ ...onboardingData, hasInvestments: false })}
                 className={`p-6 rounded-xl border-2 transition-all duration-200 ${
                   !onboardingData.hasInvestments
-                    ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20'
-                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-purple-300'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
+                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-emerald-300'
                 }`}
               >
-                <Calculator className="h-12 w-12 text-purple-600 dark:text-purple-400 mb-3 mx-auto" />
+                <Calculator className="h-12 w-12 text-emerald-600 dark:text-emerald-400 mb-3 mx-auto" />
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-1">No, just starting out</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">I want to explore tax-saving options</p>
               </motion.button>
@@ -322,12 +322,12 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                     onClick={() => setOnboardingData({ ...onboardingData, taxGoal: option.value as any })}
                     className={`w-full p-4 rounded-xl border-2 text-left transition-all duration-200 ${
                       onboardingData.taxGoal === option.value
-                        ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20'
-                        : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-purple-300'
+                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
+                        : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-emerald-300'
                     }`}
                   >
                     <div className="flex items-center space-x-4">
-                      <OptionIcon className="h-8 w-8 text-purple-600 dark:text-purple-400 flex-shrink-0" />
+                      <OptionIcon className="h-8 w-8 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                       <div>
                         <h3 className="font-semibold text-gray-900 dark:text-white">{option.title}</h3>
                         <p className="text-sm text-gray-600 dark:text-gray-400">{option.desc}</p>
@@ -361,12 +361,12 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
               </p>
             </div>
 
-            <div className="bg-[#8B5CF6]/10 border border-[#8B5CF6]/30 rounded-xl p-2.5 flex items-center justify-center gap-2">
-              <Zap className="h-4 w-4 text-[#7C3AED] dark:text-[#8B5CF6]" />
+            <div className="bg-[#1E4D3B]/10 border border-[#1E4D3B]/30 rounded-xl p-2.5 flex items-center justify-center gap-2">
+              <Zap className="h-4 w-4 text-[#173D2E] dark:text-[#1E4D3B]" />
               <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                 Based on your profile, we recommend:
               </span>
-              <span className="text-xs font-black text-[#7C3AED] dark:text-[#8B5CF6] capitalize">
+              <span className="text-xs font-black text-[#173D2E] dark:text-[#1E4D3B] capitalize">
                 {recommendedMode.replace('-', ' ')}
               </span>
             </div>
@@ -401,22 +401,22 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
               </p>
             </div>
 
-            <div className="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 rounded-xl p-5 border border-purple-200 dark:border-purple-700">
-              <h3 className="font-bold text-xs uppercase tracking-wider text-purple-900 dark:text-purple-100 mb-3">Your Profile Summary</h3>
+            <div className="bg-gradient-to-r from-emerald-50 to-emerald-50 dark:from-emerald-900/20 dark:to-emerald-900/20 rounded-xl p-5 border border-emerald-200 dark:border-emerald-700">
+              <h3 className="font-bold text-xs uppercase tracking-wider text-emerald-900 dark:text-emerald-100 mb-3">Your Profile Summary</h3>
               <div className="space-y-2 text-left text-xs">
-                <div className="flex justify-between py-1 border-b border-purple-100 dark:border-purple-800/40">
+                <div className="flex justify-between py-1 border-b border-emerald-100 dark:border-emerald-800/40">
                   <span className="text-gray-600 dark:text-gray-400">Gross Income:</span>
                   <span className="font-mono font-bold text-gray-900 dark:text-white">
                     ₹{Number(onboardingData.income).toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-purple-100 dark:border-purple-800/40">
+                <div className="flex justify-between py-1 border-b border-emerald-100 dark:border-emerald-800/40">
                   <span className="text-gray-600 dark:text-gray-400">Has Deductions:</span>
                   <span className="font-medium text-gray-900 dark:text-white">
                     {onboardingData.hasInvestments ? 'Yes (80C / Health / HRA)' : 'No'}
                   </span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-purple-100 dark:border-purple-800/40">
+                <div className="flex justify-between py-1 border-b border-emerald-100 dark:border-emerald-800/40">
                   <span className="text-gray-600 dark:text-gray-400">Primary Goal:</span>
                   <span className="font-medium text-gray-900 dark:text-white capitalize">
                     {onboardingData.taxGoal.replace('-', ' ')}
@@ -424,7 +424,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 </div>
                 <div className="flex justify-between py-1">
                   <span className="text-gray-600 dark:text-gray-400">Selected Mode:</span>
-                  <span className="font-bold text-purple-600 dark:text-purple-400 capitalize">
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400 capitalize">
                     {onboardingData.calculationMode.replace('-', ' ')}
                   </span>
                 </div>
@@ -457,7 +457,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
           transition={{ type: 'spring', damping: 25 }}
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-[#131A2E] border border-[#E7E2D7] dark:border-[#26304A] rounded-3xl shadow-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto"
+          className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-3xl shadow-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto"
         >
           <div className="p-8">
             {/* Progress Bar */}
@@ -478,7 +478,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                   initial={{ width: 0 }}
                   animate={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                   transition={{ duration: 0.5 }}
-                  className="bg-gradient-to-r from-purple-500 to-indigo-600 h-2 rounded-full"
+                  className="bg-gradient-to-r from-emerald-500 to-emerald-600 h-2 rounded-full"
                 />
               </div>
             </div>
@@ -513,7 +513,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
 
               <button
                 onClick={handleNext}
-                className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-lg font-medium hover:from-purple-600 hover:to-indigo-700 transition-all duration-200 shadow-lg"
+                className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-lg font-medium hover:from-emerald-600 hover:to-emerald-700 transition-all duration-200 shadow-lg"
               >
                 <span>
                   {currentStep === steps.length - 1 ? 'Get Started' : 'Next'}

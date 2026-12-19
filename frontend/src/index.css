@@ -12,7 +12,7 @@
 
 body {
   margin: 0;
-  transition: background-color 300ms ease, color 300ms ease;
+  transition: background-color 500ms ease, color 500ms ease;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
@@ -28,11 +28,11 @@ input[type="number"] {
 
 /* Smooth input focus glow */
 input:focus, select:focus {
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 0 0 2px rgba(30, 77, 59, 0.25);
 }
 
 * {
-  transition: background-color 300ms ease, border-color 300ms ease;
+  transition: background-color 500ms ease, border-color 500ms ease;
 }
 
 /* Sleek, ultra-thin modern scrollbar */
@@ -56,3 +56,6 @@ input:focus, select:focus {
 .dark ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 116, 139, 0.6);
 }
+
+/* Serif headlines ke liye halka optical sizing */
+.font-serif { font-optical-sizing: auto; }

@@ -32,12 +32,12 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
   if (!taxResult) {
     return (
-      <div className="bg-white dark:bg-[#131A2E] rounded-2xl p-8 border border-[#E7E2D7] dark:border-[#26304A] text-center shadow-sm">
-        <div className="w-14 h-14 mx-auto mb-3 bg-[#8B5CF6]/10 rounded-2xl flex items-center justify-center text-[#7C3AED] dark:text-[#8B5CF6]">
+      <div className="bg-white dark:bg-[#122A20] rounded-2xl p-8 border border-[#E7E2D7] dark:border-[#274435] text-center shadow-sm">
+        <div className="w-14 h-14 mx-auto mb-3 bg-[#1E4D3B]/10 rounded-2xl flex items-center justify-center text-[#173D2E] dark:text-[#1E4D3B]">
           <TrendingUp className="h-7 w-7" />
         </div>
         <h3 className="text-lg font-bold text-slate-900 dark:text-white">Calculate to Compare Regimes</h3>
-        <p className="text-slate-500 dark:text-[#A5B0C8] text-xs max-w-sm mx-auto mt-1">
+        <p className="text-slate-500 dark:text-[#A8BCAE] text-xs max-w-sm mx-auto mt-1">
           Enter your income details on the left to see live tax calculations and savings advice.
         </p>
       </div>
@@ -85,7 +85,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="relative overflow-hidden rounded-2xl p-6 bg-gradient-to-r from-[#8B5CF6] to-[#2DD4BF] text-white shadow-lg shadow-[#8B5CF6]/15"
+        className="relative overflow-hidden rounded-2xl p-6 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white shadow-lg shadow-[#1E4D3B]/15"
       >
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
@@ -94,7 +94,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                 Verdict
               </span>
               {isZeroTax && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0D9488]/40 border border-white/30 text-white flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1E4D3B]/40 border border-white/30 text-white flex items-center gap-1">
                   <ShieldCheck className="h-3 w-3 text-emerald-200" /> Section 87A: 100% Tax-Free
                 </span>
               )}
@@ -144,7 +144,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
               disabled={sharing}
               className="px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-white/95 text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 self-start sm:self-auto active:scale-95"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-[#0D9488]" /> : <Share2 className="h-3.5 w-3.5 text-[#7C3AED]" />}
+              {copied ? <Check className="h-3.5 w-3.5 text-[#1E4D3B]" /> : <Share2 className="h-3.5 w-3.5 text-[#173D2E]" />}
               <span>{copied ? 'Link Copied!' : sharing ? 'Creating...' : 'Share Report'}</span>
             </button>
           </div>
@@ -157,21 +157,21 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         <motion.div
           layout
           onMouseMove={handleMouseMove}
-          className={`p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#131A2E] shadow-sm relative overflow-hidden group ${
+          className={`p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#122A20] shadow-sm relative overflow-hidden group ${
             isOldWinner 
-              ? 'border-[#2DD4BF] ring-2 ring-[#2DD4BF]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
-              : 'border-[#E7E2D7] dark:border-[#26304A]'
+              ? 'border-[#D97706] ring-2 ring-[#D97706]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
+              : 'border-[#E7E2D7] dark:border-[#274435]'
           }`}
         >
           {/* Subtle Ambient Mouse Spotlight */}
           <div 
             className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"
             style={{
-              background: `radial-gradient(220px circle at ${mousePos.x}px ${mousePos.y}px, rgba(139, 92, 246, 0.08), transparent 70%)`
+              background: `radial-gradient(220px circle at ${mousePos.x}px ${mousePos.y}px, rgba(30, 77, 59, 0.08), transparent 70%)`
             }}
           />
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-500 dark:text-[#A5B0C8] uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-500 dark:text-[#A8BCAE] uppercase tracking-wider">
               Old Regime
             </span>
             <AnimatePresence>
@@ -180,7 +180,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: 'spring', stiffness: 200 }}
-                  className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF] border border-[#2DD4BF]/30 flex items-center gap-1"
+                  className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] border border-[#D97706]/30 flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" /> WINNER
                 </motion.span>
@@ -191,11 +191,11 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
           <div className="text-2xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
               value={oldTax} 
-              className={isOldWinner ? 'text-[#0D9488] dark:text-[#2DD4BF]' : 'text-[#FB7185]'}
+              className={isOldWinner ? 'text-[#1E4D3B] dark:text-[#D97706]' : 'text-[#E07856]'}
             />
           </div>
 
-          <div className="text-[11px] text-slate-500 dark:text-[#A5B0C8]">
+          <div className="text-[11px] text-slate-500 dark:text-[#A8BCAE]">
             Effective Rate: <span className="font-semibold text-slate-700 dark:text-slate-300 font-mono">{((oldTax / income) * 100).toFixed(1)}%</span>
             <span className="mx-1.5">•</span>
             Std Ded: <span className="font-mono">₹50,000</span>
@@ -206,10 +206,10 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         <motion.div
           layout
           onMouseMove={handleMouseMove}
-          className={`p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#131A2E] shadow-sm relative overflow-hidden group ${
+          className={`p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#122A20] shadow-sm relative overflow-hidden group ${
             isNewWinner 
-              ? 'border-[#2DD4BF] ring-2 ring-[#2DD4BF]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
-              : 'border-[#E7E2D7] dark:border-[#26304A]'
+              ? 'border-[#D97706] ring-2 ring-[#D97706]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
+              : 'border-[#E7E2D7] dark:border-[#274435]'
           }`}
         >
           {/* Subtle Ambient Mouse Spotlight */}
@@ -220,7 +220,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             }}
           />
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-500 dark:text-[#A5B0C8] uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-500 dark:text-[#A8BCAE] uppercase tracking-wider">
               New Regime (FY 2025-26)
             </span>
             <AnimatePresence>
@@ -229,7 +229,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: 'spring', stiffness: 200 }}
-                  className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF] border border-[#2DD4BF]/30 flex items-center gap-1"
+                  className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706] border border-[#D97706]/30 flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" /> WINNER
                 </motion.span>
@@ -240,11 +240,11 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
           <div className="text-2xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
               value={newTax} 
-              className={isNewWinner ? 'text-[#0D9488] dark:text-[#2DD4BF]' : 'text-[#FB7185]'}
+              className={isNewWinner ? 'text-[#1E4D3B] dark:text-[#D97706]' : 'text-[#E07856]'}
             />
           </div>
 
-          <div className="text-[11px] text-slate-500 dark:text-[#A5B0C8]">
+          <div className="text-[11px] text-slate-500 dark:text-[#A8BCAE]">
             Effective Rate: <span className="font-semibold text-slate-700 dark:text-slate-300 font-mono">{((newTax / income) * 100).toFixed(1)}%</span>
             <span className="mx-1.5">•</span>
             Std Ded: <span className="font-mono">₹75,000</span>
@@ -253,24 +253,24 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
       </div>
 
       {/* 3. DEDUCTION USAGE: "Used ₹X of ₹Y deductions" */}
-      <div className="p-4 bg-white dark:bg-[#131A2E] rounded-2xl border border-[#E7E2D7] dark:border-[#26304A] shadow-sm flex items-center justify-between">
+      <div className="p-4 bg-white dark:bg-[#122A20] rounded-2xl border border-[#E7E2D7] dark:border-[#274435] shadow-sm flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-[#8B5CF6]/10 text-[#7C3AED] dark:text-[#8B5CF6] rounded-xl">
+          <div className="p-2 bg-[#1E4D3B]/10 text-[#173D2E] dark:text-[#1E4D3B] rounded-xl">
             <Award className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] text-slate-500 dark:text-[#A5B0C8] font-medium">Eligible Deduction Utilization</div>
+            <div className="text-[11px] text-slate-500 dark:text-[#A8BCAE] font-medium">Eligible Deduction Utilization</div>
             <div className="text-xs font-bold text-slate-900 dark:text-white font-mono">
               Used ₹{(taxResult.used_deductions || 0).toLocaleString('en-IN')} of ₹{(taxResult.target_deductions || 500000).toLocaleString('en-IN')} eligible
             </div>
           </div>
         </div>
-        <div className="w-28 bg-slate-100 dark:bg-[#0B1020] h-2.5 rounded-full overflow-hidden border border-[#E7E2D7] dark:border-slate-800">
+        <div className="w-28 bg-slate-100 dark:bg-[#0B1F16] h-2.5 rounded-full overflow-hidden border border-[#E7E2D7] dark:border-slate-800">
           <motion.div 
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(100, Math.max(5, taxResult.optimization_score || 0))}%` }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="bg-[#2DD4BF] h-full rounded-full"
+            className="bg-[#D97706] h-full rounded-full"
           />
         </div>
       </div>

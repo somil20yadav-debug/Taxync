@@ -110,8 +110,8 @@ export function SharedReport() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
-        <Server className="h-12 w-12 text-purple-500 animate-pulse mb-4" />
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800">
+        <Server className="h-12 w-12 text-emerald-500 animate-pulse mb-4" />
         <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Loading Shared Report...</h1>
         <p className="text-gray-600 dark:text-gray-400 mt-2">Fetching data from our secure server.</p>
       </div>
@@ -134,7 +134,7 @@ export function SharedReport() {
 
   const stats = [
     { title: 'Annual Income', value: `₹${formData.income.toLocaleString()}`, icon: IndianRupee, color: 'from-blue-500 to-blue-600' },
-    { title: 'Old Regime Tax', value: `₹${taxResult.old_regime_tax.toLocaleString()}`, icon: Calculator, color: 'from-purple-500 to-purple-600' },
+    { title: 'Old Regime Tax', value: `₹${taxResult.old_regime_tax.toLocaleString()}`, icon: Calculator, color: 'from-emerald-500 to-emerald-600' },
     { title: 'New Regime Tax', value: `₹${taxResult.new_regime_tax.toLocaleString()}`, icon: BarChart3, color: 'from-yellow-500 to-orange-500' },
     { 
       title: 'Total Savings', 
@@ -145,7 +145,7 @@ export function SharedReport() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 p-8">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800 p-8">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -153,7 +153,7 @@ export function SharedReport() {
         className="max-w-4xl mx-auto"
       >
         <div className="text-center mb-10 p-6 bg-white/50 dark:bg-gray-800/50 rounded-2xl shadow-lg backdrop-blur-sm">
-          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-yellow-500">Tax Analysis Report</h1>
+          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-yellow-500">Tax Analysis Report</h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">This is a shared, read-only view of a tax calculation.</p>
         </div>
 
@@ -192,7 +192,7 @@ export function SharedReport() {
                   transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
                   className="flex items-start space-x-3"
                 >
-                  <div className="w-2 h-2 mt-1.5 bg-gradient-to-r from-purple-500 to-yellow-500 rounded-full flex-shrink-0"></div>
+                  <div className="w-2 h-2 mt-1.5 bg-gradient-to-r from-emerald-500 to-yellow-500 rounded-full flex-shrink-0"></div>
                   <span className="text-gray-700 dark:text-gray-300">{suggestion}</span>
                 </motion.li>
               ))}

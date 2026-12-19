@@ -17,7 +17,7 @@ export const TaxAdvisor: React.FC<TaxAdvisorProps> = ({ taxResult, hideHeader = 
     <div className="space-y-4">
       {!hideHeader && (
         <div className="flex items-center space-x-3 pb-3 border-b border-[#E7E2D7] dark:border-slate-800">
-          <div className="p-2.5 bg-[#8B5CF6]/10 text-[#7C3AED] dark:text-[#8B5CF6] rounded-xl">
+          <div className="p-2.5 bg-[#1E4D3B]/10 text-[#173D2E] dark:text-[#1E4D3B] rounded-xl">
             <Lightbulb className="h-5 w-5" />
           </div>
           <div>
@@ -39,9 +39,9 @@ export const TaxAdvisor: React.FC<TaxAdvisorProps> = ({ taxResult, hideHeader = 
               return (
                 <div 
                   key={idx}
-                  className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#0B1020] border border-[#E7E2D7] dark:border-slate-800 flex items-start gap-2.5 shadow-xs"
+                  className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#0B1F16] border border-[#E7E2D7] dark:border-slate-800 flex items-start gap-2.5 shadow-xs"
                 >
-                  <CheckCircle2 className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF] mt-0.5 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-[#1E4D3B] dark:text-[#D97706] mt-0.5 shrink-0" />
                   <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
                     {text}
                   </p>
@@ -56,13 +56,13 @@ export const TaxAdvisor: React.FC<TaxAdvisorProps> = ({ taxResult, hideHeader = 
       {investmentTips.length > 0 && (
         <div className="space-y-2 pt-2 border-t border-[#E7E2D7] dark:border-slate-800">
           <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-            <TrendingUp className="h-3.5 w-3.5 text-[#0D9488] dark:text-[#2DD4BF]" /> Wealth Creation Strategy
+            <TrendingUp className="h-3.5 w-3.5 text-[#1E4D3B] dark:text-[#D97706]" /> Wealth Creation Strategy
           </div>
           <div className="grid grid-cols-1 gap-2">
             {investmentTips.map((tip: string, idx: number) => (
               <div 
                 key={idx}
-                className="p-3.5 rounded-xl bg-[#2DD4BF]/5 border border-[#2DD4BF]/20 text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-medium"
+                className="p-3.5 rounded-xl bg-[#D97706]/5 border border-[#D97706]/20 text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-medium"
               >
                 {tip}
               </div>
@@ -78,7 +78,7 @@ export const TaxAdvisor: React.FC<TaxAdvisorProps> = ({ taxResult, hideHeader = 
   }
 
   return (
-    <div className="bg-white dark:bg-[#131A2E] rounded-2xl p-6 border border-[#E7E2D7] dark:border-slate-800 shadow-sm transition-colors duration-200">
+    <div className="bg-white dark:bg-[#122A20] rounded-2xl p-6 border border-[#E7E2D7] dark:border-slate-800 shadow-sm transition-colors duration-200">
       {content}
     </div>
   );

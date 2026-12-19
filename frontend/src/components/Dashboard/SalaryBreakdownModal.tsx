@@ -64,19 +64,19 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-[#131A2E] border border-[#E7E2D7] dark:border-[#26304A] rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+          className="bg-white dark:bg-[#122A20] border border-[#E7E2D7] dark:border-[#274435] rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
         >
           {/* Header */}
-          <div className="p-5 border-b border-[#E7E2D7] dark:border-[#26304A] flex items-center justify-between bg-slate-50/50 dark:bg-[#0B1020]/40">
+          <div className="p-5 border-b border-[#E7E2D7] dark:border-[#274435] flex items-center justify-between bg-slate-50/50 dark:bg-[#0B1F16]/40">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF]">
+              <div className="p-2 rounded-xl bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#D97706]">
                 <Wallet className="h-5 w-5" />
               </div>
               <div>
                 <h3 className="text-base font-black text-slate-900 dark:text-white">
                   Monthly Bank Credit Breakdown
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-[#A5B0C8]">
+                <p className="text-xs text-slate-500 dark:text-[#A8BCAE]">
                   From Annual CTC to 1st of the month salary credit
                 </p>
               </div>
@@ -91,7 +91,7 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
 
           <div className="p-6 space-y-5">
             {/* EPF Preference Selector */}
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100/70 dark:bg-[#0B1020]/60 border border-[#E7E2D7] dark:border-[#26304A]">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100/70 dark:bg-[#0B1F16]/60 border border-[#E7E2D7] dark:border-[#274435]">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Employee PF (EPF) Scheme:
               </span>
@@ -100,7 +100,7 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
                   onClick={() => setEpfType('statutory')}
                   className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all ${
                     epfType === 'statutory'
-                      ? 'bg-white dark:bg-[#131A2E] text-[#7C3AED] dark:text-[#8B5CF6] shadow-xs'
+                      ? 'bg-white dark:bg-[#122A20] text-[#173D2E] dark:text-[#1E4D3B] shadow-xs'
                       : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
@@ -110,7 +110,7 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
                   onClick={() => setEpfType('actual')}
                   className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all ${
                     epfType === 'actual'
-                      ? 'bg-white dark:bg-[#131A2E] text-[#7C3AED] dark:text-[#8B5CF6] shadow-xs'
+                      ? 'bg-white dark:bg-[#122A20] text-[#173D2E] dark:text-[#1E4D3B] shadow-xs'
                       : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
@@ -122,7 +122,7 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
             {/* Waterfall Ledger Breakdown */}
             <div className="space-y-3 font-mono text-xs">
               {/* Gross CTC */}
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-[#0B1020]/40">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-[#0B1F16]/40">
                 <span className="font-sans font-medium text-slate-600 dark:text-slate-400">
                   Gross Monthly CTC (₹{(annualIncome / 100000).toFixed(1)} LPA ÷ 12)
                 </span>
@@ -156,16 +156,16 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
               </div>
 
               {/* Net In-Hand Highlight Card */}
-              <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-500/15 to-[#2DD4BF]/15 border border-emerald-500/30 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-500/15 to-[#D97706]/15 border border-emerald-500/30 flex items-center justify-between">
                 <div>
                   <div className="text-[11px] font-sans font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
                     Net Take-Home Bank Credit
                   </div>
-                  <div className="text-[10px] font-sans text-slate-500 dark:text-[#A5B0C8] mt-0.5">
+                  <div className="text-[10px] font-sans text-slate-500 dark:text-[#A8BCAE] mt-0.5">
                     Amount credited to salary account on 1st of month
                   </div>
                 </div>
-                <div className="text-xl font-black text-emerald-600 dark:text-[#2DD4BF]">
+                <div className="text-xl font-black text-emerald-600 dark:text-[#D97706]">
                   ₹{netInHand.toLocaleString('en-IN')}
                   <span className="text-xs font-normal">/mo</span>
                 </div>
@@ -173,8 +173,8 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
             </div>
 
             {/* Explanation Note */}
-            <div className="p-3 bg-slate-50 dark:bg-[#0B1020]/60 rounded-xl border border-[#E7E2D7] dark:border-[#26304A] text-[11px] text-slate-600 dark:text-[#A5B0C8] flex items-start gap-2">
-              <AlertCircle className="h-4 w-4 text-[#8B5CF6] shrink-0 mt-0.5" />
+            <div className="p-3 bg-slate-50 dark:bg-[#0B1F16]/60 rounded-xl border border-[#E7E2D7] dark:border-[#274435] text-[11px] text-slate-600 dark:text-[#A8BCAE] flex items-start gap-2">
+              <AlertCircle className="h-4 w-4 text-[#1E4D3B] shrink-0 mt-0.5" />
               <span>
                 <strong>Why is this less than CTC ÷ 12?</strong> In India, CTC includes employer PF match, gratuity accrual, and variable performance bonuses not paid in monthly payroll.
               </span>
