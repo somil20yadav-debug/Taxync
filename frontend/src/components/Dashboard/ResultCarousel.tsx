@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { MoveHorizontal } from 'lucide-react';
 import { EASE } from '../motion';
@@ -20,6 +20,19 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
   const frameRef = useRef(0);
   const [active, setActive] = useState(0);
   const [touched, setTouched] = useState(false);
+  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [trackHeight, setTrackHeight] = useState<number | undefined>(undefined);
+
+  // Unhai active card ke content jitni hi — neeche khaali jagah nahi
+  useLayoutEffect(() => {
+    const el = contentRefs.current[active];
+    if (!el) return;
+    const measure = () => setTrackHeight(el.scrollHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [active, slides.length]);
 
   const goTo = useCallback(
     (index: number) => {
@@ -97,18 +110,19 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
           if (e.key === 'ArrowRight') goTo(active + 1);
           if (e.key === 'ArrowLeft') goTo(active - 1);
         }}
-        className="mt-2 flex h-[58dvh] min-h-[400px] snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-[66dvh]"
+        style={{ height: trackHeight, transitionTimingFunction: `cubic-bezier(${EASE.join(',')})` }}
+        className="mt-2 flex items-start snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth outline-none transition-[height] duration-[550ms] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, i) => (
           <section
             key={slide.id}
             role="tabpanel"
             aria-label={slide.label}
-            className="h-full w-full shrink-0 snap-center snap-always px-0.5"
+            className="w-full shrink-0 snap-center snap-always px-0.5"
           >
             <div
-              data-lenis-prevent
-              className="h-full overflow-y-auto overscroll-contain rounded-2xl pb-2 transition-[transform,opacity] duration-500 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              ref={(el) => { contentRefs.current[i] = el; }}
+              className="rounded-2xl pb-1 transition-[transform,opacity] duration-500"
               style={{
                 transform: reduce || i === active ? 'scale(1)' : 'scale(0.985)',
                 opacity: i === active ? 1 : 0.65,
@@ -123,7 +137,7 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
       </div>
 
       {/* Bindu indicator + swipe hint */}
-      <div className="mt-3 flex items-center justify-center gap-2">
+      <div className="relative mt-1.5 flex items-center justify-center gap-2">
         {slides.map((slide, i) => (
           <button
             key={slide.id}
@@ -142,14 +156,14 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
             />
           </button>
         ))}
+        <span
+          className={`pointer-events-none absolute right-0 flex items-center gap-1 text-[10px] font-semibold text-slate-400 transition-opacity duration-500 dark:text-[#B9CFC0] ${touched ? 'opacity-0' : 'opacity-100'}`}
+          aria-hidden={touched}
+        >
+          <MoveHorizontal className="h-3.5 w-3.5 text-[#D97706]" />
+          Swipe
+        </span>
       </div>
-      <p
-        className={`mt-0.5 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-400 transition-opacity duration-500 dark:text-[#B9CFC0] ${touched ? 'opacity-0' : 'opacity-100'}`}
-        aria-hidden={touched}
-      >
-        <MoveHorizontal className="h-3.5 w-3.5 text-[#D97706]" />
-        Swipe sideways, like Instagram
-      </p>
     </div>
   );
 };

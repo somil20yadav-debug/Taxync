@@ -446,12 +446,12 @@ export const Dashboard: React.FC = () => {
             >
           {/* Verdict upar chipka rahega, neeche Instagram-jaisa swipe carousel */}
           <div className="pointer-events-none sticky top-1 z-30">
-            <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1E4D3B] to-[#D97706] px-3 py-1.5 text-white shadow-md shadow-[#1E4D3B]/20">
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1E4D3B] to-[#D97706] px-3 py-1 text-white shadow-md shadow-[#1E4D3B]/20">
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="whitespace-normal font-serif text-[15px] font-semibold leading-tight sm:text-xl">
+                  <p className="whitespace-nowrap font-serif text-[13px] font-semibold leading-tight sm:text-base">
                     <span className="mr-1.5 align-middle text-[9px] font-black uppercase tracking-widest text-white/80">Verdict</span>
-                    {savingsAbs > 0 ? <>Save <AnimatedCounter value={savingsAbs} durationMs={1500} className="font-mono" /> · {winnerName}</> : 'Equal tax, both regimes'}
+                    {savingsAbs > 0 ? winnerName : 'Equal tax, both regimes'}
                     <span className="ml-2 align-middle text-[11px] font-semibold text-white/85">₹{monthlyInHand.toLocaleString('en-IN')}/mo in hand</span>
                   </p>
                 </div>
