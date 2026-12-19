@@ -59,41 +59,38 @@ export function Login() {
         {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
       </button>
 
-      {/* Khuli sweeping arc: baayein se aati hai, logo ke upar ghumti hai,
-          daayein neeche halki hote hue gayab — band ellipse nahi */}
-      <div className="pointer-events-none absolute left-1/2 top-[15%] z-0 h-[220px] w-[360px] max-w-[94vw] -translate-x-1/2 sm:top-[17%]" aria-hidden="true">
-        <svg className="h-full w-full overflow-visible" viewBox="0 0 360 220" fill="none">
-          <defs>
-            <linearGradient id="taxync-arc" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#1E4D3B" stopOpacity="0.55" />
-              <stop offset="45%" stopColor="#1E4D3B" stopOpacity="0.95" />
-              <stop offset="78%" stopColor="#2F7A5C" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#2F7A5C" stopOpacity="0.05" />
-            </linearGradient>
-          </defs>
-          <motion.path d="M -6 118 C 58 48, 168 8, 246 26 C 322 44, 352 104, 320 156 C 300 188, 258 206, 208 212"
-            stroke="url(#taxync-arc)" strokeWidth="3" strokeLinecap="round"
-            initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
-        </svg>
-        <motion.span
-          initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 1.35, type: 'spring', stiffness: 300, damping: 12 }}
-          className="absolute left-[65.5%] top-[4%] block h-6 w-6 shrink-0 rounded-full bg-[#D97706]"
-        />
-      </div>
-
       <div className="relative z-10 w-full max-w-sm text-center">
-        <motion.div {...fadeUp(0)} className="relative">
+        {/* Arc sirf logo ke chaaron or, chhoti — image ke size par */}
+        <motion.div {...fadeUp(0)} className="relative mx-auto flex h-[170px] w-full max-w-[320px] flex-col items-center justify-center">
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 320 170" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="taxync-arc" x1="0" y1="0" x2="320" y2="170" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#1E4D3B" stopOpacity="0.55" />
+                <stop offset="45%" stopColor="#1E4D3B" stopOpacity="0.95" />
+                <stop offset="78%" stopColor="#2F7A5C" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#2F7A5C" stopOpacity="0.05" />
+              </linearGradient>
+            </defs>
+            <motion.path d="M 10 94 C 58 40, 148 12, 214 22 C 278 32, 306 80, 282 122 C 264 150, 228 162, 188 164"
+              stroke="url(#taxync-arc)" strokeWidth="2.5" strokeLinecap="round"
+              initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 1.6, delay: 0.2, ease: 'easeInOut' }} />
+          </svg>
+          <motion.span
+            initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 1.35, type: 'spring', stiffness: 300, damping: 12 }}
+            className="absolute left-[66%] top-[5%] block h-5 w-5 shrink-0 rounded-full bg-[#D97706]"
+            aria-hidden="true"
+          />
           <div className="relative z-10">
-          <AnimatedLogo className="text-5xl" />
+            <AnimatedLogo className="text-5xl" />
           </div>
-          <h1 className="mt-3 font-serif text-base font-medium text-[#1E4D3B]/80 dark:text-[#F5F2EB]/85">
+          <h1 className="relative z-10 mt-3 font-serif text-base font-medium text-[#1E4D3B]/80 dark:text-[#F5F2EB]/85">
             Your tax, finally clear.
           </h1>
         </motion.div>
 
-        <div className="mx-auto mt-16 w-full max-w-xs space-y-2.5">
+        <div className="mx-auto mt-14 w-full max-w-xs space-y-2.5">
           <motion.button {...fadeUp(0.35)} type="button" disabled={isLoading}
             onClick={() => setError('Google login is coming soon — use Try Demo for now.')}
             className="w-full py-3 rounded-full bg-white dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] text-sm font-semibold text-slate-900 dark:text-white shadow-sm hover:shadow transition-shadow active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">
