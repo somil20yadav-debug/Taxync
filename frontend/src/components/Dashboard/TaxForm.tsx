@@ -277,17 +277,17 @@ export const TaxForm: React.FC<TaxFormProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 text-[11px] text-[#1E4D3B] dark:text-[#F5A524] font-semibold">
             <Check className="h-3.5 w-3.5" />
-            <span>Updated just now</span>
+            <span>Details bharo, phir Calculate dabao</span>
           </div>
 
           <button
             onClick={onCalculate}
             disabled={!formData.income}
-            style={{ height: '48px', borderRadius: '12px' }}
-            className="w-full sm:w-auto px-6 font-bold text-white bg-[#173D2E] dark:bg-[#1E4D3B] hover:bg-[#0F2E22] dark:hover:bg-[#173D2E] shadow-[0_4px_14px_rgba(139,92,246,0.25)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.35)] transition-all flex items-center justify-center gap-2 self-end shrink-0 disabled:opacity-50 active:scale-95 cursor-pointer"
+            style={{ height: '56px', borderRadius: '14px' }}
+            className="w-full sm:w-auto px-8 text-base font-bold text-white bg-[#173D2E] dark:bg-[#1E4D3B] hover:bg-[#0F2E22] dark:hover:bg-[#173D2E] shadow-[0_4px_14px_rgba(139,92,246,0.25)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.35)] transition-all flex items-center justify-center gap-2 self-end shrink-0 disabled:opacity-50 active:scale-95 cursor-pointer"
           >
             <RefreshCw className={`h-4 w-4 ${isCalculating ? 'animate-spin text-white' : 'text-white/80'}`} />
-            <span>Recalculate</span>
+            <span>{isCalculating ? 'Calculating...' : 'Calculate'}</span>
           </button>
         </div>
       </div>

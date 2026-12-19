@@ -127,7 +127,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 initial={{ height: 0 }}
                 whileInView={{ height: `${oldHeightPct}%` }}
                 viewport={{ once: false, margin: '-40px' }}
-                transition={{ duration: 1.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.0, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className={`w-full rounded-t-xl transition-all ${
                   isOldWinner
                     ? 'bg-[#D97706] shadow-[0_0_20px_rgba(45,212,191,0.45)]'
@@ -164,7 +164,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 initial={{ height: 0 }}
                 whileInView={{ height: `${newHeightPct}%` }}
                 viewport={{ once: false, margin: '-40px' }}
-                transition={{ duration: 1.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.0, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className={`w-full rounded-t-xl transition-all ${
                   isNewWinner
                     ? 'bg-[#D97706] shadow-[0_0_20px_rgba(45,212,191,0.45)]'
@@ -213,7 +213,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeDasharray="238.7"
                 initial={{ strokeDashoffset: 238.7 }}
                 animate={{ strokeDashoffset: 238.7 * (1 - Math.min(1, totalDeductions / (formData.income || 1))) }}
-                transition={{ duration: 2, ease: [0.16,1,0.3,1] }}
+                transition={{ duration: 1.1, ease: [0.16,1,0.3,1] }}
                 fill="transparent"
                 strokeLinecap="round"
               />
@@ -292,7 +292,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
                 viewport={{ once: false, margin: '-40px' }}
-                transition={{ duration: 2.6, ease: 'easeInOut' }}
+                transition={{ duration: 1.2, ease: 'easeInOut' }}
               />
 
               {/* New Regime Curve (Mint - flat up to 12L due to 87A rebate, then climbs gentler) */}
@@ -305,7 +305,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
                 viewport={{ once: false, margin: '-40px' }}
-                transition={{ duration: 2.6, ease: 'easeInOut', delay: 0.35 }}
+                transition={{ duration: 1.2, ease: 'easeInOut', delay: 0.2 }}
               />
 
               {/* Amber bindu line ke sire par daudta hai */}

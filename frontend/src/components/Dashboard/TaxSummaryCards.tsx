@@ -82,10 +82,10 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
       {/* 1. HIERARCHY: VERDICT IS THE BIGGEST (Gradient used strictly here) */}
       <motion.div
         key={`verdict-${isNewWinner ? 'new' : 'old'}-${savings}`}
-        initial={{ opacity: 0, scale: 1.35, rotate: -2.5, y: 24 }}
+        initial={{ opacity: 0, scale: 1.12, rotate: -1, y: 16 }}
         whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
         viewport={{ once: false, margin: '-40px' }}
-        transition={{ type: 'spring', stiffness: 110, damping: 13, mass: 0.9 }}
+        transition={{ type: 'spring', stiffness: 160, damping: 18, mass: 0.8 }}
         className="relative overflow-hidden rounded-2xl p-4 sm:p-6 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white shadow-lg shadow-[#1E4D3B]/15"
       >
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -276,7 +276,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
           <motion.div 
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(100, Math.max(5, taxResult.optimization_score || 0))}%` }}
-            transition={{ duration: 1.4, ease: [0.16,1,0.3,1] }}
+            transition={{ duration: 1.0, ease: [0.16,1,0.3,1] }}
             className="bg-[#D97706] h-full rounded-full"
           />
         </div>
