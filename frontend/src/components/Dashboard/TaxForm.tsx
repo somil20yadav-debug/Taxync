@@ -150,7 +150,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
           {/* HRA */}
           <div>
             <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5 flex items-center gap-1">
-              <Home className="h-3.5 w-3.5 text-blue-400" /> HRA Rent Exemption
+              <Home className="h-3.5 w-3.5 text-blue-400" /> HRA Exemption (eligible amount)
             </label>
             <input
               type="number"
@@ -167,10 +167,10 @@ export const TaxForm: React.FC<TaxFormProps> = ({
             )}
           </div>
 
-          {/* 80D Health Insurance */}
+          {/* 80D Health Premium (eligible) */}
           <div>
             <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5 flex items-center gap-1">
-              <Heart className="h-3.5 w-3.5 text-[#E07856]" /> 80D Health Insurance
+              <Heart className="h-3.5 w-3.5 text-[#E07856]" /> 80D Health Premium (eligible)
             </label>
             <input
               type="number"
@@ -210,7 +210,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
           {/* Edu Loan (80E) */}
           <div>
             <label className="block font-semibold text-slate-700 dark:text-[#B9CFC0] mb-1.5 flex items-center gap-1">
-              <GraduationCap className="h-3.5 w-3.5 text-amber-400" /> Education Loan (80E)
+              <GraduationCap className="h-3.5 w-3.5 text-amber-400" /> Education Loan Interest (80E)
             </label>
             <input
               type="number"
@@ -254,7 +254,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-500 dark:text-[#B9CFC0] mb-1">EV Loan (80EEB)</label>
+                  <label className="block text-slate-500 dark:text-[#B9CFC0] mb-1">EV Loan Interest (80EEB)*</label>
                   <input
                     type="number"
                     value={formData.evLoanInterest || ''}
@@ -264,7 +264,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 dark:text-[#B9CFC0] mb-1">Charity (80G)</label>
+                  <label className="block text-slate-500 dark:text-[#B9CFC0] mb-1">Charity (80G eligible amt)</label>
                   <input
                     type="number"
                     value={formData.donations || ''}
@@ -282,7 +282,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 text-[11px] text-[#1E4D3B] dark:text-[#F5A524] font-semibold">
             <Check className="h-3.5 w-3.5" />
-            <span>Fill your details, then hit Calculate</span>
+            <span>Estimate for salaried income — enter eligible amounts only. *80EEB: loans sanctioned Apr 2019–Mar 2023.</span>
           </div>
 
           <button

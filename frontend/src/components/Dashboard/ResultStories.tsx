@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Share2, Check, Trophy, Wallet, Flag } from 'lucide-react';
 import type { TaxFormData, TaxResult } from '../../api';
+import { calculateTaxLocally } from '../../utils/taxCalculations';
 import { AnimatedCounter } from '../AnimatedCounter';
 import { CurveMark, EASE } from '../motion';
 
@@ -27,13 +28,14 @@ export const InHandWaterfall: React.FC<{ formData: TaxFormData; taxResult: TaxRe
   const beat = useBeat();
   const gross = Math.max(0, formData.income || 0);
   const bestTax = Math.min(taxResult.old_regime_tax, taxResult.new_regime_tax);
-  const winner = taxResult.new_regime_tax <= taxResult.old_regime_tax ? 'New Regime' : 'Old Regime';
+  const tie = taxResult.old_regime_tax === taxResult.new_regime_tax;
+  const winner = tie ? null : taxResult.new_regime_tax < taxResult.old_regime_tax ? 'New Regime' : 'Old Regime';
   const inHand = Math.max(0, gross - bestTax);
   const monthly = Math.round(inHand / 12);
   const max = Math.max(gross, 1);
   const steps = [
     { label: 'Gross salary', value: gross, note: 'per year', tone: '#1E4D3B', h: gross / max },
-    { label: `Tax (${winner})`, value: -bestTax, note: bestTax === 0 ? 'zero tax' : 'per year', tone: '#D97706', h: Math.max(bestTax / max, 0.04) },
+    { label: tie ? 'Tax (both regimes)' : `Tax (${winner})`, value: -bestTax, note: bestTax === 0 ? 'zero tax' : 'per year', tone: '#D97706', h: Math.max(bestTax / max, 0.02) },
     { label: 'In your hand', value: inHand, note: `${inr(monthly)} / month`, tone: '#2F7A5C', h: inHand / max },
   ];
   return (
@@ -51,7 +53,7 @@ export const InHandWaterfall: React.FC<{ formData: TaxFormData; taxResult: TaxRe
             <div className="mx-auto mt-2 flex h-32 sm:h-40 w-full max-w-[110px] items-end overflow-hidden rounded-t-xl bg-[#F5F2EB] dark:bg-[#0B1F16]">
               <motion.div
                 className="w-full rounded-t-xl"
-                style={{ height: `${Math.max(s.h * 100, 4)}%`, backgroundColor: s.tone, transformOrigin: '50% 100%', willChange: 'transform' }}
+                style={{ height: `${Math.max(s.h * 100, 2)}%`, backgroundColor: s.tone, transformOrigin: '50% 100%', willChange: 'transform' }}
                 initial={{ scaleY: reduce ? 1 : 0 }}
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true, margin: '-40px' }}
@@ -64,7 +66,7 @@ export const InHandWaterfall: React.FC<{ formData: TaxFormData; taxResult: TaxRe
       </div>
       <p className="mt-4 flex items-center gap-2 text-xs text-slate-500 dark:text-[#B9CFC0]">
         <Wallet className="h-4 w-4 shrink-0 text-[#D97706]" />
-        That is <strong className="text-[#1E4D3B] dark:text-[#F5A524]">{inr(monthly)} every month</strong> in hand on the {winner}.
+        That is <strong className="text-[#1E4D3B] dark:text-[#F5A524]">{inr(monthly)} every month</strong> in hand{tie ? ' — both regimes charge the same tax.' : ` on the ${winner}.`}
       </p>
     </motion.section>
   );
@@ -113,7 +115,7 @@ export const RegimeBattle: React.FC<{ taxResult: TaxResult }> = ({ taxResult }) 
               <div className={`mt-2 flex h-7 sm:h-9 overflow-hidden rounded-full bg-[#F5F2EB] dark:bg-[#0B1F16] ${i === 0 ? 'justify-end' : 'justify-start'}`}>
                 <motion.div
                   className="h-full rounded-full"
-                  style={{ width: `${Math.max((s.tax / max) * 100, s.tax === 0 ? 2 : 6)}%`, backgroundColor: isWinner ? '#D97706' : s.tone, transformOrigin: s.origin, willChange: 'transform' }}
+                  style={{ width: `${Math.max((s.tax / max) * 100, 2)}%`, backgroundColor: isWinner ? '#D97706' : s.tone, transformOrigin: s.origin, willChange: 'transform' }}
                   initial={{ scaleX: reduce ? 1 : 0 }}
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true, margin: '-40px' }}
@@ -133,8 +135,10 @@ export const SavingsJourney: React.FC<{ formData: TaxFormData; taxResult: TaxRes
   const reduce = useReducedMotion();
   const beat = useBeat();
   const savings = Math.abs(taxResult.old_regime_tax - taxResult.new_regime_tax);
-  const winner = taxResult.new_regime_tax <= taxResult.old_regime_tax ? 'New Regime' : 'Old Regime';
-  const deductions = (formData.section80C || 0) + (formData.section80D || 0) + (formData.hra || 0) + (formData.homeLoanInterest || 0);
+  const tie = taxResult.old_regime_tax === taxResult.new_regime_tax;
+  const winner = tie ? 'Both regimes' : taxResult.new_regime_tax < taxResult.old_regime_tax ? 'New Regime' : 'Old Regime';
+  // Engine ka capped, poora number (std deduction samet) — raw jod caps tod deta tha
+  const deductions = taxResult.used_deductions ?? calculateTaxLocally(formData).used_deductions;
   const now = new Date();
   const target = new Date(now.getFullYear(), 2, 31);
   if (now > target) target.setFullYear(now.getFullYear() + 1);
@@ -142,7 +146,7 @@ export const SavingsJourney: React.FC<{ formData: TaxFormData; taxResult: TaxRes
   const stops = [
     { label: 'Salary', value: inr(formData.income || 0), x: 6, y: 78 },
     { label: 'Deductions claimed', value: inr(deductions), x: 30, y: 58 },
-    { label: winner, value: 'best regime', x: 54, y: 40 },
+    { label: winner, value: tie ? 'same tax' : 'best regime', x: 54, y: 40 },
     { label: 'You save', value: inr(savings), x: 76, y: 24 },
     { label: 'March 31', value: `${days} days left`, x: 93, y: 12 },
   ];
@@ -189,10 +193,13 @@ export const VerdictShareCard: React.FC<{ formData: TaxFormData; taxResult: TaxR
   const beat = useBeat();
   const [copied, setCopied] = useState(false);
   const savings = Math.abs(taxResult.old_regime_tax - taxResult.new_regime_tax);
-  const winner = taxResult.new_regime_tax <= taxResult.old_regime_tax ? 'New Regime' : 'Old Regime';
+  const tie = taxResult.old_regime_tax === taxResult.new_regime_tax;
+  const winner = tie ? null : taxResult.new_regime_tax < taxResult.old_regime_tax ? 'New Regime' : 'Old Regime';
   const bestTax = Math.min(taxResult.old_regime_tax, taxResult.new_regime_tax);
   const monthly = Math.round(Math.max(0, (formData.income || 0) - bestTax) / 12);
-  const text = `My Taxync verdict: ${winner} wins. I save ${inr(savings)} a year and take home ${inr(monthly)} a month. Your tax, finally clear.`;
+  const text = tie
+    ? `My Taxync verdict: both regimes charge the same tax. I take home ${inr(monthly)} a month. Your tax, finally clear.`
+    : `My Taxync verdict: ${winner} wins. I save ${inr(savings)} a year and take home ${inr(monthly)} a month. Your tax, finally clear.`;
   const share = async () => {
     try {
       if (navigator.share) { await navigator.share({ title: 'Taxync verdict', text }); return; }
@@ -213,7 +220,7 @@ export const VerdictShareCard: React.FC<{ formData: TaxFormData; taxResult: TaxR
         <p className="mt-4 font-serif text-3xl sm:text-4xl font-semibold leading-tight">
           {savings > 0 ? <>I save <span className="text-[#F5A524]">{inr(savings)}</span> a year</> : 'Both regimes, one tax'}
         </p>
-        <p className="mt-2 text-sm text-[#B9CFC0]">{winner} wins · {inr(monthly)} in hand every month</p>
+        <p className="mt-2 text-sm text-[#B9CFC0]">{tie ? 'Equal tax either way' : `${winner} wins`} · {inr(monthly)} in hand every month</p>
         <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-[#B9CFC0]">Your tax, finally clear.</p>
       </div>
       <button

@@ -27,15 +27,18 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
 
   const monthlyGross = Math.round(annualIncome / 12);
   const monthlyTax = Math.round(annualTax / 12);
-  const monthlyPT = 200; // Flat ₹200/mo across major states (KA, MH, etc.)
+  const monthlyPT = 200; // Assumption only — PT is state-dependent (some states levy none)
 
-  // Basic salary is typically 40% to 50% of CTC
+  // Basic salary is typically 40% to 50% of gross (assumed 45%)
   const estimatedBasic = Math.round(monthlyGross * 0.45);
-  // EPF: Statutory cap is ₹1,800/mo (12% of 15,000) or Actual 12% of Basic
-  const monthlyEPF = epfType === 'statutory' ? 1800 : Math.round(estimatedBasic * 0.12);
+  // EPF statutory: 12% of basic, wage ceiling ₹15,000 -> cap ₹1,800 sirf
+  // jab basic ceiling par/usse upar ho; basic kam ho to 12% of basic hi.
+  const statutoryEPF = estimatedBasic >= 15000 ? 1800 : Math.round(estimatedBasic * 0.12);
+  const monthlyEPF = epfType === 'statutory' ? statutoryEPF : Math.round(estimatedBasic * 0.12);
 
-  const totalDeductions = monthlyEPF + monthlyPT + monthlyTax;
-  const netInHand = Math.max(0, monthlyGross - totalDeductions);
+  // Headline in-hand (gross/12 - tax/12) se reconcile: EPF/PT uske baad kat-te hain
+  const inHandBeforeEpfPt = monthlyGross - monthlyTax;
+  const netInHand = Math.max(0, inHandBeforeEpfPt - monthlyEPF - monthlyPT);
 
   return (
     <AnimatePresence>
@@ -96,7 +99,7 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
                       : 'text-stone-500 dark:text-[#B9CFC0]'
                   }`}
                 >
-                  Statutory (₹1,800/mo)
+                  Statutory (₹{statutoryEPF.toLocaleString('en-IN')}/mo)
                 </button>
                 <button
                   onClick={() => setEpfType('actual')}
@@ -113,37 +116,49 @@ export const SalaryBreakdownModal: React.FC<SalaryBreakdownModalProps> = ({
 
             {/* Waterfall Ledger Breakdown */}
             <div className="space-y-3 font-mono text-xs">
-              {/* Gross CTC */}
+              {/* Gross salary */}
               <div className="flex items-center justify-between p-2.5 rounded-lg bg-stone-50 dark:bg-[#06120C]/40">
                 <span className="font-sans font-medium text-stone-600 dark:text-[#B9CFC0]">
-                  Gross Monthly CTC (₹{(annualIncome / 100000).toFixed(1)} LPA ÷ 12)
+                  Gross Monthly Salary (₹{(annualIncome / 100000).toFixed(1)} LPA ÷ 12)
                 </span>
                 <span className="font-bold text-stone-900 dark:text-white">
                   + ₹{monthlyGross.toLocaleString('en-IN')}
                 </span>
               </div>
 
-              {/* Deductions Sub-block */}
+              {/* Tax, then headline in-hand subtotal */}
               <div className="pl-3 border-l-2 border-rose-300 dark:border-rose-800 space-y-2">
                 <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
                   <span className="font-sans">
-                    Employee PF Contribution (12%)
+                    Income Tax (annual tax ÷ 12, {regimeName})
+                  </span>
+                  <span>- ₹{monthlyTax.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-stone-50 dark:bg-[#06120C]/40">
+                <span className="font-sans font-medium text-stone-600 dark:text-[#B9CFC0]">
+                  In-Hand Before EPF &amp; PT (headline figure)
+                </span>
+                <span className="font-bold text-stone-900 dark:text-white">
+                  ₹{inHandBeforeEpfPt.toLocaleString('en-IN')}
+                </span>
+              </div>
+
+              {/* Payroll deductions after the headline figure */}
+              <div className="pl-3 border-l-2 border-rose-300 dark:border-rose-800 space-y-2">
+                <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
+                  <span className="font-sans">
+                    Employee PF (12% of est. basic ₹{estimatedBasic.toLocaleString('en-IN')}{epfType === 'statutory' && estimatedBasic >= 15000 ? ', capped at ₹1,800' : ''})
                   </span>
                   <span>- ₹{monthlyEPF.toLocaleString('en-IN')}</span>
                 </div>
 
                 <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
                   <span className="font-sans">
-                    Professional Tax (PT)
+                    Professional Tax (PT) — assumed, state-dependent
                   </span>
                   <span>- ₹{monthlyPT.toLocaleString('en-IN')}</span>
-                </div>
-
-                <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
-                  <span className="font-sans">
-                    Income Tax (TDS under {regimeName})
-                  </span>
-                  <span>- ₹{monthlyTax.toLocaleString('en-IN')}</span>
                 </div>
               </div>
 

@@ -34,7 +34,7 @@ const TaxInsightsDrawer = lazy(() => import('../components/Dashboard/TaxInsights
 
 const INITIAL_FORM: TaxFormData = {
   income: 1200000,
-  standardDeduction: 50000,
+  standardDeduction: 75000,
   section80C: 150000,
   hra: 100000,
   section80D: 25000,
@@ -53,28 +53,28 @@ const SCENARIOS = [
     tag: 'Early Career',
     title: 'Fresh Graduate',
     subtitle: '₹6.5 LPA • 100% Tax Free via Section 87A',
-    data: { income: 650000, standardDeduction: 50000, section80C: 50000, hra: 60000, section80D: 10000, homeLoanInterest: 0 },
+    data: { income: 650000, standardDeduction: 75000, section80C: 50000, hra: 60000, section80D: 10000, homeLoanInterest: 0 },
   },
   {
     id: 'mid',
     tag: 'Growth Phase',
     title: 'Mid-Level Professional',
     subtitle: '₹15 LPA • Balanced HRA & 80C deductions',
-    data: { income: 1500000, standardDeduction: 50000, section80C: 150000, hra: 180000, section80D: 25000, homeLoanInterest: 150000 },
+    data: { income: 1500000, standardDeduction: 75000, section80C: 150000, hra: 180000, section80D: 25000, homeLoanInterest: 150000 },
   },
   {
     id: 'lead',
     tag: 'High Bracket',
     title: 'Senior Tech Lead',
     subtitle: '₹32 LPA • Aggressive 30% slab optimization',
-    data: { income: 3200000, standardDeduction: 50000, section80C: 150000, hra: 300000, section80D: 50000, homeLoanInterest: 200000, donations: 50000 },
+    data: { income: 3200000, standardDeduction: 75000, section80C: 150000, hra: 300000, section80D: 50000, homeLoanInterest: 200000, donations: 50000 },
   },
   {
     id: 'zero',
     tag: 'Legal Benchmark',
     title: '₹12L Zero-Tax Test',
     subtitle: '₹12 LPA • Demonstrating Section 87A rebate power',
-    data: { income: 1200000, standardDeduction: 50000, section80C: 0, hra: 0, section80D: 0, homeLoanInterest: 0 },
+    data: { income: 1200000, standardDeduction: 75000, section80C: 0, hra: 0, section80D: 0, homeLoanInterest: 0 },
   },
 ];
 
@@ -185,6 +185,16 @@ export const Dashboard: React.FC = () => {
     }
   }, []);
 
+  // Form badla to purana result/surplus stale hai — Reports/Investments
+  // use 'latest' kehkar na dikhayein, isliye saaf kar do.
+  const invalidateStaleResults = () => {
+    try {
+      localStorage.removeItem('lastTaxCalculation');
+      localStorage.removeItem('taxync_savings_surplus');
+      window.dispatchEvent(new Event('savingsSurplusUpdated'));
+    } catch { /* ignore */ }
+  };
+
   const handleFormChange = (field: keyof TaxFormData, value: number | string) => {
     setSelectedScenarioId(null);
     const updated = { ...formData, [field]: value };
@@ -192,6 +202,7 @@ export const Dashboard: React.FC = () => {
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
     } catch { /* ignore */ }
+    invalidateStaleResults();
     setShowResult(false);
   };
 
@@ -200,7 +211,7 @@ export const Dashboard: React.FC = () => {
     setCalcRun((n) => n + 1);
     setShowResult(true);
     requestAnimationFrame(() => {
-      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 420);
+      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     });
   };
 
@@ -215,8 +226,8 @@ export const Dashboard: React.FC = () => {
       // Cross-page Data Sync: Persist savings & surplus for the /investments engine
       try {
         const annualSavings = Math.abs(res.old_regime_tax - res.new_regime_tax);
-        const bestRegime = res.new_regime_tax <= res.old_regime_tax ? 'New Regime' : 'Old Regime';
-        const monthlySip = Math.max(1000, Math.round((annualSavings / 12) / 500) * 500);
+        const bestRegime = res.new_regime_tax === res.old_regime_tax ? 'Either regime (equal tax)' : res.new_regime_tax < res.old_regime_tax ? 'New Regime' : 'Old Regime';
+        const monthlySip = Math.round(annualSavings / 12); // exact — rounded-up SIP savings se zyada na ho
         localStorage.setItem('taxync_savings_surplus', JSON.stringify({
           annualSavings,
           recommendedMonthlySIP: monthlySip,
@@ -242,6 +253,7 @@ export const Dashboard: React.FC = () => {
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
     } catch { /* ignore */ }
+    invalidateStaleResults();
     setShowResult(false);
   };
 
@@ -253,6 +265,7 @@ export const Dashboard: React.FC = () => {
     try {
       localStorage.setItem('taxync_saved_form', JSON.stringify(updated));
     } catch { /* ignore */ }
+    invalidateStaleResults();
     setShowResult(false);
   };
 
@@ -262,6 +275,7 @@ export const Dashboard: React.FC = () => {
     try {
       localStorage.removeItem('taxync_saved_form');
     } catch { /* ignore */ }
+    invalidateStaleResults();
     setShowResult(false);
   };
 
@@ -465,7 +479,7 @@ export const Dashboard: React.FC = () => {
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 14, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
-              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               style={{ willChange: 'transform, opacity' }}
               className="space-y-3 scroll-mt-20"
             >
@@ -549,15 +563,17 @@ export const Dashboard: React.FC = () => {
                           <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
                             <span>
-                              {taxResult && formData.income <= 1200000 
-                                ? '100% tax rebate under Section 87A (New Regime) pays ₹0 tax.'
-                                : `Corporate NPS (Sec 80CCD(2)): Restructure up to 10% basic salary into Employer NPS to legally shield extra tax.`}
+                              {taxResult && formData.income <= 1275000 
+                                ? '100% tax rebate under Section 87A (New Regime, up to ₹12.75L salary) pays ₹0 tax.'
+                                : `Corporate NPS (Sec 80CCD(2)): Restructure up to 10% of basic salary (14% in New Regime) into Employer NPS to legally shield extra tax.`}
                             </span>
                           </div>
                           <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
                             <span>
-                              {taxResult && taxResult.winner === 'New Regime'
+                              {taxResult && taxResult.winner === 'Tie'
+                                ? 'Both regimes give exactly the same tax — New Regime needs no deduction proofs.'
+                                : taxResult && taxResult.winner === 'New Regime'
                                 ? `New Regime saves ₹${(taxResult.savings || 0).toLocaleString('en-IN')}. Old Regime requires extra deductions to break even.`
                                 : `Deduction claims exceed the break-even gap, locking in an Old Regime tax advantage.`}
                             </span>

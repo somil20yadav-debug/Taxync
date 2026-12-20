@@ -13,7 +13,7 @@ import { ProtectedRoute } from './components/Auth/ProtectedRoute';
 import { Splash } from './components/Splash';
 import { LoginTransition } from './components/LoginTransition';
 import { ConsentBanner } from './components/ConsentBanner';
-import { supabase } from './lib/supabase';
+import { rememberSupabaseSession, supabase } from './lib/supabase';
 import { useEffect } from 'react';
 import { SalaryTaxPage, Section80CPage, HraPage, Section80DPage, TaxFaqPage } from './pages/SeoPages';
 import { Toaster } from 'sonner';
@@ -27,11 +27,10 @@ const SharedReport = lazy(() => import('./pages/SharedReport').then(module => ({
 function App() {
   useEffect(() => {
     if (!supabase) return;
-    const sync = (session: unknown) => {
-      if (session) localStorage.setItem('isLoggedIn', 'true');
-    };
-    supabase.auth.getSession().then(({ data }) => sync(data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => sync(session));
+    supabase.auth.getSession().then(({ data }) => rememberSupabaseSession(data.session));
+    const { data: sub } = supabase.auth.onAuthStateChange(
+      (_e, session) => rememberSupabaseSession(session),
+    );
     return () => sub.subscription.unsubscribe();
   }, []);
   return (

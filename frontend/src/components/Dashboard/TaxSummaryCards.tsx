@@ -49,14 +49,14 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
   const savings = Math.abs(oldTax - newTax);
 
   // Monthly In-Hand Cash
-  const winningTax = isNewWinner ? newTax : oldTax;
+  const winningTax = Math.min(oldTax, newTax);
   const monthlyGross = Math.round(income / 12);
   const monthlyTax = Math.round(winningTax / 12);
   const monthlyTakeHome = Math.max(0, monthlyGross - monthlyTax);
 
-  // Section 87A Full Rebate Flag
-  // 87A badge only when it can legally apply (taxable <= 12L after 75k std ded)
-  const isZeroTax = newTax === 0 && income > 0 && income <= 1275000;
+  // 87A badge sirf tab jab rebate hi zero tax ki wajah ho: salary basic
+  // exemption (₹4L) se upar ho aur taxable (income - ₹75k std ded) ₹12L ke andar.
+  const is87ARebate = newTax === 0 && income > 400000 && income - 75000 <= 1200000;
 
   const handleShare = async () => {
     try {
@@ -76,7 +76,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
     <div className="space-y-4">
       {/* 1. HIERARCHY: VERDICT IS THE BIGGEST (Gradient used strictly here) */}
       <motion.div
-        key={`verdict-${isNewWinner ? 'new' : 'old'}-${savings}`}
+        key={`verdict-${isTie ? 'tie' : isNewWinner ? 'new' : 'old'}-${savings}`}
         initial={{ opacity: 0, scale: 1.06, rotate: -0.5, y: 20 }}
         whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
@@ -90,7 +90,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/20 backdrop-blur-sm">
                 Verdict
               </span>
-              {isZeroTax && (
+              {is87ARebate && (
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1E4D3B]/40 border border-white/30 text-white flex items-center gap-1">
                   <ShieldCheck className="h-3 w-3 text-emerald-200" /> Section 87A: 100% Tax-Free
                 </span>
@@ -111,7 +111,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
             <p className="text-sm sm:text-base text-white/90 max-w-lg leading-relaxed">
               {isTie && 'Both regimes result in the exact same tax output based on your deduction entries.'}
               {isNewWinner && (
-                isZeroTax 
+                is87ARebate 
                   ? 'Your net taxable income is within the ₹12L threshold, wiping out 100% of tax liability via Section 87A rebate.' 
                   : 'Lower tax slabs and the enhanced ₹75,000 standard deduction make the New Regime more economical.'
               )}
@@ -257,7 +257,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         <div className="w-28 bg-slate-100 dark:bg-[#06120C] h-2.5 rounded-full overflow-hidden border border-[#E7E2D7] dark:border-[#2F5D46]">
           <motion.div
             initial={{ scaleX: 0 }}
-            animate={{ scaleX: Math.min(100, Math.max(5, taxResult.optimization_score || 0)) / 100 }}
+            animate={{ scaleX: Math.min(100, Math.max(1, taxResult.optimization_score || 0)) / 100 }}
             transition={{ duration: 1.4, delay: 0.5, ease: [0.22,1,0.36,1] }}
             style={{ transformOrigin: 'left center', willChange: 'transform' }}
             className="bg-[#D97706] h-full w-full rounded-full"
@@ -270,7 +270,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         onClose={() => setShowSalaryModal(false)}
         annualIncome={income}
         annualTax={winningTax}
-        regimeName={isNewWinner ? 'New Regime' : 'Old Regime'}
+        regimeName={isTie ? 'Either regime (equal tax)' : isNewWinner ? 'New Regime' : 'Old Regime'}
       />
     </div>
   );

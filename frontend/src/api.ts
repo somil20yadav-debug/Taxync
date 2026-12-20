@@ -1,6 +1,7 @@
-// Centralized API service. API down/implausible ho to local engine
-// (utils/taxCalculations) se hisaab — result kabhi stale/zero nahi rehta.
-import { calculateTaxLocally, isPlausibleTaxResult, sanitizeTaxFormData } from './utils/taxCalculations';
+// Centralized API service. Tax hisaab local engine (utils/taxCalculations,
+// backend ka mirror) se instant hota hai — server ka 2-3s wait bekaar tha.
+// Backend ab PDF/Excel/share jaise asli server kaam ke liye hai.
+import { calculateTaxLocally, sanitizeTaxFormData } from './utils/taxCalculations';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -84,17 +85,7 @@ async function postJson(path: string, body: unknown): Promise<Response> {
 
 export const calculateTax = async (rawFormData: TaxFormData): Promise<TaxResult> => {
   const formData = sanitizeTaxFormData(rawFormData) as TaxFormData;
-  let result: TaxResult;
-  try {
-    const data = await (await postJson('/calculate-tax', toApiFormData(formData))).json();
-    if (!isPlausibleTaxResult(data, formData.income)) {
-      throw new Error('Implausible tax result from API');
-    }
-    result = data;
-  } catch (error) {
-    console.warn('Tax API unavailable/implausible, computing locally:', error);
-    result = calculateTaxLocally(formData);
-  }
+  const result: TaxResult = calculateTaxLocally(formData);
   try {
     const calculationData: CalculationData = {
       formData,

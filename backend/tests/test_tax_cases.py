@@ -108,18 +108,18 @@ def test_winner_logic_strictness():
 
 def test_18l_sample_not_both_zero():
     """Regression (both regimes ₹0 / Equal / 100% Tax-Free at ₹18L):
-    sample deductions from the frontend INITIAL_FORM — std ded ₹50k sent
-    for New, Old gets ₹50k std + 80C ₹1.5L + HRA ₹1L + 80D ₹25k.
-    Expected: New ₹1,56,000, Old ₹2,65,200."""
+    sample deductions — purana form New ke liye std ded ₹50k bhejta tha,
+    par kanooni std ded ₹75k hai, engine wahi lagata hai.
+    Expected: New ₹1,50,800, Old ₹2,65,200."""
     req = TaxCalculationRequest(
         income=1_800_000, standard_deduction=50_000,
         section80C=150_000, hra=100_000, section80D=25_000,
     )
     res = process_tax_calculation(req)
-    assert res["new_regime_tax"] == 156_000, f"Expected New ₹1,56,000, got {res['new_regime_tax']}"
+    assert res["new_regime_tax"] == 150_800, f"Expected New ₹1,50,800, got {res['new_regime_tax']}"
     assert res["old_regime_tax"] == 265_200, f"Expected Old ₹2,65,200, got {res['old_regime_tax']}"
     assert res["winner"] == "New Regime"
-    print("✓ PASS: 18L sample regression (New: ₹1,56,000, Old: ₹2,65,200)")
+    print("✓ PASS: 18L sample regression (New: ₹1,50,800, Old: ₹2,65,200)")
 
 def test_corrupt_standard_deduction_capped():
     """A huge/corrupt standard_deduction must not zero New tax at ₹18L."""
@@ -131,6 +131,18 @@ def test_corrupt_standard_deduction_capped():
     assert res["new_regime_tax"] == 150_800, f"Expected capped ₹1,50,800, got {res['new_regime_tax']}"
     print("✓ PASS: Corrupt standard_deduction capped at ₹75,000")
 
+def test_1275l_salary_zero_tax():
+    """₹12.75L salary - ₹75k std ded = ₹12L taxable -> 87A se ₹0."""
+    assert calculate_new_regime_tax(1_275_000, 75_000) == 0
+    print("✓ PASS: 12.75L salary zero tax")
+
+def test_surcharge_marginal_relief():
+    """Taxable ₹50,00,001 par surcharge cliff nahi: tax threshold tax + ₹1 (+cess) ke aas-paas."""
+    at = calculate_new_regime_tax(5_075_000, 75_000)   # taxable exactly 50L
+    above = calculate_new_regime_tax(5_075_001, 75_000)  # taxable 50L + 1
+    assert above - at <= 10, f"Marginal relief missing: {at} -> {above}"
+    print(f"✓ PASS: Surcharge marginal relief ({at} -> {above})")
+
 if __name__ == '__main__':
     test_12l_zero_tax_rebate()
     test_old_regime_500k_rebate()
@@ -141,7 +153,9 @@ if __name__ == '__main__':
     test_winner_logic_strictness()
     test_18l_sample_not_both_zero()
     test_corrupt_standard_deduction_capped()
+    test_1275l_salary_zero_tax()
+    test_surcharge_marginal_relief()
     print("\n" + "="*50)
-    print("ALL 9 INSTITUTIONAL TAX CALCULATION TESTS PASSED (100% ACCURACY)")
+    print("ALL 11 INSTITUTIONAL TAX CALCULATION TESTS PASSED (100% ACCURACY)")
     print("="*50)
 

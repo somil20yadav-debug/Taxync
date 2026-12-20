@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { BarChart3, PieChart as PieIcon, LineChart as LineIcon, Lightbulb } from 'lucide-react';
 import { TaxResult, TaxFormData } from '../../api';
 import { animateTaxCurve } from './gsapMotion';
+import { calculateNewRegimeTax, calculateOldRegimeTax, calculateTaxLocally } from '../../utils/taxCalculations';
 
 interface TaxAnalyticsProps {
   taxResult: TaxResult | null;
@@ -32,29 +33,81 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
   if (!taxResult) return null;
 
   const divisor = timeframe === 'monthly' ? 12 : 1;
-  const oldTax = Math.round(taxResult.old_regime_tax / divisor);
-  const newTax = Math.round(taxResult.new_regime_tax / divisor);
-  const maxTax = Math.max(oldTax, newTax, 1);
+  // Winner/savings hamesha annual numbers se — monthly rounding tie ko
+  // jeet mein nahi badal sakti
+  const annualOldTax = taxResult.old_regime_tax;
+  const annualNewTax = taxResult.new_regime_tax;
+  const oldTax = Math.round(annualOldTax / divisor);
+  const newTax = Math.round(annualNewTax / divisor);
+  const maxTax = Math.max(annualOldTax, annualNewTax, 1);
 
-  // The LOWER tax must win!
-  const isOldWinner = oldTax < newTax;
-  const isNewWinner = newTax < oldTax;
-  const savings = Math.abs(oldTax - newTax);
+  const isTie = annualOldTax === annualNewTax;
+  const isOldWinner = annualOldTax < annualNewTax;
+  const isNewWinner = annualNewTax < annualOldTax;
+  const savings = Math.round(Math.abs(annualOldTax - annualNewTax) / divisor);
 
-  const oldHeightPct = Math.max(12, Math.round((oldTax / maxTax) * 100));
-  const newHeightPct = Math.max(12, Math.round((newTax / maxTax) * 100));
+  // Zero tax par sirf patli si nishani (2%), 12% ki jhoothi unchai nahi
+  const barPct = (tax: number) => Math.max(2, Math.round((tax / maxTax) * 100));
+  const oldHeightPct = barPct(annualOldTax);
+  const newHeightPct = barPct(annualNewTax);
 
-  // Donut slices
-  const totalDeductions = (
-    (formData.section80C || 0) +
-    (formData.section80D || 0) +
-    (formData.hra || 0) +
-    (formData.homeLoanInterest || 0) +
-    50000 // standard deduction
-  ) / divisor;
+  // Asli capped deductions (engine se) — donut % annual/monthly ek jaisa
+  const usedDeductions = calculateTaxLocally(formData).used_deductions;
+  const totalDeductions = usedDeductions / divisor;
+  const deductionShare = Math.min(1, usedDeductions / (formData.income || 1));
 
-  const taxableIncome = Math.max(0, (formData.income / divisor) - totalDeductions);
-  const taxPayable = isNewWinner ? newTax : oldTax;
+  // Net taxable base jeetne wale regime ka; tie par dono
+  const newBase = Math.max(0, formData.income - 75000);
+  const oldBase = Math.max(0, formData.income - usedDeductions);
+  const taxableBaseLabel = isTie
+    ? `₹${Math.round(newBase / divisor).toLocaleString('en-IN')} (New) · ₹${Math.round(oldBase / divisor).toLocaleString('en-IN')} (Old)`
+    : `₹${Math.round((isNewWinner ? newBase : oldBase) / divisor).toLocaleString('en-IN')}`;
+  const taxPayable = Math.round(Math.min(annualOldTax, annualNewTax) / divisor);
+
+  // Break-even: is income par Old tax = New tax ke liye kul deductions
+  // kitne chahiye — binary search, koi hardcoded 3.75L/4.25L nahi
+  const breakEvenDeductions = (() => {
+    if (calculateOldRegimeTax(formData.income, 0) <= annualNewTax) return 0;
+    let lo = 0;
+    let hi = formData.income;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (calculateOldRegimeTax(formData.income, mid) <= annualNewTax) hi = mid;
+      else lo = mid;
+    }
+    return Math.ceil(hi);
+  })();
+  const extraDeductionsNeeded = Math.max(0, breakEvenDeductions - usedDeductions);
+  const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+  const breakEvenText = isTie
+    ? `Break-Even: both regimes equal at ~${inr(breakEvenDeductions)} total deductions — you are right there`
+    : isOldWinner
+      ? `Break-Even Point: ~${inr(breakEvenDeductions)} total deductions balances both regimes — you are already ${inr(usedDeductions - breakEvenDeductions)} past it`
+      : `Break-Even Point: ~${inr(breakEvenDeductions)} total deductions balances both regimes — ${inr(extraDeductionsNeeded)} more than your current ${inr(usedDeductions)}`;
+
+  // Tax curve asli engine se: ₹4L–₹32L, Old mein tumhare deductions fixed
+  const CURVE_MIN = 400000;
+  const CURVE_MAX = 3200000;
+  const curvePoints = Array.from({ length: 57 }, (_, i) => CURVE_MIN + i * 50000);
+  const curveMaxTax = Math.max(
+    calculateNewRegimeTax(CURVE_MAX),
+    calculateOldRegimeTax(CURVE_MAX, usedDeductions),
+    1,
+  );
+  const curvePath = (taxAt: (income: number) => number) => curvePoints
+    .map((inc, i) => {
+      const x = ((inc - CURVE_MIN) / (CURVE_MAX - CURVE_MIN)) * 500;
+      const y = 150 - (taxAt(inc) / curveMaxTax) * 140;
+      return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join(' ');
+  const oldCurveD = curvePath((inc) => calculateOldRegimeTax(inc, usedDeductions));
+  const newCurveD = curvePath((inc) => calculateNewRegimeTax(inc));
+  // ₹12.75L salary = ₹12L taxable + ₹75k standard deduction (87A zero-tax kinara)
+  const zeroTaxX = ((1275000 - CURVE_MIN) / (CURVE_MAX - CURVE_MIN)) * 500;
+  const clampedIncome = Math.min(CURVE_MAX, Math.max(CURVE_MIN, formData.income || 1200000));
+  const scrubberPct = ((clampedIncome - CURVE_MIN) / (CURVE_MAX - CURVE_MIN)) * 100;
+  const scrubberNewTaxY = 150 - (calculateNewRegimeTax(clampedIncome) / curveMaxTax) * 140;
 
   return (
     <div className="bg-white dark:bg-[#173A2B] rounded-2xl p-4 sm:p-6 border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300">
@@ -128,7 +181,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
           {/* Break-even indicator */}
           <div className="text-center mb-2">
             <span className="inline-block max-w-full text-center leading-snug text-[11px] font-medium text-slate-500 dark:text-[#B9CFC0] bg-[#FAF8F5] dark:bg-[#06120C] px-3 py-1.5 rounded-2xl sm:rounded-full border border-[#E7E2D7] dark:border-[#2F5D46]">
-              Break-Even Point: Total deductions of ~₹3.75 Lakhs balances both regimes
+              {breakEvenText}
             </span>
           </div>
 
@@ -159,6 +212,9 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Old Regime</span>
                 {isOldWinner && (
                   <span className="text-[10px] font-black text-[#1E4D3B] dark:text-[#F5A524] uppercase">WINNER</span>
+                )}
+                {isTie && (
+                  <span className="text-[10px] font-black text-slate-500 dark:text-[#B9CFC0] uppercase">TIE</span>
                 )}
               </div>
             </div>
@@ -200,6 +256,9 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 {isNewWinner && (
                   <span className="text-[10px] font-black text-[#1E4D3B] dark:text-[#F5A524] uppercase">WINNER</span>
                 )}
+                {isTie && (
+                  <span className="text-[10px] font-black text-slate-500 dark:text-[#B9CFC0] uppercase">TIE</span>
+                )}
               </div>
             </div>
           </div>
@@ -235,7 +294,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeWidth="12"
                 strokeDasharray="238.7"
                 initial={{ strokeDashoffset: 238.7 }}
-                animate={{ strokeDashoffset: 238.7 * (1 - Math.min(1, totalDeductions / (formData.income || 1))) }}
+                animate={{ strokeDashoffset: 238.7 * (1 - deductionShare) }}
                 transition={{ duration: 1.5, delay: 0.15, ease: [0.22,1,0.36,1] }}
                 fill="transparent"
                 strokeLinecap="round"
@@ -257,8 +316,8 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
             </div>
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-[#1E4D3B]" />
-              <span className="text-slate-600 dark:text-[#B9CFC0]">Net Taxable Base:</span>
-              <span className="font-bold font-mono text-slate-900 dark:text-white">₹{Math.round(taxableIncome).toLocaleString('en-IN')}</span>
+              <span className="text-slate-600 dark:text-[#B9CFC0]">Net Taxable Base{isTie ? '' : isNewWinner ? ' (New)' : ' (Old)'}:</span>
+              <span className="font-bold font-mono text-slate-900 dark:text-white">{taxableBaseLabel}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-[#E07856]" />
@@ -274,7 +333,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
         <div className="py-2 text-xs space-y-4">
           {/* Caption upar poora dikhe — carousel clipping se bahar rakha */}
           <p className="pt-1 text-[11px] font-semibold text-slate-500 dark:text-[#B9CFC0]">
-            Interactive Cross-Over Curve <span className="font-normal text-slate-400">(₹4L – ₹32L)</span>
+            Tax at every salary, real engine <span className="font-normal text-slate-400">(₹4L – ₹32L, your deductions held fixed for Old)</span>
           </p>
           <div className="flex items-center justify-between gap-2 whitespace-nowrap text-[11px]">
             <div className="flex items-center gap-3">
@@ -306,10 +365,10 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               <line x1="0" y1="80" x2="500" y2="80" stroke="currentColor" strokeDasharray="3 3" className="text-slate-200 dark:text-[#2F5D46]" />
               <line x1="0" y1="120" x2="500" y2="120" stroke="currentColor" strokeDasharray="3 3" className="text-slate-200 dark:text-[#2F5D46]" />
 
-              {/* Old Regime Curve (Violet) */}
+              {/* Old Regime Curve — engine se, tumhare deductions par */}
               <path
                 data-gsap-curve
-                id="oldCurvePath" d="M 0 150 Q 150 142, 230 105 T 500 10"
+                id="oldCurvePath" d={oldCurveD}
                 fill="none"
                 stroke="currentColor"
                 className="text-[#1E4D3B] dark:text-[#7FC8A4]"
@@ -317,10 +376,10 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeLinecap="round"
               />
 
-              {/* New Regime Curve (Mint - flat up to 12L due to 87A rebate, then climbs gentler) */}
+              {/* New Regime Curve — ₹12.75L salary tak flat zero (87A + ₹75k std) */}
               <path
                 data-gsap-curve
-                id="newCurvePath" d="M 0 150 L 187 150 Q 250 136, 340 88 T 500 30"
+                id="newCurvePath" d={newCurveD}
                 fill="none"
                 stroke="currentColor"
                 className="text-[#D97706] dark:text-[#F5A524]"
@@ -328,37 +387,25 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
                 strokeLinecap="round"
               />
 
-              {/* ₹12L Zero-Tax Horizon Marker */}
-              <line x1="187" y1="10" x2="187" y2="150" stroke="#F5A524" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
+              {/* ₹12.75L salary zero-tax kinara (axis par sahi jagah) */}
+              <line x1={zeroTaxX} y1="10" x2={zeroTaxX} y2="150" stroke="#F5A524" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
 
               {/* Current Income Scrubber Indicator */}
-              {(() => {
-                const clampedInc = Math.min(3200000, Math.max(400000, formData.income || 1200000));
-                const scrubberX = Math.round(((clampedInc - 400000) / (3200000 - 400000)) * 500);
-                return (
-                  <g>
-                    <line x1={scrubberX} y1="0" x2={scrubberX} y2="155" stroke="#FFFFFF" strokeWidth="2" className="drop-shadow-md" />
-                  </g>
-                );
-              })()}
+              <line x1={(scrubberPct / 100) * 500} y1="0" x2={(scrubberPct / 100) * 500} y2="155" stroke="#FFFFFF" strokeWidth="2" className="drop-shadow-md" />
             </svg>
 
             {/* Gol bindu HTML se — SVG stretch se ande nahi bante */}
             <div className="pointer-events-none absolute inset-4">
               <span data-gsap-dot className="absolute aspect-square h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#D97706] opacity-0 shadow" style={{ left: '0%', top: '93.75%' }} />
-              {(() => {
-                const clampedInc = Math.min(3200000, Math.max(400000, formData.income || 1200000));
-                const scrubberPct = ((clampedInc - 400000) / (3200000 - 400000)) * 100;
-                return <span className="absolute aspect-square h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#D97706] shadow" style={{ left: `${scrubberPct}%`, top: '92.5%' }} />;
-              })()}
+              <span className="absolute aspect-square h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#D97706] shadow" style={{ left: `${scrubberPct}%`, top: `${(scrubberNewTaxY / 160) * 100}%` }} />
             </div>
 
             {/* Income Labels Along Bottom */}
-            <div className="absolute bottom-1 left-4 right-4 flex justify-between text-[9px] font-mono text-slate-400 pointer-events-none">
-              <span>₹4 Lakhs</span>
-              <span className="text-[#1E4D3B] dark:text-[#F5A524] font-bold">₹12 Lakhs (87A Zero-Tax)</span>
-              <span>₹20 Lakhs</span>
-              <span>₹32 Lakhs</span>
+            <div className="absolute bottom-1 left-4 right-4 h-3 text-[9px] font-mono text-slate-400 pointer-events-none">
+              <span className="absolute left-0">₹4L</span>
+              <span className="absolute -translate-x-1/2 whitespace-nowrap text-[#1E4D3B] dark:text-[#F5A524] font-bold" style={{ left: `${(zeroTaxX / 500) * 100}%` }}>₹12.75L (87A Zero-Tax)</span>
+              <span className="absolute -translate-x-1/2" style={{ left: `${((2000000 - CURVE_MIN) / (CURVE_MAX - CURVE_MIN)) * 100}%` }}>₹20L</span>
+              <span className="absolute right-0">₹32L</span>
             </div>
 
             {/* Dynamic Floating Callout */}
@@ -366,8 +413,8 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               <span className="text-slate-500 dark:text-[#B9CFC0] block text-[9px] uppercase font-bold">Current CTC Position</span>
               <div className="font-mono font-bold text-slate-900 dark:text-white">
                 ₹{formData.income.toLocaleString('en-IN')}
-                <span className={`ml-1.5 text-[10px] ${isNewWinner ? 'text-[#1E4D3B] dark:text-[#F5A524]' : 'text-[#1E4D3B]'}`}>
-                  ({isNewWinner ? 'New Regime Wins' : 'Old Regime Wins'})
+                <span className="ml-1.5 text-[10px] text-[#1E4D3B] dark:text-[#F5A524]">
+                  ({isTie ? 'Both regimes equal' : isNewWinner ? 'New Regime Wins' : 'Old Regime Wins'})
                 </span>
               </div>
             </div>
@@ -376,7 +423,11 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#06120C] border border-[#E7E2D7] dark:border-[#2F5D46] flex items-center justify-between text-[11px]">
             <span className="text-slate-600 dark:text-[#B9CFC0] flex items-center gap-1.5 flex-wrap">
               <Lightbulb className="h-3.5 w-3.5 text-[#1E4D3B] shrink-0" />
-              <span><strong>Key Takeaway:</strong> Under the Finance Act 2025, New Regime stays at <strong>₹0 tax</strong> all the way up to ₹12 Lakhs. Old regime only matches if deductions exceed ₹4.25 Lakhs.</span>
+              <span><strong>Key Takeaway:</strong> New Regime stays at <strong>₹0 tax</strong> up to ₹12.75L salary (₹12L taxable + ₹75k standard deduction). {isTie
+                  ? <>At your {inr(formData.income)} CTC both regimes cost exactly the same.</>
+                  : isOldWinner
+                    ? <>At your {inr(formData.income)} CTC, Old already wins — break-even was ~{inr(breakEvenDeductions)} total deductions.</>
+                    : <>At your {inr(formData.income)} CTC, Old matches New only at ~{inr(breakEvenDeductions)} total deductions — {inr(extraDeductionsNeeded)} more than you claim now.</>}</span>
             </span>
           </div>
         </div>

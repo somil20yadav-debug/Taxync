@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { rememberSupabaseSession, supabase } from '../../lib/supabase';
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -10,29 +11,58 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const checkAuth = () => {
-      const loginStatus = localStorage.getItem('isLoggedIn');
-      setIsAuthenticated(loginStatus === 'true');
-    };
+    let alive = true;
+    const localLogin = () => localStorage.getItem('isLoggedIn') === 'true';
 
-    checkAuth();
-    
-    // Listen for storage changes
-    window.addEventListener('storage', checkAuth);
-    return () => window.removeEventListener('storage', checkAuth);
+    // Demo/email login: flag pehle se hai, turant andar.
+    if (localLogin()) setIsAuthenticated(true);
+
+    const onStorage = () => { if (alive) setIsAuthenticated(localLogin()); };
+    window.addEventListener('storage', onStorage);
+
+    if (!supabase) {
+      if (!localLogin()) setIsAuthenticated(false);
+      return () => { alive = false; window.removeEventListener('storage', onStorage); };
+    }
+
+    // Google se wapas aane par session URL se banta hai — usmein pal lagta hai.
+    // Pehle yahan turant /login bhej dete the, isliye login ho kar bhi
+    // login page hi dikhta tha. Ab session ka faisla aane tak ruko.
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!alive) return;
+      if (rememberSupabaseSession(session)) setIsAuthenticated(true);
+      else if (event === 'SIGNED_OUT' && !localLogin()) setIsAuthenticated(false);
+    });
+
+    supabase.auth.getSession()
+      .then(({ data }) => {
+        if (!alive) return;
+        if (rememberSupabaseSession(data.session) || localLogin()) {
+          setIsAuthenticated(true);
+        } else {
+          setIsAuthenticated(false);
+        }
+      })
+      .catch(() => { if (alive) setIsAuthenticated(localLogin()); });
+
+    return () => {
+      alive = false;
+      sub.subscription.unsubscribe();
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   if (isAuthenticated === null) {
-    // Loading state
+    // Session check ho raha hai — Google login ke baad yahi pal buffer dikhta hai
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-emerald-50 to-emerald-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F5F2EB] dark:bg-[#06120C] flex items-center justify-center">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="text-center"
         >
-          <div className="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600 dark:text-gray-400">Loading...</p>
+          <div className="w-8 h-8 border-4 border-[#1E4D3B] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-500 dark:text-[#B9CFC0]">Signing you in…</p>
         </motion.div>
       </div>
     );

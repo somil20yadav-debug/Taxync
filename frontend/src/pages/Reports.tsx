@@ -14,7 +14,8 @@ import {
   Copy,
   X
 } from 'lucide-react';
-import { exportPDF, exportExcel, createShareableLink, CalculationData } from '../api';
+import { exportPDF, exportExcel, createShareableLink, CalculationData, TaxFormData } from '../api';
+import { calculateTaxLocally, sanitizeTaxFormData } from '../utils/taxCalculations';
 
 export function Reports() {
   const reduce = useReducedMotion();
@@ -29,32 +30,34 @@ export function Reports() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem('lastTaxCalculation');
-      if (stored) {
-        setCalculationData(JSON.parse(stored));
-      } else {
-        // Fallback to saved form or defaults so export never fails
-        const savedForm = localStorage.getItem('taxync_saved_form');
-        const parsedForm = savedForm ? JSON.parse(savedForm) : {
-          income: 1200000,
-          standardDeduction: 50000,
-          section80C: 150000,
-          hra: 100000,
-          section80D: 25000,
-          homeLoanInterest: 0,
-          educationLoan: 0,
-          donations: 0,
-        };
-        setCalculationData({
-          formData: parsedForm,
-          result: {
-            old_regime_tax: 163800,
-            new_regime_tax: 0,
-            savings: 163800,
-            winner: 'New Regime'
-          },
-          timestamp: new Date().toISOString()
-        });
-      }
+      const storedData = stored ? JSON.parse(stored) : null;
+      const savedForm = localStorage.getItem('taxync_saved_form');
+      const rawForm = storedData?.formData ?? (savedForm ? JSON.parse(savedForm) : {
+        income: 1200000,
+        standardDeduction: 75000,
+        section80C: 150000,
+        hra: 100000,
+        section80D: 25000,
+        homeLoanInterest: 0,
+        educationLoan: 0,
+        donations: 0,
+        section80U: 'none',
+        royaltyIncome: 0,
+        politicalDonation: 0,
+        evLoanInterest: 0,
+      });
+      // Hamesha asli engine se hisaab — purana/fabricated stored result
+      // report, HR memo ya export mein kabhi na jaye. New Regime standard
+      // deduction FY 2025-26 mein ₹75,000 fixed hai.
+      const formData: TaxFormData = {
+        ...sanitizeTaxFormData(rawForm),
+        standardDeduction: 75000,
+      };
+      setCalculationData({
+        formData,
+        result: calculateTaxLocally(formData),
+        timestamp: storedData?.timestamp ?? new Date().toISOString(),
+      });
     } catch (e) {
       console.error('Failed to load calculation:', e);
     }
@@ -101,8 +104,26 @@ export function Reports() {
 
   const formData = calculationData?.formData;
   const result = calculationData?.result;
+  const isTie = result ? result.new_regime_tax === result.old_regime_tax : false;
   const isNewWinner = result ? result.new_regime_tax < result.old_regime_tax : true;
-  const winnerName = isNewWinner ? 'New Regime (Section 115BAC)' : 'Old Tax Regime';
+  const winnerName = isTie
+    ? 'Either regime (tax payable is equal under both)'
+    : isNewWinner ? 'New Regime (Section 115BAC)' : 'Old Tax Regime';
+  // Audit/HR mein raw input nahi, engine ke capped/allowed claims
+  const breakdown = result?.deductions_breakdown ?? {};
+  const inr = (n: number | undefined) => `₹${Math.round(n || 0).toLocaleString('en-IN')}`;
+  const oldTotalDeductions = result?.used_deductions ?? 0;
+  const newTotalDeductions = 75000;
+  const auditRows: Array<{ label: string; oldClaim: number; newClaim: number | null }> = [
+    { label: 'Standard deduction u/s 16(ia)', oldClaim: breakdown.standard_deduction ?? 50000, newClaim: 75000 },
+    { label: 'Section 80C (PPF, ELSS, EPF)', oldClaim: breakdown.section80C ?? 0, newClaim: null },
+    { label: 'Section 80D (Health Insurance)', oldClaim: breakdown.section80D ?? 0, newClaim: null },
+    { label: 'HRA exemption u/s 10(13A)', oldClaim: breakdown.hra ?? 0, newClaim: null },
+    { label: 'Home-loan interest u/s 24(b)', oldClaim: breakdown.home_loan_interest ?? 0, newClaim: null },
+    { label: 'Education-loan interest u/s 80E', oldClaim: breakdown.edu_loan_interest ?? 0, newClaim: null },
+    { label: 'Donations', oldClaim: breakdown.donations ?? 0, newClaim: null },
+    { label: 'Other deductions (80U / royalty / political / EV loan)', oldClaim: breakdown.advanced_deductions ?? 0, newClaim: null },
+  ];
 
   const savedProfile = (() => {
     try {
@@ -114,6 +135,25 @@ export function Reports() {
   const taxpayerName = savedProfile?.name || '[Your Name]';
   const taxpayerId = savedProfile?.pan ? `PAN: ${savedProfile.pan}` : '[Employee ID]';
 
+  // Sirf chune hue regime ke claims declare karo, sahi section ke saath:
+  // 80C/80D/80E Chapter VI-A hain; standard deduction 16(ia), HRA 10(13A),
+  // home-loan interest 24(b) — ye VI-A nahi hain.
+  const oldRegimeClaims = [
+    `   - Standard deduction u/s 16(ia): ${inr(breakdown.standard_deduction)}`,
+    breakdown.section80C ? `   - Section 80C (Chapter VI-A): ${inr(breakdown.section80C)}` : '',
+    breakdown.section80D ? `   - Section 80D (Chapter VI-A): ${inr(breakdown.section80D)}` : '',
+    breakdown.hra ? `   - HRA exemption u/s 10(13A): ${inr(breakdown.hra)}` : '',
+    breakdown.home_loan_interest ? `   - Home-loan interest u/s 24(b): ${inr(breakdown.home_loan_interest)}` : '',
+    breakdown.edu_loan_interest ? `   - Education-loan interest u/s 80E (Chapter VI-A): ${inr(breakdown.edu_loan_interest)}` : '',
+    breakdown.donations ? `   - Donations: ${inr(breakdown.donations)}` : '',
+    breakdown.advanced_deductions ? `   - Other eligible deductions: ${inr(breakdown.advanced_deductions)}` : '',
+  ].filter(Boolean).join('\n');
+  const declarationClaims = isTie
+    ? '3. Tax payable is the same under both regimes, so I have no regime preference on tax amount and I am not declaring any Old-Regime deductions in this memo.'
+    : isNewWinner
+      ? `3. Deductions claimed under the New Regime:\n   - Standard deduction u/s 16(ia): ₹75,000\n   No Chapter VI-A (80C/80D), HRA u/s 10(13A) or home-loan interest u/s 24(b) claims are being declared, as they are not available under the New Regime.`
+      : `3. Deductions/exemptions declared under the Old Regime:\n${oldRegimeClaims}`;
+
   const hrDeclarationText = `Subject: Tax Regime & Investment Declaration for FY 2025-26 - ${taxpayerName}
 
 Dear Payroll & HR Team,
@@ -122,14 +162,9 @@ Please find my tax regime declaration and projected deduction schedule for Finan
 
 1. Preferred Tax Regime: ${winnerName}
 2. Annual Gross Salary: ₹${(formData?.income || 0).toLocaleString('en-IN')}
-3. Eligible Chapter VI-A Deductions Declared:
-   - Standard Deduction: ₹${isNewWinner ? '75,000' : '50,000'}
-   - Section 80C (PPF / ELSS / Life Insurance): ₹${(formData?.section80C || 0).toLocaleString('en-IN')}
-   - Section 80D (Health Insurance): ₹${(formData?.section80D || 0).toLocaleString('en-IN')}
-   - House Rent Allowance (HRA) Exemption: ₹${(formData?.hra || 0).toLocaleString('en-IN')}
-   - Section 24(b) Home Loan Interest: ₹${(formData?.homeLoanInterest || 0).toLocaleString('en-IN')}
+${declarationClaims}
 
-Total Estimated Tax Payable for the year: ₹${((isNewWinner ? result?.new_regime_tax : result?.old_regime_tax) || 0).toLocaleString('en-IN')}.
+Total Estimated Tax Payable for the year: ₹${((isNewWinner || isTie ? result?.new_regime_tax : result?.old_regime_tax) || 0).toLocaleString('en-IN')}.
 
 Please adjust monthly TDS deductions accordingly.
 
@@ -318,7 +353,7 @@ ${taxpayerId}`;
                 <p className="text-xs text-slate-500 dark:text-[#B9CFC0]">Values as per latest calculation session</p>
               </div>
               <div className="text-xs font-bold px-3 py-1 rounded-full bg-[#FAF8F5] dark:bg-[#06120C] text-slate-700 dark:text-slate-300 font-mono border border-[#E7E2D7] dark:border-[#2F5D46]">
-                CTC: <AnimatedCounter value={formData?.income || 0} durationMs={900} />
+                Gross income: <AnimatedCounter value={formData?.income || 0} durationMs={900} />
               </div>
             </div>
 
@@ -332,25 +367,24 @@ ${taxpayerId}`;
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
-                  <tr>
-                    <td className="py-3 px-3 sm:px-5 font-medium">Standard Deduction</td>
-                    <td className="py-3 px-3 sm:px-5 text-right font-mono">₹50,000</td>
-                    <td className="py-3 px-3 sm:px-5 text-right font-mono text-[#1E4D3B] dark:text-[#F5A524] font-bold">₹75,000</td>
+                  {auditRows.map((row) => (
+                    <tr key={row.label}>
+                      <td className="py-3 px-3 sm:px-5 font-medium">{row.label}</td>
+                      <td className="py-3 px-3 sm:px-5 text-right font-mono">{inr(row.oldClaim)}</td>
+                      <td className={`py-3 px-3 sm:px-5 text-right font-mono ${row.newClaim !== null ? 'text-[#1E4D3B] dark:text-[#F5A524] font-bold' : 'text-slate-400'}`}>
+                        {row.newClaim !== null ? inr(row.newClaim) : '₹0 (Not applicable)'}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr className="font-bold">
+                    <td className="py-3 px-3 sm:px-5 text-slate-900 dark:text-white">Total deductions claimed</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono">{inr(oldTotalDeductions)}</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono">{inr(newTotalDeductions)}</td>
                   </tr>
-                  <tr>
-                    <td className="py-3 px-3 sm:px-5 font-medium">Section 80C (PPF, ELSS, EPF)</td>
-                    <td className="py-3 px-3 sm:px-5 text-right font-mono">₹{(formData?.section80C || 0).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-3 sm:px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 px-3 sm:px-5 font-medium">Section 80D (Health Insurance)</td>
-                    <td className="py-3 px-3 sm:px-5 text-right font-mono">₹{(formData?.section80D || 0).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-3 sm:px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 px-3 sm:px-5 font-medium">House Rent Allowance (HRA)</td>
-                    <td className="py-3 px-3 sm:px-5 text-right font-mono">₹{(formData?.hra || 0).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-3 sm:px-5 text-right font-mono text-slate-400">₹0 (Disallowed)</td>
+                  <tr className="font-bold">
+                    <td className="py-3 px-3 sm:px-5 text-slate-900 dark:text-white">Taxable income</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono">{inr(Math.max(0, (formData?.income || 0) - oldTotalDeductions))}</td>
+                    <td className="py-3 px-3 sm:px-5 text-right font-mono">{inr(Math.max(0, (formData?.income || 0) - newTotalDeductions))}</td>
                   </tr>
                   <tr className="bg-[#FAF8F5]/80 dark:bg-[#06120C]/40 font-bold">
                     <td className="py-3.5 px-3 sm:px-5 text-slate-900 dark:text-white">Total Tax Payable</td>
@@ -359,6 +393,13 @@ ${taxpayerId}`;
                     </td>
                     <td className="py-3.5 px-3 sm:px-5 text-right font-mono text-[#1E4D3B] dark:text-[#F5A524]">
                       <AnimatedCounter value={result?.new_regime_tax || 0} durationMs={900} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-3 sm:px-5 font-medium" colSpan={3}>
+                      {isTie
+                        ? 'Verdict: tax payable is equal under both regimes.'
+                        : `Verdict: ${isNewWinner ? 'New' : 'Old'} Regime saves ${inr(result?.savings)}.`}
                     </td>
                   </tr>
                 </tbody>

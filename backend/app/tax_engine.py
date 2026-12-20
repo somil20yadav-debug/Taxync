@@ -1,186 +1,193 @@
 from typing import Dict, Any, List
 from app.models import TaxCalculationRequest
 
+# Mirror of frontend/src/utils/taxCalculations.ts — dono ka hisaab ek jaisa.
+# FY 2025-26 slabs, 87A rebate/marginal relief, surcharge marginal relief,
+# 4% cess, Section 288B rounding (nearest Rs 10).
+
+MAX_STANDARD_DEDUCTION = 75000.0
+
+
+def _round10(n: float) -> float:
+    return float(round(n / 10.0) * 10)
+
+
+def _slab_tax(taxable: float, slabs) -> float:
+    tax = 0.0
+    rem = taxable
+    for threshold, rate in slabs:
+        if rem > threshold:
+            tax += (rem - threshold) * rate
+            rem = threshold
+    return tax
+
+
+def _surcharge_rate(taxable: float, is_new: bool) -> float:
+    if taxable <= 5000000.0:
+        return 0.0
+    if taxable <= 10000000.0:
+        return 0.10
+    if taxable <= 20000000.0:
+        return 0.15
+    if taxable <= 50000000.0:
+        return 0.25
+    return 0.25 if is_new else 0.37  # >Rs 5cr: New capped 25%, Old 37%
+
+
+def _with_surcharge_and_cess(taxable: float, base_tax: float, is_new: bool, base_at) -> float:
+    """Base + surcharge + cess, surcharge marginal relief ke saath."""
+    rate = _surcharge_rate(taxable, is_new)
+    total = base_tax * (1 + rate)
+    if rate > 0:
+        threshold = (50000000.0 if taxable > 50000000.0 else
+                     20000000.0 if taxable > 20000000.0 else
+                     10000000.0 if taxable > 10000000.0 else 5000000.0)
+        cap = base_at(threshold) * (1 + _surcharge_rate(threshold, is_new)) + (taxable - threshold)
+        total = min(total, cap)
+    return _round10(total * 1.04)
+
+
+def _old_base_tax(taxable: float) -> float:
+    return _slab_tax(taxable, [(1000000.0, 0.30), (500000.0, 0.20), (250000.0, 0.05)])
+
+
+def _new_base_tax(taxable: float) -> float:
+    base = _slab_tax(taxable, [
+        (2400000.0, 0.30), (2000000.0, 0.25), (1600000.0, 0.20),
+        (1200000.0, 0.15), (800000.0, 0.10), (400000.0, 0.05),
+    ])
+    if taxable > 1200000.0:  # 87A marginal relief (cess uske baad)
+        base = min(base, taxable - 1200000.0)
+    return base
+
+
 def calculate_advanced_deductions(req: TaxCalculationRequest) -> float:
-    """Calculates specific Old Regime deductions with legal caps."""
     sec_80u = 125000.0 if req.section80U == "severe" else (75000.0 if req.section80U == "standard" else 0.0)
-    royalty = min(max(req.royaltyIncome, 0.0), 300000.0)
+    royalty = min(max(req.royaltyIncome, 0.0), 300000.0, max(req.income, 0.0))
     political = min(max(req.politicalDonation, 0.0), max(req.income, 0.0))
     ev_loan = min(max(req.evLoanInterest, 0.0), 150000.0)
     return sec_80u + royalty + political + ev_loan
 
-def compute_surcharge(taxable_income: float, base_tax: float, is_new_regime: bool = True) -> float:
-    """Computes statutory income tax surcharge for HNIs (taxable income > ₹50L)."""
-    if taxable_income <= 5000000.0 or base_tax <= 0:
-        return 0.0
-
-    if taxable_income <= 10000000.0:
-        return base_tax * 0.10
-    elif taxable_income <= 20000000.0:
-        return base_tax * 0.15
-    elif taxable_income <= 50000000.0:
-        return base_tax * 0.25
-    else:
-        # > ₹5 Crore: New Regime capped at 25%, Old Regime 37%
-        rate = 0.25 if is_new_regime else 0.37
-        return base_tax * rate
 
 def calculate_old_regime_tax(income: float, total_deductions: float | dict = 0.0) -> float:
-    """
-    Old Regime Tax calculation:
-    - Standard deduction: ₹50,000 for salaried individuals
-    - Slabs: 0-2.5L: Nil, 2.5-5L: 5%, 5-10L: 20%, >10L: 30%
-    - Section 87A rebate: If taxable income <= ₹5,00,000, tax liability is 0
-    - Surcharge: Applicable for taxable income > ₹50L
-    - Health & Education Cess: 4%
-    """
+    """Old slabs 0-2.5L 0%, 2.5-5L 5%, 5-10L 20%, >10L 30%; 87A rebate taxable <=5L."""
     ded_amount = sum(total_deductions.values()) if isinstance(total_deductions, dict) else float(total_deductions)
     taxable = max(0.0, income - ded_amount)
-
     if taxable <= 500000.0:
         return 0.0
+    return _with_surcharge_and_cess(taxable, _old_base_tax(taxable), False, _old_base_tax)
 
-    slabs = [(1000000.0, 0.30), (500000.0, 0.20), (250000.0, 0.05)]
-    base_tax = 0.0
-    rem = taxable
-    for threshold, rate in slabs:
-        if rem > threshold:
-            base_tax += (rem - threshold) * rate
-            rem = threshold
 
-    surcharge = compute_surcharge(taxable, base_tax, is_new_regime=False)
-    total_tax = base_tax + surcharge
-
-    return float(round(total_tax * 1.04))
-
-def calculate_new_regime_tax(income: float, standard_deduction: float = 75000.0) -> float:
-    """
-    New Regime Tax calculation (Budget FY 2025-26):
-    - Standard deduction: ₹75,000
-    - Slabs: 0-4L: Nil, 4-8L: 5%, 8-12L: 10%, 12-16L: 15%, 16-20L: 20%, 20-24L: 25%, >24L: 30%
-    - Sec 87A rebate: Tax free up to ₹12,00,000 taxable income
-    - Section 87A Marginal Relief: If taxable income slightly exceeds ₹12L, tax cannot exceed (taxable - ₹12L)
-    - Surcharge: Applicable for taxable income > ₹50L
-    - Health & Education Cess: 4%
-    """
+def calculate_new_regime_tax(income: float, standard_deduction: float = MAX_STANDARD_DEDUCTION) -> float:
+    """New slabs har 4L par 5/10/15/20/25/30%; 87A rebate taxable <=12L + marginal relief."""
     taxable = max(0.0, income - standard_deduction)
     if taxable <= 1200000.0:
         return 0.0
+    return _with_surcharge_and_cess(taxable, _new_base_tax(taxable), True, _new_base_tax)
 
-    slabs = [
-        (2400000.0, 0.30),
-        (2000000.0, 0.25),
-        (1600000.0, 0.20),
-        (1200000.0, 0.15),
-        (800000.0, 0.10),
-        (400000.0, 0.05),
-    ]
-    base_tax = 0.0
-    rem = taxable
-    for threshold, rate in slabs:
-        if rem > threshold:
-            base_tax += (rem - threshold) * rate
-            rem = threshold
 
-    # Section 87A Marginal Relief:
-    # Tax on income exceeding rebate limit cannot exceed the excess income itself
-    excess_income = taxable - 1200000.0
-    if base_tax > excess_income:
-        base_tax = excess_income
+def _inr(n: float) -> str:
+    # Indian grouping (15,00,000), frontend jaisa
+    s = str(int(round(n)))
+    if len(s) <= 3:
+        return "₹" + s
+    head, tail = s[:-3], s[-3:]
+    parts = []
+    while len(head) > 2:
+        parts.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        parts.insert(0, head)
+    return "₹" + ",".join(parts + [tail])
 
-    surcharge = compute_surcharge(taxable, base_tax, is_new_regime=True)
-    total_tax = base_tax + surcharge
 
-    return float(round(total_tax * 1.04))
+def generate_suggestions(req: TaxCalculationRequest, total_deductions: float,
+                         old_tax: float, new_tax: float) -> tuple[List[str], List[str]]:
+    """Advice strings. Shield/gap engine ke asal tax difference se, guess nahi."""
+    action_items: List[str] = []
+    wealth_tips: List[str] = []
+    income = max(req.income, 0.0)
+    if income <= 0:
+        return action_items, wealth_tips
+    savings = abs(old_tax - new_tax)
+    best_tax = min(old_tax, new_tax)
 
-def generate_suggestions(req: TaxCalculationRequest, deductions: Dict[str, float], is_new_winner: bool, savings: float) -> tuple[List[str], List[str]]:
-    """Tax advice strings for the result (action items, wealth tips)."""
-    action_items = []
-    wealth_tips = []
-    income = req.income
-    total_ded = sum(deductions.values())
-    slab_rate = 0.312 if income > 1500000 else (0.208 if income > 1000000 else 0.104)
-
-    # 1. Section 87A Zero-Tax Threshold Check
-    if income <= 1200000:
-        action_items.append(f"At ₹{income:,.0f} CTC, you qualify for 100% tax rebate under Section 87A (New Regime). You pay ₹0 tax without needing to lock funds in 3-year ELSS or 15-year PPF.")
-        wealth_tips.append("Take advantage of the ₹12L New Regime zero-tax window by investing freely in high-growth equity mutual funds without lock-in.")
-    elif is_new_winner:
-        # Calculate exactly how much additional deduction is required to beat New Regime
-        deduction_gap = max(0, round(savings / slab_rate))
-        action_items.append(f"New Regime is your clear winner, saving ₹{savings:,.0f}. To make Old Regime break-even, you would need an extra ₹{deduction_gap:,.0f} in eligible deductions (HRA rent or Home Loan Section 24b).")
+    if income - MAX_STANDARD_DEDUCTION <= 1200000.0:
+        action_items.append(f"At {_inr(income)} salary, you qualify for 100% tax rebate under Section 87A (New Regime). You pay ₹0 tax without needing to lock funds in 3-year ELSS or 15-year PPF.")
+        wealth_tips.append("Take advantage of the ₹12.75L New Regime zero-tax window (₹12L taxable + ₹75,000 standard deduction) by investing freely in high-growth equity mutual funds without lock-in.")
+    elif new_tax < old_tax:
+        lo, hi = 0, int(income)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if calculate_old_regime_tax(income, total_deductions + mid) <= new_tax:
+                hi = mid
+            else:
+                lo = mid + 1
+        action_items.append(f"New Regime is your clear winner, saving {_inr(savings)}. To make Old Regime break-even, you would need an extra {_inr(lo)} in eligible deductions (HRA exemption or Home Loan Section 24b).")
+    elif old_tax < new_tax:
+        action_items.append(f"Your eligible deduction claims ({_inr(total_deductions)}) beat the New Regime slabs, securing you an effective {_inr(savings)} tax advantage in Old Regime.")
     else:
-        action_items.append(f"Your extensive deduction claims (₹{total_ded:,.0f}) beat the New Regime slabs, securing you an effective ₹{savings:,.0f} tax advantage in Old Regime.")
+        action_items.append("Both regimes give exactly the same tax. New Regime needs no deduction proofs, so it is the simpler pick.")
 
-    # 2. Corporate NPS 80CCD(2) with exact calculated rupee impact
-    corp_nps_est = round((income * 0.45) * 0.10) # 10% of estimated basic
-    corp_nps_tax_shield = round(corp_nps_est * slab_rate)
-    action_items.append(f"Corporate NPS (Sec 80CCD(2)): Request your HR to restructure ₹{corp_nps_est:,.0f}/yr into Employer NPS to legally shield ₹{corp_nps_tax_shield:,.0f} extra tax under both regimes.")
+    corp_nps = round(income * 0.45 * 0.10)  # basic = 45% CTC assumption, 10% of basic
+    nps_shield = best_tax - min(
+        calculate_old_regime_tax(income, total_deductions + corp_nps),
+        calculate_new_regime_tax(income - corp_nps, MAX_STANDARD_DEDUCTION),
+    )
+    if nps_shield > 0:
+        action_items.append(f"Corporate NPS (Sec 80CCD(2)): Request your HR to restructure {_inr(corp_nps)}/yr into Employer NPS (assuming basic = 45% of CTC) to shield {_inr(nps_shield)} extra tax.")
 
-    # 3. Specific unutilized limits
-    if req.section80C < 150000 and not (income <= 1200000 and is_new_winner):
-        rem_80c = 150000 - req.section80C
-        action_items.append(f"Section 80C Headroom: Depositing ₹{rem_80c:,.0f} before March 31 shields an additional ₹{round(rem_80c * slab_rate):,.0f} in tax under Old Regime.")
+    if req.section80C < 150000 and new_tax > 0:
+        rem_80c = 150000 - max(req.section80C, 0.0)
+        shield = old_tax - calculate_old_regime_tax(income, total_deductions + rem_80c)
+        if shield > 0:
+            action_items.append(f"Section 80C Headroom: Depositing {_inr(rem_80c)} before March 31 shields an additional {_inr(shield)} in tax under Old Regime.")
+    if req.section80D < 25000 and new_tax > 0:
+        action_items.append(f"Section 80D Health: Claim {_inr(25000 - max(req.section80D, 0.0))} unutilized self/family balance (includes up to ₹5,000 for preventive health checkups).")
 
-    if req.section80D < 25000 and not (income <= 1200000 and is_new_winner):
-        rem_80d = 25000 - req.section80D
-        action_items.append(f"Section 80D Health: Claim ₹{rem_80d:,.0f} unutilized balance (includes up to ₹5,000 for preventive health checkups).")
-
-    # 4. Wealth Compounding Strategy
     if savings > 0:
-        wealth_15yr = round((savings / 12) * ((pow(1 + 0.01, 180) - 1) / 0.01) * 1.01)
-        wealth_tips.append(f"Direct your ₹{round(savings / 12):,.0f}/mo tax savings into a Nifty 50 Index SIP. In 15 years @ 12% CAGR, this compounds to ~₹{(wealth_15yr / 100000):,.1f} Lakhs in pure wealth.")
+        monthly_rate = 1.12 ** (1 / 12) - 1  # 12% CAGR ka asal monthly rate
+        wealth_15yr = round((savings / 12) * (((1 + monthly_rate) ** 180 - 1) / monthly_rate) * (1 + monthly_rate))
+        wealth_tips.append(f"Direct your {_inr(savings / 12)}/mo tax savings into a Nifty 50 Index SIP. In 15 years @ 12% CAGR, this compounds to ~₹{wealth_15yr / 100000:.1f} Lakhs in pure wealth.")
 
     return action_items[:4], wealth_tips
 
+
 def process_tax_calculation(req: TaxCalculationRequest) -> Dict[str, Any]:
     """Full Old vs New evaluation. Mirror: frontend calculateTaxLocally()."""
+    income = max(req.income, 0.0)
     adv_ded = calculate_advanced_deductions(req)
-    
-    # Old Regime Standard Deduction is ₹50,000 (New Regime is ₹75,000)
-    old_std_deduction = 50000.0
 
-    # Old Regime deductions breakdown
     old_deductions = {
-        "standard_deduction": old_std_deduction,
+        "standard_deduction": 50000.0,
         "section80C": min(max(req.section80C, 0.0), 150000.0),
         "section80D": min(max(req.section80D, 0.0), 100000.0),
-        "hra": min(max(req.hra, 0.0), max(req.income, 0.0) * 0.5),  # HRA capped at 50% max
+        "hra": min(max(req.hra, 0.0), income * 0.5),
         "home_loan_interest": min(max(req.home_loan_interest, 0.0), 200000.0),
         "edu_loan_interest": max(req.edu_loan_interest, 0.0),
-        "donations": max(req.donations, 0.0),
+        "donations": min(max(req.donations, 0.0), income),
         "advanced_deductions": adv_ded,
     }
-    
+
     total_old_deductions = sum(old_deductions.values())
-    old_tax = calculate_old_regime_tax(req.income, total_old_deductions)
-    # Cap at the statutory limit: an uncapped/corrupt standard_deduction
-    # previously wiped New Regime tax to 0 at any income (18L bug).
-    new_tax = calculate_new_regime_tax(req.income, min(max(req.standard_deduction, 0.0), 75000.0))
+    old_tax = calculate_old_regime_tax(income, total_old_deductions)
+    # Standard deduction kanooni fix hai (New 75k) — request ki purani 50k value ignore
+    new_tax = calculate_new_regime_tax(income, MAX_STANDARD_DEDUCTION)
 
-    # Lower tax wins; savings is the positive difference.
     if new_tax < old_tax:
-        winner = "New Regime"
-        savings = old_tax - new_tax
-        comparison = f"New Regime saves ₹{savings:,.0f} compared to Old Regime."
-        is_new_winner = True
+        winner, savings = "New Regime", old_tax - new_tax
+        comparison = f"New Regime saves {_inr(savings)} compared to the other regime."
     elif old_tax < new_tax:
-        winner = "Old Regime"
-        savings = new_tax - old_tax
-        comparison = f"Old Regime saves ₹{savings:,.0f} compared to New Regime."
-        is_new_winner = False
+        winner, savings = "Old Regime", new_tax - old_tax
+        comparison = f"Old Regime saves {_inr(savings)} compared to the other regime."
     else:
-        winner = "Tie"
-        savings = 0.0
+        winner, savings = "Tie", 0.0
         comparison = "Both regimes result in the exact same tax liability."
-        is_new_winner = False
 
-    # Used deductions vs total eligible (80C 1.5L + 80D 1L + HRA 50% + HomeLoan 2L + Std 50k)
-    max_deduction_target = 150000.0 + 75000.0 + 200000.0 + 50000.0 + min(req.income * 0.4, 250000.0)
-    used_amount = total_old_deductions
-    score = min(100, max(0, round((used_amount / max_deduction_target) * 100)))
+    max_deduction_target = 150000.0 + 100000.0 + 200000.0 + 50000.0 + min(income * 0.4, 250000.0)
+    score = min(100, max(0, round((total_old_deductions / max_deduction_target) * 100))) if income > 0 else 0
 
-    suggestions, wealth_tips = generate_suggestions(req, old_deductions, is_new_winner, savings)
+    suggestions, wealth_tips = generate_suggestions(req, total_old_deductions, old_tax, new_tax)
 
     return {
         "old_regime_tax": round(old_tax),
@@ -190,8 +197,9 @@ def process_tax_calculation(req: TaxCalculationRequest) -> Dict[str, Any]:
         "regime_comparison": comparison,
         "optimization_suggestions": suggestions,
         "optimization_score": score,
-        "used_deductions": round(used_amount),
+        "used_deductions": round(total_old_deductions),
         "target_deductions": round(max_deduction_target),
         "investment_suggestions": wealth_tips,
         "deductions_breakdown": old_deductions,
+        "computed_locally": False,
     }

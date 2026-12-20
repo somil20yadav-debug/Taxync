@@ -87,14 +87,23 @@ def generate_excel_report(form_data: dict, tax_data: dict) -> io.BytesIO:
         cell.font = Font(bold=True, color='FFFFFF')
         cell.fill = PatternFill(start_color='4F46E5', end_color='4F46E5', fill_type='solid')
 
+    # Capped/allowed claims engine ke breakdown se — raw input nahi
+    bd = tax_data.get('deductions_breakdown') or {}
+    income = form_data.get('income', 0)
     rows = [
-        ['Gross Income', form_data.get('income', 0), form_data.get('income', 0)],
-        ['Standard Deduction', form_data.get('standard_deduction', form_data.get('standardDeduction', 50000)), 75000],
-        ['Section 80C', form_data.get('section80C', 0), 0],
-        ['Section 80D', form_data.get('section80D', 0), 0],
-        ['HRA', form_data.get('hra', 0), 0],
+        ['Gross Income', income, income],
+        ['Standard Deduction u/s 16(ia)', 50000, 75000],
+        ['Section 80C', bd.get('section80C', min(form_data.get('section80C', 0), 150000)), 0],
+        ['Section 80D', bd.get('section80D', min(form_data.get('section80D', 0), 100000)), 0],
+        ['HRA u/s 10(13A)', bd.get('hra', min(form_data.get('hra', 0), income * 0.5)), 0],
+        ['Home Loan Interest u/s 24(b)', bd.get('home_loan_interest', min(form_data.get('home_loan_interest', form_data.get('homeLoanInterest', 0)), 200000)), 0],
+        ['Education Loan Interest u/s 80E', bd.get('edu_loan_interest', form_data.get('edu_loan_interest', form_data.get('educationLoan', 0))), 0],
+        ['Donations u/s 80G (eligible)', bd.get('donations', form_data.get('donations', 0)), 0],
+        ['Other Deductions (80U/80QQB/80GGC/80EEB)', bd.get('advanced_deductions', 0), 0],
+        ['Total Deductions', tax_data.get('used_deductions', 0), 75000],
+        ['Taxable Income', max(0, income - tax_data.get('used_deductions', 0)), max(0, income - 75000)],
         ['Final Tax Payable', tax_data.get('old_regime_tax', 0), tax_data.get('new_regime_tax', 0)],
-        ['Net Savings', tax_data.get('savings', 0), 0],
+        ['Net Savings (winner regime)', tax_data.get('savings', 0), tax_data.get('savings', 0)],
     ]
 
     for r_idx, row in enumerate(rows, 4):

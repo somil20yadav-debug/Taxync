@@ -40,7 +40,7 @@ const SAMPLE_PAYSLIP: ScannedData = {
     hra: 240000,
     section80C: 150000,
     section80D: 25000,
-    standardDeduction: 50000,
+    standardDeduction: 75000,
   },
   breakdown: [
     { label: 'Basic Salary', amount: '₹9,00,000' },
@@ -121,7 +121,7 @@ export const PayslipScannerDrawer: React.FC<PayslipScannerDrawerProps> = ({
         hra: Math.round(annualHra),
         section80C: Math.min(150000, Math.max(annualEpf, 100000)),
         section80D: 25000,
-        standardDeduction: 50000,
+        standardDeduction: 75000,
       },
       breakdown: [
         { label: 'Basic Salary' + (isMonthly ? ' (Annualized)' : ''), amount: '₹' + Math.round(annualBasic).toLocaleString('en-IN') },

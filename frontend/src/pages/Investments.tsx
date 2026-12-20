@@ -72,8 +72,10 @@ export function Investments() {
   const swpYears = 25; // fixed projection horizon
 
   // --- SIP Calculations ---
-  // Monthly SIP FV = P * [((1 + i)^n - 1) / i] * (1 + i)
-  const monthlyRate = returnRate / 12 / 100;
+  // Return CAGR hai, isliye effective monthly rate: (1 + CAGR)^(1/12) - 1
+  // (CAGR/12 lene se asal saal-bhar return CAGR se zyada ho jata tha).
+  // Monthly SIP FV = P * [((1 + i)^n - 1) / i] * (1 + i)  (mahine ki shuruaat mein deposit)
+  const monthlyRate = Math.pow(1 + returnRate / 100, 1 / 12) - 1;
   const totalMonths = years * 12;
   
   let totalInvested = 0;
@@ -103,23 +105,53 @@ export function Investments() {
   // Simulate month by month
   let remainingCorpus = initialCorpus;
   let totalWithdrawn = 0;
-  const swpMonthlyRate = swpGrowthRate / 12 / 100;
-  let depletedMonth = -1;
+  // Growth rate bhi CAGR hai — effective monthly rate hi lagega
+  const swpMonthlyRate = Math.pow(1 + swpGrowthRate / 100, 1 / 12) - 1;
+  let depletedMonth = initialCorpus <= 0 ? 0 : -1;
 
-  for (let m = 1; m <= swpYears * 12; m++) {
-    const interest = remainingCorpus * swpMonthlyRate;
-    remainingCorpus = remainingCorpus + interest - monthlyWithdrawal;
-    totalWithdrawn += monthlyWithdrawal;
+  for (let m = 1; m <= swpYears * 12 && depletedMonth === -1; m++) {
+    const available = remainingCorpus * (1 + swpMonthlyRate);
+    // Aakhri mahine mein poora payout nahi, jo corpus bacha hai wahi milega
+    const payout = Math.min(monthlyWithdrawal, available);
+    totalWithdrawn += payout;
+    remainingCorpus = available - payout;
 
-    if (remainingCorpus <= 0 && depletedMonth === -1) {
+    if (remainingCorpus <= 0) {
       depletedMonth = m;
       remainingCorpus = 0;
-      break;
     }
   }
 
-  const isCorpusPerpetual = remainingCorpus > initialCorpus;
-  const swpYearsLasted = depletedMonth > 0 ? (depletedMonth / 12).toFixed(1) : `${swpYears}+`;
+  // Corpus tabhi kabhi khatam nahi hoga jab pehle mahine ki growth hi
+  // payout ko cover kar le — uske baad corpus badhta hi rehta hai.
+  const isCorpusPerpetual = monthlyWithdrawal <= 0 || initialCorpus * swpMonthlyRate >= monthlyWithdrawal;
+  const swpYearsLasted = depletedMonth >= 0 ? (depletedMonth / 12).toFixed(1) : `${swpYears}+`;
+
+  // Milestones sirf chune hue horizon ke andar ke — 5 saal chuna hai to
+  // 15/25 saal ke card nahi dikhenge. Horizon khud list mein na ho to
+  // aakhri card horizon ka hi banta hai.
+  const sipValueAt = (months: number) => Math.round(
+    monthlyRate > 0
+      ? sipAmount * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate)
+      : sipAmount * months,
+  );
+  const milestoneDefs = [
+    { years: 5, badge: 'Early Milestone', title: 'Downpayment & Emergency Fund' },
+    { years: 15, badge: 'Growth Milestone', title: 'Higher Education / Real Estate' },
+    { years: 25, badge: 'Financial Freedom', title: 'Perpetual Retirement Independence' },
+  ];
+  const milestones = milestoneDefs.filter((m) => m.years <= years);
+  if (!milestones.some((m) => m.years === years)) {
+    milestones.push({ years, badge: 'Your Horizon', title: `Projected corpus at ${years} years` });
+  }
+  const milestoneCards = milestones.map((m) => ({
+    period: `${m.years} Years`,
+    badge: m.badge,
+    title: m.title,
+    amount: investmentType === 'sip'
+      ? sipValueAt(m.years * 12)
+      : Math.round(lumpAmount * Math.pow(1 + returnRate / 100, m.years)),
+  }));
 
   return (
     <div className="mx-auto w-full max-w-5xl overflow-x-clip px-4 pb-10 pt-6 sm:px-8 sm:pt-10">
@@ -356,7 +388,7 @@ export function Investments() {
                   {/* Asset Class Presets */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {[
-                      { label: '7% (PPF / FD)', rate: 7, icon: Shield },
+                      { label: '7.1% (PPF)', rate: 7.1, icon: Shield },
                       { label: '12% (Nifty 50)', rate: 12, icon: TrendingUp },
                       { label: '15% (Active Equity)', rate: 15, icon: Rocket },
                     ].map((p) => {
@@ -403,7 +435,7 @@ export function Investments() {
                     <motion.div
                       className="absolute inset-y-0 left-0 w-full origin-left bg-[#2F7A5C]"
                       initial={false}
-                      animate={{ scaleX: Math.min(1, Math.max(0.05, totalInvested / (futureValue || 1))) }}
+                      animate={{ scaleX: Math.min(1, Math.max(0.01, totalInvested / (futureValue || 1))) }}
                       transition={{ duration: reduce ? 0 : 0.8, ease: EASE }}
                       style={{ willChange: 'transform' }}
                       title="Total Invested"
@@ -437,26 +469,7 @@ export function Investments() {
 
           {/* Life Milestones Timeline */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {[
-              {
-                period: '5 Years',
-                badge: 'Early Milestone',
-                title: 'Downpayment & Emergency Fund',
-                amount: Math.round(investmentType === 'sip' ? sipAmount * ((Math.pow(1 + monthlyRate, 60) - 1) / monthlyRate) * (1 + monthlyRate) : lumpAmount * Math.pow(1 + returnRate / 100, 5)),
-              },
-              {
-                period: '15 Years',
-                badge: 'Growth Milestone',
-                title: 'Higher Education / Real Estate',
-                amount: Math.round(investmentType === 'sip' ? sipAmount * ((Math.pow(1 + monthlyRate, 180) - 1) / monthlyRate) * (1 + monthlyRate) : lumpAmount * Math.pow(1 + returnRate / 100, 15)),
-              },
-              {
-                period: '25 Years',
-                badge: 'Financial Freedom',
-                title: 'Perpetual Retirement Independence',
-                amount: Math.round(investmentType === 'sip' ? sipAmount * ((Math.pow(1 + monthlyRate, 300) - 1) / monthlyRate) * (1 + monthlyRate) : lumpAmount * Math.pow(1 + returnRate / 100, 25)),
-              },
-            ].map((m, idx) => (
+            {milestoneCards.map((m, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: reduce ? 0 : 36 }}
@@ -542,7 +555,7 @@ export function Investments() {
               {/* Portfolio Growth Rate Slider */}
               <div className="space-y-1.5">
                 <div className="flex justify-between font-semibold">
-                  <span className="text-slate-700 dark:text-[#B9CFC0]">Conservative Hybrid Growth Rate</span>
+                  <span className="text-slate-700 dark:text-[#B9CFC0]">Conservative Hybrid Growth Rate (CAGR)</span>
                   <span className="font-mono text-slate-900 dark:text-white font-bold">{swpGrowthRate}%</span>
                 </div>
                 <input
@@ -576,9 +589,11 @@ export function Investments() {
                   {isCorpusPerpetual ? 'Never Depletes (Perpetual)' : `Lasts ${swpYearsLasted} Years`}
                 </div>
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                  {isCorpusPerpetual 
-                    ? `Your portfolio earns more in annual interest than your ₹${(monthlyWithdrawal * 12).toLocaleString('en-IN')} annual withdrawal. Your wealth continues growing forever!`
-                    : `At this withdrawal rate, your corpus will support your monthly pension for ${swpYearsLasted} years before reaching zero.`}
+                  {isCorpusPerpetual
+                    ? `Monthly growth on your corpus covers the ₹${monthlyWithdrawal.toLocaleString('en-IN')} payout, so the corpus never depletes — it keeps growing.`
+                    : depletedMonth >= 0
+                      ? `At this withdrawal rate, your corpus supports the monthly payout for ${swpYearsLasted} years before reaching zero (the final payout may be smaller).`
+                      : `Your corpus survives the full ${swpYears}-year projection at this withdrawal rate, though it is slowly shrinking.`}
                 </p>
               </div>
 
