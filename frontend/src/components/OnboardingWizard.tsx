@@ -12,7 +12,6 @@ import {
   Target,
   IndianRupee,
   PiggyBank,
-  Lightbulb
 } from 'lucide-react';
 import { ModeSelector, CalculationMode } from './ModeSelector';
 
@@ -50,14 +49,10 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
     };
   }, [isOpen]);
 
+  // 3 step hi: income, goal, done. Welcome/investments/mode hataye —
+  // lamba tour naya user beech mein chhod deta tha (Somil, 2026-12-20).
+  // Investments/mode ki default value khud lagti hai.
   const steps = [
-    {
-      id: 'welcome',
-      title: 'Welcome to Taxync!',
-      subtitle: 'Your Personal Tax Planning Assistant',
-      icon: Lightbulb,
-      color: 'from-[#1E4D3B] to-[#D97706]'
-    },
     {
       id: 'income',
       title: 'What\'s your annual income?',
@@ -66,24 +61,10 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
       color: 'from-[#1E4D3B] to-[#D97706]'
     },
     {
-      id: 'investments',
-      title: 'Do you have tax-saving investments?',
-      subtitle: 'Like PPF, ELSS, insurance, home loan, etc.',
-      icon: PiggyBank,
-      color: 'from-[#1E4D3B] to-[#D97706]'
-    },
-    {
       id: 'goal',
       title: 'What\'s your main tax goal?',
       subtitle: 'We\'ll customize the experience based on your priority',
       icon: Target,
-      color: 'from-[#1E4D3B] to-[#D97706]'
-    },
-    {
-      id: 'mode',
-      title: 'Choose your calculation mode',
-      subtitle: 'Select how you want to approach tax planning',
-      icon: Calculator,
       color: 'from-[#1E4D3B] to-[#D97706]'
     },
     {
@@ -412,25 +393,13 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                     ₹{Number(onboardingData.income).toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-emerald-100 dark:border-emerald-800/40">
-                  <span className="text-stone-600 dark:text-stone-400">Has Deductions:</span>
-                  <span className="font-medium text-stone-900 dark:text-white">
-                    {onboardingData.hasInvestments ? 'Yes (80C / Health / HRA)' : 'No'}
-                  </span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-emerald-100 dark:border-emerald-800/40">
+                                <div className="flex justify-between py-1 border-b border-emerald-100 dark:border-emerald-800/40">
                   <span className="text-stone-600 dark:text-stone-400">Primary Goal:</span>
                   <span className="font-medium text-stone-900 dark:text-white capitalize">
                     {onboardingData.taxGoal.replace('-', ' ')}
                   </span>
                 </div>
-                <div className="flex justify-between py-1">
-                  <span className="text-stone-600 dark:text-stone-400">Selected Mode:</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400 capitalize">
-                    {onboardingData.calculationMode.replace('-', ' ')}
-                  </span>
-                </div>
-              </div>
+                              </div>
             </div>
           </div>
         );
