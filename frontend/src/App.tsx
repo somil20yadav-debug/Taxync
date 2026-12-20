@@ -12,7 +12,6 @@ import { Signup } from './pages/Signup';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
 import { Splash } from './components/Splash';
 import { LoginTransition } from './components/LoginTransition';
-import { ConsentBanner } from './components/ConsentBanner';
 import { rememberSupabaseSession, supabase } from './lib/supabase';
 import { useEffect } from 'react';
 import { SalaryTaxPage, Section80CPage, HraPage, Section80DPage, TaxFaqPage } from './pages/SeoPages';
@@ -39,7 +38,6 @@ function App() {
       <Splash />
       <Router>
         <LoginTransition />
-        <ConsentBanner />
         <TooltipProvider>
             <Routes>
               <Route path="/login" element={<Login />} />
