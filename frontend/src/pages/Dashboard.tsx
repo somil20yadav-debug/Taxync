@@ -3,7 +3,7 @@ import { CurveMark, LivingCurve, MiniBars, ProgressRing } from '../components/mo
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, warmBackend, TaxFormData, TaxResult } from '../api';
-import { fetchPublicStats, saveScenarioCloud, trackAnonymous } from '../lib/cloud';
+import { analyticsConsent, fetchPublicStats, saveScenarioCloud, setAnalyticsConsent, trackAnonymous } from '../lib/cloud';
 import { calculateOldRegimeTax, calculateTaxLocally, sanitizeTaxFormData } from '../utils/taxCalculations';
 import { playCountingSound, playMoneySound } from '../utils/coinSound';
 import { CountingOverlay } from '../components/Dashboard/CountingOverlay';
@@ -231,6 +231,7 @@ export const Dashboard: React.FC = () => {
 
   const [counting, setCounting] = useState<{ amount: number; label: string } | null>(null);
   const [publicStats, setPublicStats] = useState<{ calculations: number; totalSavings: number } | null>(null);
+  const [consent, setConsent] = useState(analyticsConsent());
   useEffect(() => { void fetchPublicStats().then(setPublicStats); warmBackend(); }, []);
 
   const handleCalculate = async () => {
@@ -516,6 +517,23 @@ export const Dashboard: React.FC = () => {
           </div>
           <LivingCurve className="mt-1 h-20 sm:h-28 w-full" />
         </motion.section>
+
+        {/* Consent dashboard ke andar bhi — banner miss ho jaye to yahan se Allow */}
+        {consent !== 'yes' && (
+          <section className="rounded-2xl border-2 border-dashed border-[#1E4D3B]/30 dark:border-[#7FC8A4]/30 bg-[#F5F2EB] dark:bg-[#0B1F16] px-4 py-3 sm:px-5 flex flex-wrap items-center gap-3">
+            <p className="flex-1 min-w-[220px] text-xs sm:text-sm text-[#1E4D3B] dark:text-[#F5F2EB]">
+              <span className="font-black">Help Taxync get better?</span> Allow anonymous counts
+              (calculations, salary ranges, total savings) — never your name, email or exact salary.
+            </p>
+            <button
+              type="button"
+              onClick={() => { setAnalyticsConsent(true); setConsent('yes'); }}
+              className="rounded-full bg-[#1E4D3B] px-5 py-2.5 text-sm font-black text-[#F5F2EB] shadow hover:bg-[#173D2E] transition-colors"
+            >
+              Allow
+            </button>
+          </section>
+        )}
 
         {/* Step 1: Input Parameters & Auto-Scan */}
         <motion.section initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:justLoggedIn?0.85:1.1,delay:justLoggedIn?0.2:0.24,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}>
