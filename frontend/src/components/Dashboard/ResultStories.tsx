@@ -47,7 +47,7 @@ export const InHandWaterfall: React.FC<{ formData: TaxFormData; taxResult: TaxRe
         {steps.map((s, i) => (
           <div key={s.label} className="min-w-0 text-center">
             <div className="font-mono text-sm sm:text-xl font-black text-[#1E4D3B] dark:text-[#F5F2EB]">
-              {s.value < 0 ? '−' : ''}<AnimatedCounter value={Math.abs(s.value)} durationMs={1400} delayMs={i * 220} />
+              {s.value < 0 ? '−' : ''}<AnimatedCounter value={Math.abs(s.value)} durationMs={650} delayMs={i * 70} />
             </div>
             <div className="text-[10px] sm:text-xs font-semibold text-slate-400">{s.note}</div>
             <div className="mx-auto mt-2 flex h-32 sm:h-40 w-full max-w-[110px] items-end overflow-hidden rounded-t-xl bg-[#F5F2EB] dark:bg-[#0B1F16]">
@@ -109,7 +109,7 @@ export const RegimeBattle: React.FC<{ taxResult: TaxResult }> = ({ taxResult }) 
                   </motion.span>
                 )}
                 <span className={`font-mono text-sm sm:text-base font-black ${i === 0 ? 'mr-auto' : 'ml-auto'} text-slate-700 dark:text-[#F5A524]`}>
-                  <AnimatedCounter value={s.tax} durationMs={1400} delayMs={i * 200} />
+                  <AnimatedCounter value={s.tax} durationMs={650} delayMs={i * 70} />
                 </span>
               </div>
               <div className={`mt-2 flex h-7 sm:h-9 overflow-hidden rounded-full bg-[#F5F2EB] dark:bg-[#0B1F16] ${i === 0 ? 'justify-end' : 'justify-start'}`}>

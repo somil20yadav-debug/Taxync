@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
 import { saveScenarioCloud, trackAnonymous } from '../lib/cloud';
 import { sanitizeTaxFormData } from '../utils/taxCalculations';
+import { playMoneySound } from '../utils/coinSound';
 import { TaxForm } from '../components/Dashboard/TaxForm';
 import { TaxSummaryCards } from '../components/Dashboard/TaxSummaryCards';
 import { TaxAnalytics } from '../components/Dashboard/TaxAnalytics';
@@ -207,6 +208,7 @@ export const Dashboard: React.FC = () => {
   };
 
   const handleCalculate = async () => {
+    playMoneySound(); // ATM note-counting awaaz, tap ke saath hi
     await runCalculation(formData);
     setCalcRun((n) => n + 1);
     setShowResult(true);
@@ -479,7 +481,7 @@ export const Dashboard: React.FC = () => {
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 14, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               style={{ willChange: 'transform, opacity' }}
               className="space-y-3 scroll-mt-20"
             >
