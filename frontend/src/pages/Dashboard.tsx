@@ -4,8 +4,9 @@ import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
 import { saveScenarioCloud, trackAnonymous } from '../lib/cloud';
-import { sanitizeTaxFormData } from '../utils/taxCalculations';
-import { playMoneySound } from '../utils/coinSound';
+import { calculateTaxLocally, sanitizeTaxFormData } from '../utils/taxCalculations';
+import { playCountingSound, playMoneySound } from '../utils/coinSound';
+import { CountingOverlay } from '../components/Dashboard/CountingOverlay';
 import { TaxForm } from '../components/Dashboard/TaxForm';
 import { TaxSummaryCards } from '../components/Dashboard/TaxSummaryCards';
 import { TaxAnalytics } from '../components/Dashboard/TaxAnalytics';
@@ -467,11 +468,15 @@ export const Dashboard: React.FC = () => {
             onCalculate={handleCalculate}
             onReset={handleReset}
             onOpenScanner={() => setIsScannerOpen(true)}
-            isCalculating={isCalculating}
+            isCalculating={isCalculating || counting !== null}
             showAdvanced={showAdvanced}
             setShowAdvanced={setShowAdvanced}
           />
         </motion.section>
+
+        <AnimatePresence>
+          {counting && <CountingOverlay amount={counting.amount} label={counting.label} />}
+        </AnimatePresence>
 
         <AnimatePresence>
           {showResult && taxResult && (

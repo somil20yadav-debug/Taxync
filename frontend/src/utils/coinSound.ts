@@ -86,6 +86,44 @@ export function playMoneySound() {
   }
 }
 
+/**
+ * Note ginne ki flutter — ATM drama ke ~2 sec. Gati dheere-dheere
+ * tez hoti hai, jaise machine aakhri note par aati hai.
+ */
+export function playCountingSound(durationMs = 2000) {
+  const ac = audio();
+  if (!ac) return;
+  try {
+    const t = ac.currentTime;
+    const buffer = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.04), ac.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    }
+    let at = 0.05;
+    let i = 0;
+    while (at < durationMs / 1000 - 0.1) {
+      const src = ac.createBufferSource();
+      src.buffer = buffer;
+      const filter = ac.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1500 + (i % 7) * 110;
+      filter.Q.value = 1.1;
+      const gain = ac.createGain();
+      const when = t + at;
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(0.09, when + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.042);
+      src.connect(filter).connect(gain).connect(ac.destination);
+      src.start(when);
+      at += 0.085 - Math.min(0.035, at * 0.018); // gap chhota hota jata hai
+      i++;
+    }
+  } catch {
+    /* audio na chale to chup-chaap aage badho */
+  }
+}
+
 export function isMuted(): boolean {
   try {
     return localStorage.getItem('taxync_muted') === 'true';
