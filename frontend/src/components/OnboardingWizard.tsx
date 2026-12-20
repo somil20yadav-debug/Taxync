@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowRight, 
@@ -441,7 +442,9 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
 
   if (!isOpen) return null;
 
-  return (
+  // Portal: dashboard ke transformed sections ke andar overlay navbar
+  // (z-40) ke neeche phas jata tha — upar safed strip dikhti thi.
+  return createPortal(
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }}
@@ -449,7 +452,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
         exit={{ opacity: 0 }}
         data-lenis-prevent
         onWheel={(e) => e.stopPropagation()}
-        className="fixed inset-0 bg-stone-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 p-0 sm:p-4"
+        className="fixed inset-0 bg-stone-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center z-[90] p-0 sm:p-4"
       >
         <motion.div
           initial={{ scale: 0.95, opacity: 0 }}
@@ -458,9 +461,9 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
-          className="bg-[#FFFCF5] dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-2xl w-full max-h-[92dvh] sm:max-h-[88vh] overflow-y-auto"
+          className="bg-[#FFFCF5] dark:bg-[#173A2B] border border-[#E7E2D7] dark:border-[#2F5D46] rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-2xl w-full max-h-[92dvh] sm:max-h-[88vh] flex flex-col overflow-hidden"
         >
-          <div className="p-4 sm:p-8">
+          <div className="p-4 sm:p-8 overflow-y-auto" data-lenis-prevent>
             {/* Progress Bar */}
             <div className="mb-8">
               <div className="flex items-center justify-between mb-2">
@@ -497,8 +500,8 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
               </motion.div>
             </AnimatePresence>
 
-            {/* Navigation */}
-            <div className="flex items-center justify-between mt-8">
+            {/* Navigation — card ke neeche chipka, Next kabhi chhupega nahi */}
+            <div className="sticky bottom-0 -mx-4 sm:-mx-8 px-4 sm:px-8 py-3 mt-8 flex items-center justify-between bg-[#FFFCF5]/95 dark:bg-[#173A2B]/95 backdrop-blur border-t border-[#E7E2D7] dark:border-[#2F5D46]">
               <button
                 onClick={handlePrevious}
                 disabled={currentStep === 0}
@@ -525,6 +528,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
           </div>
         </motion.div>
       </motion.div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

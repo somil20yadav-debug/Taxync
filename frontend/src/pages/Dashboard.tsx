@@ -537,8 +537,8 @@ export const Dashboard: React.FC = () => {
               style={{ willChange: 'transform, opacity' }}
               className="space-y-3 scroll-mt-20"
             >
-          {/* Verdict upar chipka rahega, neeche Instagram-jaisa swipe carousel */}
-          <div className="pointer-events-none sticky top-1 z-30">
+          {/* Verdict banner normal flow mein — scroll ke saath chipkega nahi */}
+          <div className="pointer-events-none">
             <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1E4D3B] to-[#D97706] px-3 py-1 text-white shadow-md shadow-[#1E4D3B]/20">
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <div className="min-w-0">
