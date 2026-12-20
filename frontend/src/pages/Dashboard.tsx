@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { CurveMark, LivingCurve, MiniBars, ProgressRing } from '../components/motion';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
-import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
+import { calculateTax as apiCalculateTax, exportPDF, warmBackend, TaxFormData, TaxResult } from '../api';
 import { fetchPublicStats, saveScenarioCloud, trackAnonymous } from '../lib/cloud';
 import { calculateOldRegimeTax, calculateTaxLocally, sanitizeTaxFormData } from '../utils/taxCalculations';
 import { playCountingSound, playMoneySound } from '../utils/coinSound';
@@ -231,7 +231,7 @@ export const Dashboard: React.FC = () => {
 
   const [counting, setCounting] = useState<{ amount: number; label: string } | null>(null);
   const [publicStats, setPublicStats] = useState<{ calculations: number; totalSavings: number } | null>(null);
-  useEffect(() => { void fetchPublicStats().then(setPublicStats); }, []);
+  useEffect(() => { void fetchPublicStats().then(setPublicStats); warmBackend(); }, []);
 
   const handleCalculate = async () => {
     if (counting) return;
@@ -248,14 +248,18 @@ export const Dashboard: React.FC = () => {
       setCounting(null);
     }
     playMoneySound(); // cha-ching, verdict ke saath
+    warmBackend();
     await runCalculation(formData);
     setCalcRun((n) => n + 1);
     setShowResult(true);
-    // Drama ho chuka, ab seedha result par — smooth scroll ke beech
-    // khaali gap dikhta tha (Somil ka screenshot, 2026-12-20).
-    requestAnimationFrame(() => {
-      resultRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
-    });
+    // Result remount (key=calcRun) ke BAAD scroll karo, warna purani
+    // jagah par scroll hokar upar khaali gap reh jata tha (Somil, 2026-12-20).
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const el = resultRef.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    }));
   };
 
   const runCalculation = async (dataToUse = formData) => {
