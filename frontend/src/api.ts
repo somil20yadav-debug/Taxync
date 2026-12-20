@@ -5,6 +5,17 @@ import { calculateTaxLocally, sanitizeTaxFormData } from './utils/taxCalculation
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
+/** Backend (Render free tier) so jata hai — dashboard khulte hi chup-chaap
+ * jaga do, taaki PDF download dabate hi aaye, 30-50s ka wait na ho. */
+let warmed = false;
+export function warmBackend() {
+  if (warmed) return;
+  warmed = true;
+  try {
+    void fetch(`${API_BASE_URL}/`, { mode: 'no-cors' }).catch(() => { warmed = false; });
+  } catch { warmed = false; }
+}
+
 export interface TaxFormData {
   income: number;
   standardDeduction: number;
