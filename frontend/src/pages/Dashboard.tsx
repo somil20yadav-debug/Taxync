@@ -25,6 +25,7 @@ import {
   Lightbulb,
   CalendarClock,
   ArrowUpRight,
+  Compass,
 } from 'lucide-react';
 
 // Band rehne wale heavy overlays lazy: scanner ka pdfjs aur onboarding
@@ -152,8 +153,28 @@ export const Dashboard: React.FC = () => {
 
   const scenarioDropdownRef = useRef<HTMLDivElement>(null);
 
+  // Tour ki yaad account ke hisaab se: nayi id = tour aayega,
+  // purani id = kabhi nahi, chahe browser wahi ho. Demo ke liye alag key.
+  const onboardingKey = () => {
+    try {
+      const profile = JSON.parse(localStorage.getItem('taxync_user_profile') || 'null');
+      const email = typeof profile?.email === 'string' ? profile.email.trim().toLowerCase() : '';
+      return `hasSeenOnboarding:${email || 'demo'}`;
+    } catch {
+      return 'hasSeenOnboarding:demo';
+    }
+  };
   const [hasSeenOnboarding, setHasSeenOnboarding] = useState(() => {
-    return localStorage.getItem('hasSeenOnboarding') === 'true';
+    try {
+      if (localStorage.getItem(onboardingKey()) === 'true') return true;
+      // Purani browser-wali yaad sirf Demo ke liye maano; asli account
+      // apni pehli baar tour dekhega hi.
+      const profile = JSON.parse(localStorage.getItem('taxync_user_profile') || 'null');
+      if (!profile?.email && localStorage.getItem('hasSeenOnboarding') === 'true') return true;
+      return false;
+    } catch {
+      return false;
+    }
   });
 
   // Close custom scenario dropdown on outside click
@@ -344,13 +365,13 @@ export const Dashboard: React.FC = () => {
     }
     setShowOnboarding(false);
     setHasSeenOnboarding(true);
-    localStorage.setItem('hasSeenOnboarding', 'true');
+    try { localStorage.setItem(onboardingKey(), 'true'); } catch { /* ignore */ }
   };
 
   const handleOnboardingSkip = () => {
     setShowOnboarding(false);
     setHasSeenOnboarding(true);
-    localStorage.setItem('hasSeenOnboarding', 'true');
+    try { localStorage.setItem(onboardingKey(), 'true'); } catch { /* ignore */ }
   };
 
   const isNewWinner = taxResult ? taxResult.new_regime_tax < taxResult.old_regime_tax : true;
@@ -392,6 +413,15 @@ export const Dashboard: React.FC = () => {
 
         {/* Actions: Custom Animated Scenario Pill & Theme Toggle */}
         <div className="flex w-full sm:w-auto items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setShowOnboarding(true)}
+            title="Tour dobara dekho"
+            className="shrink-0 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] dark:bg-[#06120C] text-slate-800 dark:text-slate-200 border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#1E4D3B] transition-all flex items-center gap-1.5 active:scale-95 shadow-sm"
+          >
+            <Compass className="h-3.5 w-3.5 text-[#173D2E] dark:text-[#7FC8A4]" />
+            <span>Tour</span>
+          </button>
           {/* Custom Scenario Dropdown Pill */}
           <div className="relative w-full sm:w-auto" ref={scenarioDropdownRef}>
             <button
