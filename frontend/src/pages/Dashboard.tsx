@@ -254,11 +254,10 @@ export const Dashboard: React.FC = () => {
     setShowResult(true);
     // Result remount (key=calcRun) ke BAAD scroll karo, warna purani
     // jagah par scroll hokar upar khaali gap reh jata tha (Somil, 2026-12-20).
+    // Scroll container window nahi, main#taxync-scroll hai (Layout) —
+    // window.scrollTo yahan kuch nahi karta, scrollIntoView hi sahi hai.
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const el = resultRef.current;
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+      resultRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
     }));
   };
 
