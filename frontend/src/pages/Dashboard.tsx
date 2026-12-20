@@ -518,21 +518,18 @@ export const Dashboard: React.FC = () => {
           <LivingCurve className="mt-1 h-20 sm:h-28 w-full" />
         </motion.section>
 
-        {/* Consent hamesha dikhe, chhota sa — gayab nahi, disturb bhi nahi.
-            Allow hai to 'on' dikhe, band karne ka raasta bhi yahi hai. */}
-        <section className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-[#1E4D3B]/80 dark:text-[#B9CFC0]">
-          {consent === 'yes' ? (
-            <>
-              <span><span className="font-black text-[#1E4D3B] dark:text-[#7FC8A4]">Anonymous counts on</span> — calculations, salary ranges, total savings. Never name, email or exact salary.</span>
-              <button type="button" onClick={() => { setAnalyticsConsent(false); setConsent('no'); }} className="font-bold underline underline-offset-2">Turn off</button>
-            </>
-          ) : (
-            <>
-              <span><span className="font-black text-[#1E4D3B] dark:text-[#7FC8A4]">Help Taxync get better?</span> Allow anonymous counts — never name, email or exact salary.</span>
-              <button type="button" onClick={() => { setAnalyticsConsent(true); setConsent('yes'); }} className="rounded-full bg-[#1E4D3B] px-4 py-1.5 font-black text-[#F5F2EB] shadow hover:bg-[#173D2E] transition-colors">Allow</button>
-            </>
-          )}
-        </section>
+        {/* Consent: shaant chhoti line, disturb nahi karti.
+            Allow ya No — chun liya to gayab (Somil, 2026-12-20). */}
+        {consent === null && (
+          <section className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-full border border-[#1E4D3B]/15 dark:border-[#7FC8A4]/20 bg-white/60 dark:bg-white/5 px-4 py-2 text-xs text-[#1E4D3B]/85 dark:text-[#B9CFC0]">
+            <span className="flex-1 min-w-[200px]">
+              <span className="font-black text-[#1E4D3B] dark:text-[#7FC8A4]">Help Taxync get better?</span>{' '}
+              Anonymous counts only — never name, email or exact salary.
+            </span>
+            <button type="button" onClick={() => { setAnalyticsConsent(true); setConsent('yes'); }} className="rounded-full bg-[#1E4D3B] px-4 py-1.5 font-black text-[#F5F2EB] hover:bg-[#173D2E] transition-colors">Allow</button>
+            <button type="button" onClick={() => { setAnalyticsConsent(false); setConsent('no'); }} className="font-bold underline underline-offset-2">No thanks</button>
+          </section>
+        )}
 
         {/* Step 1: Input Parameters & Auto-Scan */}
         <motion.section initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:justLoggedIn?0.85:1.1,delay:justLoggedIn?0.2:0.24,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}>
