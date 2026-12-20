@@ -22,6 +22,18 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
   const [touched, setTouched] = useState(false);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [trackHeight, setTrackHeight] = useState<number | undefined>(undefined);
+  // Tap se ja rahe hain to beech wale slides active nahi bante —
+  // warna hara pill har tab par ruk-ruk kar aata tha (More -> Verdict).
+  const programmaticTargetRef = useRef<number | null>(null);
+  const programmaticTimerRef = useRef(0);
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const clearProgrammatic = useCallback(() => {
+    programmaticTargetRef.current = null;
+    if (programmaticTimerRef.current) window.clearTimeout(programmaticTimerRef.current);
+    programmaticTimerRef.current = 0;
+  }, []);
 
   // Unhai active card ke content jitni hi — neeche khaali jagah nahi
   useLayoutEffect(() => {
@@ -41,9 +53,16 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
       if (!track) return;
       const next = Math.max(0, Math.min(slides.length - 1, index));
       setTouched(true);
+      // Pill seedha target tab par glide kare, beech mein na ruke
+      setActive(next);
+      clearProgrammatic();
+      if (!reduce) {
+        programmaticTargetRef.current = next;
+        programmaticTimerRef.current = window.setTimeout(clearProgrammatic, 900);
+      }
       track.scrollTo({ left: next * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
     },
-    [reduce, slides.length],
+    [clearProgrammatic, reduce, slides.length],
   );
 
   // Swipe par bindu/tab sync (rAF throttle, jhatka nahi)
@@ -54,33 +73,55 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
       const track = trackRef.current;
       if (!track || track.clientWidth === 0) return;
       const index = Math.round(track.scrollLeft / track.clientWidth);
+      const target = programmaticTargetRef.current;
+      if (target !== null) {
+        // Tap wala safar chal raha hai: beech ke slides ignore, pahunchne par kholo
+        if (index === target) clearProgrammatic();
+        return;
+      }
       setActive((prev) => (prev === index ? prev : Math.max(0, Math.min(slides.length - 1, index))));
     });
-  }, [slides.length]);
+  }, [clearProgrammatic, slides.length]);
 
-  useEffect(() => () => { if (frameRef.current) cancelAnimationFrame(frameRef.current); }, []);
+  // Active tab hamesha dikhe — strip khud us tak scroll kare (page nahi hilega)
+  useEffect(() => {
+    const list = tabListRef.current;
+    const tab = tabRefs.current[active];
+    if (!list || !tab) return;
+    const left = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
+  }, [active, reduce]);
+
+  useEffect(() => () => {
+    if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    clearProgrammatic();
+  }, [clearProgrammatic]);
 
   return (
     <div>
       {/* Tabs: tap karke bhi badlo */}
       <div
+        ref={tabListRef}
         role="tablist"
         aria-label="Result sections"
-        className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, i) => {
           const isActive = i === active;
           return (
             <button
               key={slide.id}
+              ref={(el) => { tabRefs.current[i] = el; }}
               type="button"
               role="tab"
               aria-selected={isActive}
               onClick={() => goTo(i)}
+              // Active tab upar (z-10): glide karta hara pill dusre tabs ke
+              // safed background ke peeche chhup kar atakna nahi chahiye
               className={`relative shrink-0 rounded-full px-3.5 py-2 text-xs font-bold transition-colors duration-300 active:scale-95 ${
                 isActive
-                  ? 'text-[#F5F2EB]'
-                  : 'bg-white text-[#1E4D3B] ring-1 ring-[#E7E2D7] hover:ring-[#D97706]/50 dark:bg-[#173A2B] dark:text-[#B9CFC0] dark:ring-[#2F5D46]'
+                  ? 'z-10 text-[#F5F2EB]'
+                  : 'z-0 bg-white text-[#1E4D3B] ring-1 ring-[#E7E2D7] hover:ring-[#D97706]/50 dark:bg-[#173A2B] dark:text-[#B9CFC0] dark:ring-[#2F5D46]'
               }`}
             >
               {isActive && (
@@ -101,7 +142,7 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
       <div
         ref={trackRef}
         onScroll={onScroll}
-        onTouchStart={() => setTouched(true)}
+        onTouchStart={() => { setTouched(true); clearProgrammatic(); }}
         data-lenis-prevent
         role="region"
         aria-roledescription="carousel"

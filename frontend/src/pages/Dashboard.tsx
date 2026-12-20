@@ -200,7 +200,7 @@ export const Dashboard: React.FC = () => {
     setCalcRun((n) => n + 1);
     setShowResult(true);
     requestAnimationFrame(() => {
-      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 420);
+      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     });
   };
 
@@ -465,7 +465,7 @@ export const Dashboard: React.FC = () => {
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 14, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
-              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               style={{ willChange: 'transform, opacity' }}
               className="space-y-3 scroll-mt-20"
             >

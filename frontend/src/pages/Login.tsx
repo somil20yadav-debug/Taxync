@@ -6,7 +6,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { AnimatedLogo } from '../components/Logo';
 import { playCoinTan } from '../utils/coinSound';
 import { isSplashDismissed } from '../components/motion';
-import { signInWithGoogle } from '../lib/supabase';
+import { rememberSupabaseSession, signInWithGoogle, supabase } from '../lib/supabase';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -17,6 +17,19 @@ export function Login() {
   const [error, setError] = useState('');
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+
+  // Google session pehle se zinda ho to login page par atko mat —
+  // seedha dashboard. (Sign-out session band kar deta hai, tab yahan rukega.)
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    const goDashboard = (session: Parameters<typeof rememberSupabaseSession>[0]) => {
+      if (alive && rememberSupabaseSession(session)) navigate('/', { replace: true });
+    };
+    supabase.auth.getSession().then(({ data }) => goDashboard(data.session)).catch(() => {});
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => goDashboard(session));
+    return () => { alive = false; sub.subscription.unsubscribe(); };
+  }, [navigate]);
 
   const performLogin = (targetEmail: string, targetPass: string) => {
     setError('');

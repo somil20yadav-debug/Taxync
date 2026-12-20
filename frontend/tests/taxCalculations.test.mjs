@@ -66,3 +66,10 @@ test('missing standardDeduction defaults to backend default 75000, explicit 0 st
   assert.equal(sanitizeTaxFormData({ income: 1800000 }).standardDeduction, 75000);
   assert.equal(sanitizeTaxFormData({ income: 1800000, standardDeduction: 0 }).standardDeduction, 0);
 });
+
+test('local result carries advisor suggestions (no server wait needed)', () => {
+  const r = calculateTaxLocally(SAMPLE_18L);
+  assert.ok(r.optimization_suggestions.length >= 2);
+  assert.ok(r.optimization_suggestions.some((s) => s.includes('Corporate NPS') && s.includes('81,000')));
+  assert.ok(r.investment_suggestions.some((s) => s.includes('Nifty 50')));
+});

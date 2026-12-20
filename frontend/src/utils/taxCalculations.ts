@@ -114,7 +114,43 @@ export interface LocalTaxResult {
   computed_locally: boolean;
 }
 
-/** Mirror of backend process_tax_calculation(). API down ho to ye chalta hai. */
+/** Mirror of backend generate_suggestions() — advice bhi local, server wait nahi. */
+function generateSuggestions(
+  f: TaxFormLike, totalDeductions: number, isNewWinner: boolean, savings: number,
+): { actionItems: string[]; wealthTips: string[] } {
+  const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+  const actionItems: string[] = [];
+  const wealthTips: string[] = [];
+  const slabRate = f.income > 1500000 ? 0.312 : f.income > 1000000 ? 0.208 : 0.104;
+
+  if (f.income <= 1200000) {
+    actionItems.push(`At ${inr(f.income)} CTC, you qualify for 100% tax rebate under Section 87A (New Regime). You pay ₹0 tax without needing to lock funds in 3-year ELSS or 15-year PPF.`);
+    wealthTips.push('Take advantage of the ₹12L New Regime zero-tax window by investing freely in high-growth equity mutual funds without lock-in.');
+  } else if (isNewWinner) {
+    const gap = Math.max(0, Math.round(savings / slabRate));
+    actionItems.push(`New Regime is your clear winner, saving ${inr(savings)}. To make Old Regime break-even, you would need an extra ${inr(gap)} in eligible deductions (HRA rent or Home Loan Section 24b).`);
+  } else {
+    actionItems.push(`Your extensive deduction claims (${inr(totalDeductions)}) beat the New Regime slabs, securing you an effective ${inr(savings)} tax advantage in Old Regime.`);
+  }
+
+  const corpNps = Math.round(f.income * 0.45 * 0.10); // 10% of estimated basic
+  actionItems.push(`Corporate NPS (Sec 80CCD(2)): Request your HR to restructure ${inr(corpNps)}/yr into Employer NPS to legally shield ${inr(corpNps * slabRate)} extra tax under both regimes.`);
+
+  if (f.section80C < 150000 && !(f.income <= 1200000 && isNewWinner)) {
+    const rem = 150000 - f.section80C;
+    actionItems.push(`Section 80C Headroom: Depositing ${inr(rem)} before March 31 shields an additional ${inr(rem * slabRate)} in tax under Old Regime.`);
+  }
+  if (f.section80D < 25000 && !(f.income <= 1200000 && isNewWinner)) {
+    actionItems.push(`Section 80D Health: Claim ${inr(25000 - f.section80D)} unutilized balance (includes up to ₹5,000 for preventive health checkups).`);
+  }
+  if (savings > 0) {
+    const wealth15yr = Math.round((savings / 12) * ((Math.pow(1.01, 180) - 1) / 0.01) * 1.01);
+    wealthTips.push(`Direct your ${inr(savings / 12)}/mo tax savings into a Nifty 50 Index SIP. In 15 years @ 12% CAGR, this compounds to ~₹${(wealth15yr / 100000).toFixed(1)} Lakhs in pure wealth.`);
+  }
+  return { actionItems: actionItems.slice(0, 4), wealthTips };
+}
+
+/** Mirror of backend process_tax_calculation() — yahi primary engine hai, instant. */
 export function calculateTaxLocally(rawForm: unknown): LocalTaxResult {
   const f = sanitizeTaxFormData(rawForm);
   const advanced =
@@ -138,6 +174,7 @@ export function calculateTaxLocally(rawForm: unknown): LocalTaxResult {
 
   const winner = newTax < oldTax ? 'New Regime' : oldTax < newTax ? 'Old Regime' : 'Tie';
   const savings = Math.abs(oldTax - newTax);
+  const { actionItems, wealthTips } = generateSuggestions(f, totalOld, newTax < oldTax, savings);
   const target = 150000 + 75000 + 200000 + 50000 + Math.min(f.income * 0.4, 250000);
   return {
     old_regime_tax: oldTax,
@@ -148,11 +185,11 @@ export function calculateTaxLocally(rawForm: unknown): LocalTaxResult {
       winner === 'Tie'
         ? 'Both regimes result in the exact same tax liability.'
         : `${winner} saves ₹${savings.toLocaleString('en-IN')} compared to the other regime.`,
-    optimization_suggestions: [],
+    optimization_suggestions: actionItems,
     optimization_score: Math.min(100, Math.max(0, Math.round((totalOld / target) * 100))),
     used_deductions: Math.round(totalOld),
     target_deductions: Math.round(target),
-    investment_suggestions: [],
+    investment_suggestions: wealthTips,
     deductions_breakdown: oldDeductions,
     computed_locally: true,
   };
