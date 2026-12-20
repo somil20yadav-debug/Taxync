@@ -506,7 +506,7 @@ export const Dashboard: React.FC = () => {
               <p className="font-serif text-2xl sm:text-4xl font-semibold leading-tight text-[#1E4D3B] dark:text-[#F5F2EB]">Your tax, finally clear<span className="text-[#D97706]">.</span></p>
               {publicStats && publicStats.calculations > 0 && (
                 <p className="mt-1 text-xs font-semibold text-[#1E4D3B] dark:text-[#7FC8A4]">
-                  {publicStats.calculations.toLocaleString('en-IN')} calculations · ₹{Math.round(publicStats.totalSavings).toLocaleString('en-IN')} tax savings found
+                  {publicStats.calculations.toLocaleString('en-IN')} {publicStats.calculations === 1 ? 'calculation' : 'calculations'} · ₹{Math.round(publicStats.totalSavings).toLocaleString('en-IN')} tax savings found
                 </p>
               )}
               <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-[#B9CFC0]">Income <AnimatedCounter value={formData.income} durationMs={500} className="font-mono font-bold text-[#1E4D3B] dark:text-[#F5A524]" /> — move the slider, watch it morph</p>
