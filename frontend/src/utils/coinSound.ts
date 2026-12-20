@@ -137,3 +137,5 @@ export function setMuted(muted: boolean) {
     localStorage.setItem('taxync_muted', muted ? 'true' : 'false');
   } catch { /* ignore */ }
 }
+
+// Deploy retrigger: production webhook missed the PR #3 merge.
