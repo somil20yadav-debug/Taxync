@@ -4,7 +4,7 @@ import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
 import { saveScenarioCloud, trackAnonymous } from '../lib/cloud';
-import { calculateTaxLocally, sanitizeTaxFormData } from '../utils/taxCalculations';
+import { calculateOldRegimeTax, calculateTaxLocally, sanitizeTaxFormData } from '../utils/taxCalculations';
 import { playCountingSound, playMoneySound } from '../utils/coinSound';
 import { CountingOverlay } from '../components/Dashboard/CountingOverlay';
 import { TaxForm } from '../components/Dashboard/TaxForm';
@@ -249,8 +249,10 @@ export const Dashboard: React.FC = () => {
     await runCalculation(formData);
     setCalcRun((n) => n + 1);
     setShowResult(true);
+    // Drama ho chuka, ab seedha result par — smooth scroll ke beech
+    // khaali gap dikhta tha (Somil ka screenshot, 2026-12-20).
     requestAnimationFrame(() => {
-      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      resultRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
     });
   };
 
@@ -560,6 +562,32 @@ export const Dashboard: React.FC = () => {
             </div>
           </div>
 
+          {(() => {
+            // What-if teaser: ₹50k aur lagane par asli bachat (engine se),
+            // warna salary-hike wala sawaal. More tab par koi kyun jaye —
+            // ye button wahi wajah hai.
+            const used = calculateTaxLocally(formData).used_deductions;
+            const headroom80C = Math.max(0, 150000 - Math.min(formData.section80C || 0, 150000));
+            const extraAllowed = Math.min(50000, headroom80C + 50000);
+            const bestNow = Math.min(taxResult.old_regime_tax, taxResult.new_regime_tax);
+            const bestAfter = Math.min(calculateOldRegimeTax(formData.income, used + extraAllowed), taxResult.new_regime_tax);
+            const extraSaving = Math.max(0, bestNow - bestAfter);
+            return (
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('taxync:goToSlide', { detail: 6 }))}
+                className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#D97706]/40 bg-[#D97706]/10 px-4 py-3 text-left transition-all hover:border-[#D97706] active:scale-[0.99] dark:bg-[#D97706]/15"
+              >
+                <span className="text-sm font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">
+                  {extraSaving > 0
+                    ? <>What-if: ₹50,000 aur lagao to <span className="font-mono font-black text-[#D97706]">₹{extraSaving.toLocaleString('en-IN')}</span> tax aur bachega</>
+                    : <>What-if: salary hike par tax kitna badhega? Slider ghuma ke dekho</>}
+                </span>
+                <span className="shrink-0 rounded-full bg-[#1E4D3B] px-3 py-1.5 text-xs font-bold text-white">Try karo →</span>
+              </button>
+            );
+          })()}
+
           <ResultCarousel
             slides={[
               { id: 'verdict', label: 'Verdict', node: (
@@ -580,7 +608,7 @@ export const Dashboard: React.FC = () => {
               { id: 'share', label: 'Share', node: (
                 <section data-gsap-beat><VerdictShareCard formData={formData} taxResult={taxResult} /></section>
               ) },
-              { id: 'more', label: 'More', node: (
+              { id: 'more', label: 'Save More', badge: true, node: (
                 <div className="space-y-4">
                   <section data-gsap-beat><TaxSimulator formData={formData} taxResult={taxResult} /></section>
                   {/* Step 4: Strategic Optimization & Deadlines (Two Eye-Catching Side-by-Side Hero Cards) */}
