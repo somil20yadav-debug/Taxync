@@ -129,6 +129,29 @@ def generate_suggestions(req: TaxCalculationRequest, total_deductions: float,
     else:
         action_items.append("Both regimes give exactly the same tax. New Regime needs no deduction proofs, so it is the simpler pick.")
 
+    # Personal advice: jo bhara, usi par baat (frontend mirror).
+    def shield_of(amount: float) -> float:
+        return old_tax - calculate_old_regime_tax(income, max(0.0, total_deductions - amount)) if amount > 0 else 0.0
+    if req.edu_loan_interest > 0:
+        action_items.append(f"Education Loan (Sec 80E): Your {_inr(req.edu_loan_interest)} interest has no cap and shields {_inr(shield_of(req.edu_loan_interest))} in Old Regime. Claimable for up to 8 years from when repayment starts — keep the bank interest certificate.")
+    if req.home_loan_interest > 0:
+        capped = min(req.home_loan_interest, 200000.0)
+        if req.home_loan_interest > 200000:
+            action_items.append(f"Home Loan (Sec 24b): Interest is capped at ₹2,00,000 for a self-occupied house — {_inr(req.home_loan_interest - 200000)} of yours gets no deduction. If this is your first affordable home, check the extra ₹1,50,000 under Sec 80EEA.")
+        else:
+            action_items.append(f"Home Loan (Sec 24b): Your {_inr(capped)} interest shields {_inr(shield_of(capped))} in Old Regime. Principal repayment separately counts inside 80C.")
+    if req.hra > 0:
+        hra_amt = min(req.hra, income * 0.5)
+        action_items.append(f"HRA (Sec 10(13A)): Your {_inr(hra_amt)} exemption shields {_inr(shield_of(hra_amt))} in Old Regime. Keep rent receipts and landlord PAN if rent crosses ₹1L a year.")
+    if req.donations > 0:
+        action_items.append(f"Donations (Sec 80G): {_inr(min(req.donations, income))} claimed as eligible amount. Cash donations above ₹2,000 get no deduction — pay by UPI/bank and keep the 80G receipt.")
+    if req.evLoanInterest > 0:
+        action_items.append(f"EV Loan (Sec 80EEB): {_inr(min(req.evLoanInterest, 150000.0))} interest claimed (cap ₹1,50,000). Only loans sanctioned between Apr 2019 and Mar 2023 qualify.")
+    if req.section80C >= 150000 and new_tax > 0:
+        nps_shield_80ccd = old_tax - calculate_old_regime_tax(income, total_deductions + 50000)
+        if nps_shield_80ccd > 0:
+            action_items.append(f"80C is full — NPS (Sec 80CCD(1B)) gives an extra ₹50,000 deduction over it, shielding {_inr(nps_shield_80ccd)} in Old Regime.")
+
     corp_nps = round(income * 0.45 * 0.10)  # basic = 45% CTC assumption, 10% of basic
     nps_shield = best_tax - min(
         calculate_old_regime_tax(income, total_deductions + corp_nps),
@@ -150,7 +173,7 @@ def generate_suggestions(req: TaxCalculationRequest, total_deductions: float,
         wealth_15yr = round((savings / 12) * (((1 + monthly_rate) ** 180 - 1) / monthly_rate) * (1 + monthly_rate))
         wealth_tips.append(f"Direct your {_inr(savings / 12)}/mo tax savings into a Nifty 50 Index SIP. In 15 years @ 12% CAGR, this compounds to ~₹{wealth_15yr / 100000:.1f} Lakhs in pure wealth.")
 
-    return action_items[:4], wealth_tips
+    return action_items[:6], wealth_tips
 
 
 def process_tax_calculation(req: TaxCalculationRequest) -> Dict[str, Any]:

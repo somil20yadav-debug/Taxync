@@ -26,14 +26,32 @@ function salaryBucket(income: number): string {
 }
 
 /** Anonymous event: sirf consent 'yes' par, koi pehchan nahi. */
-export async function trackAnonymous(event: string, income?: number) {
+export async function trackAnonymous(event: string, income?: number, savings?: number) {
   if (!supabase || analyticsConsent() !== 'yes') return;
   try {
     await supabase.from('analytics_events').insert({
       event,
       salary_bucket: income ? salaryBucket(income) : null,
+      // Sirf bachat ki rakam (resume/social-proof kul jod ke liye), pehchan nahi
+      savings_amount: savings ? Math.round(savings) : null,
     });
   } catch { /* analytics kabhi app nahi rokega */ }
+}
+
+/** Public kul number: kitni calculation, kul kitni bachat. Naam kabhi nahi. */
+export async function fetchPublicStats(): Promise<{ calculations: number; totalSavings: number } | null> {
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.rpc('get_public_stats');
+    if (error || !data) return null;
+    const row = Array.isArray(data) ? data[0] : data;
+    return {
+      calculations: Number(row?.calculations ?? 0),
+      totalSavings: Number(row?.total_savings ?? 0),
+    };
+  } catch {
+    return null;
+  }
 }
 
 /** Calculate par scenario cloud mein save — sirf Google login wale user ke liye. */

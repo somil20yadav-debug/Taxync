@@ -96,3 +96,12 @@ test('local result carries advisor suggestions (no server wait needed)', () => {
   assert.ok(r.optimization_suggestions.some((s) => s.includes('Corporate NPS') && s.includes('81,000')));
   assert.ok(r.investment_suggestions.some((s) => s.includes('Nifty 50')));
 });
+
+test('advisor advice is personal: loan bhara to usi ki advice', () => {
+  const edu = calculateTaxLocally({ income: 1800000, section80C: 150000, educationLoan: 120000 });
+  assert.ok(edu.optimization_suggestions.some((s) => s.includes('Education Loan (Sec 80E)')), edu.optimization_suggestions.join(' | '));
+  const home = calculateTaxLocally({ income: 2500000, homeLoanInterest: 320000 });
+  assert.ok(home.optimization_suggestions.some((s) => s.includes('Home Loan (Sec 24b)') && s.includes('80EEA')), home.optimization_suggestions.join(' | '));
+  const plain = calculateTaxLocally({ income: 1800000 });
+  assert.ok(!plain.optimization_suggestions.some((s) => s.includes('Education Loan')), plain.optimization_suggestions.join(' | '));
+});

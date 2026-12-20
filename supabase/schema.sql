@@ -37,3 +37,16 @@ create policy "own scenarios delete" on public.saved_scenarios
 drop policy if exists "anon analytics insert" on public.analytics_events;
 create policy "anon analytics insert" on public.analytics_events
   for insert with check (true);
+
+-- Resume/social-proof kul number ke liye bachat ki rakam (pehchan nahi).
+alter table public.analytics_events add column if not exists savings_amount numeric;
+
+-- Public kul jod: sirf count aur sum, koi row nahi dikhti.
+create or replace function public.get_public_stats()
+returns table (calculations bigint, total_savings numeric)
+language sql security definer set search_path = public as $$
+  select count(*) filter (where event = 'calculate'),
+         coalesce(sum(savings_amount) filter (where event = 'calculate'), 0)
+  from public.analytics_events;
+$$;
+grant execute on function public.get_public_stats() to anon, authenticated;
