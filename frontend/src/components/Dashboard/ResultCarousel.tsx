@@ -7,6 +7,7 @@ export interface ResultSlide {
   id: string;
   label: string;
   node: React.ReactNode;
+  badge?: boolean;
 }
 
 /**
@@ -64,6 +65,16 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
     },
     [clearProgrammatic, reduce, slides.length],
   );
+
+  // Bahar ka teaser button seedha kisi slide par le ja sakta hai
+  useEffect(() => {
+    const onGo = (e: Event) => {
+      const idx = (e as CustomEvent<number>).detail;
+      if (typeof idx === 'number') goTo(idx);
+    };
+    window.addEventListener('taxync:goToSlide', onGo);
+    return () => window.removeEventListener('taxync:goToSlide', onGo);
+  }, [goTo]);
 
   // Swipe par bindu/tab sync (rAF throttle, jhatka nahi)
   const onScroll = useCallback(() => {
@@ -132,7 +143,12 @@ export const ResultCarousel: React.FC<{ slides: ResultSlide[] }> = ({ slides }) 
                   aria-hidden="true"
                 />
               )}
-              <span className="relative z-10">{slide.label}</span>
+              <span className="relative z-10 flex items-center gap-1.5">
+                {slide.label}
+                {slide.badge && !isActive && (
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#D97706]" aria-hidden="true" />
+                )}
+              </span>
             </button>
           );
         })}
