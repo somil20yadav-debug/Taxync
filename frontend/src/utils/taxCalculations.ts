@@ -177,6 +177,35 @@ function generateSuggestions(
     actionItems.push('Both regimes give exactly the same tax. New Regime needs no deduction proofs, so it is the simpler pick.');
   }
 
+  // Personal advice: jo bhara, usi par baat. Shield = us deduction ke
+  // bina Old tax kitna zyada hota, engine se exact.
+  const shieldOf = (amount: number) =>
+    amount > 0 ? oldTax - calculateOldRegimeTax(f.income, Math.max(0, totalDeductions - amount)) : 0;
+  if (f.educationLoan > 0) {
+    actionItems.push(`Education Loan (Sec 80E): Your ${inr(f.educationLoan)} interest has no cap and shields ${inr(shieldOf(f.educationLoan))} in Old Regime. Claimable for up to 8 years from when repayment starts — keep the bank interest certificate.`);
+  }
+  if (f.homeLoanInterest > 0) {
+    const capped = Math.min(f.homeLoanInterest, 200000);
+    actionItems.push(f.homeLoanInterest > 200000
+      ? `Home Loan (Sec 24b): Interest is capped at ₹2,00,000 for a self-occupied house — ${inr(f.homeLoanInterest - 200000)} of yours gets no deduction. If this is your first affordable home, check the extra ₹1,50,000 under Sec 80EEA.`
+      : `Home Loan (Sec 24b): Your ${inr(capped)} interest shields ${inr(shieldOf(capped))} in Old Regime. Principal repayment separately counts inside 80C.`);
+  }
+  if (f.hra > 0) {
+    actionItems.push(`HRA (Sec 10(13A)): Your ${inr(Math.min(f.hra, f.income * 0.5))} exemption shields ${inr(shieldOf(Math.min(f.hra, f.income * 0.5)))} in Old Regime. Keep rent receipts and landlord PAN if rent crosses ₹1L a year.`);
+  }
+  if (f.donations > 0) {
+    actionItems.push(`Donations (Sec 80G): ${inr(Math.min(f.donations, f.income))} claimed as eligible amount. Cash donations above ₹2,000 get no deduction — pay by UPI/bank and keep the 80G receipt.`);
+  }
+  if ((f.evLoanInterest || 0) > 0) {
+    actionItems.push(`EV Loan (Sec 80EEB): ${inr(Math.min(f.evLoanInterest || 0, 150000))} interest claimed (cap ₹1,50,000). Only loans sanctioned between Apr 2019 and Mar 2023 qualify.`);
+  }
+  if (f.section80C >= 150000 && newTax > 0) {
+    const npsShield80ccd = oldTax - calculateOldRegimeTax(f.income, totalDeductions + 50000);
+    if (npsShield80ccd > 0) {
+      actionItems.push(`80C is full — NPS (Sec 80CCD(1B)) gives an extra ₹50,000 deduction over it, shielding ${inr(npsShield80ccd)} in Old Regime.`);
+    }
+  }
+
   // Corporate NPS 80CCD(2): dono regime mein deduction. Basic = 45% CTC assumption, 10% of basic
   // (Old limit; New mein 14% tak ja sakta hai). Shield = asal best-tax difference.
   const corpNps = Math.round(f.income * 0.45 * 0.10);
@@ -204,7 +233,7 @@ function generateSuggestions(
     const wealth15yr = Math.round((savings / 12) * ((Math.pow(1 + monthlyRate, 180) - 1) / monthlyRate) * (1 + monthlyRate));
     wealthTips.push(`Direct your ${inr(savings / 12)}/mo tax savings into a Nifty 50 Index SIP. In 15 years @ 12% CAGR, this compounds to ~₹${(wealth15yr / 100000).toFixed(1)} Lakhs in pure wealth.`);
   }
-  return { actionItems: actionItems.slice(0, 4), wealthTips };
+  return { actionItems: actionItems.slice(0, 6), wealthTips };
 }
 
 /** Mirror of backend process_tax_calculation() — yahi primary engine hai, instant. */

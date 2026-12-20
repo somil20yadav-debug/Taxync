@@ -3,7 +3,7 @@ import { CurveMark, LivingCurve, MiniBars, ProgressRing } from '../components/mo
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, TaxFormData, TaxResult } from '../api';
-import { saveScenarioCloud, trackAnonymous } from '../lib/cloud';
+import { fetchPublicStats, saveScenarioCloud, trackAnonymous } from '../lib/cloud';
 import { calculateOldRegimeTax, calculateTaxLocally, sanitizeTaxFormData } from '../utils/taxCalculations';
 import { playCountingSound, playMoneySound } from '../utils/coinSound';
 import { CountingOverlay } from '../components/Dashboard/CountingOverlay';
@@ -230,6 +230,8 @@ export const Dashboard: React.FC = () => {
   };
 
   const [counting, setCounting] = useState<{ amount: number; label: string } | null>(null);
+  const [publicStats, setPublicStats] = useState<{ calculations: number; totalSavings: number } | null>(null);
+  useEffect(() => { void fetchPublicStats().then(setPublicStats); }, []);
 
   const handleCalculate = async () => {
     if (counting) return;
@@ -262,7 +264,7 @@ export const Dashboard: React.FC = () => {
       const res = await apiCalculateTax(dataToUse);
       setTaxResult(res);
       void saveScenarioCloud(dataToUse, res);
-      void trackAnonymous('calculate', dataToUse.income);
+      void trackAnonymous('calculate', dataToUse.income, res.savings);
 
       // Cross-page Data Sync: Persist savings & surplus for the /investments engine
       try {
@@ -498,6 +500,11 @@ export const Dashboard: React.FC = () => {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="font-serif text-2xl sm:text-4xl font-semibold leading-tight text-[#1E4D3B] dark:text-[#F5F2EB]">Your tax, finally clear<span className="text-[#D97706]">.</span></p>
+              {publicStats && publicStats.calculations > 0 && (
+                <p className="mt-1 text-xs font-semibold text-[#1E4D3B] dark:text-[#7FC8A4]">
+                  {publicStats.calculations.toLocaleString('en-IN')} calculations · ₹{Math.round(publicStats.totalSavings).toLocaleString('en-IN')} tax savings found
+                </p>
+              )}
               <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-[#B9CFC0]">Income <AnimatedCounter value={formData.income} durationMs={500} className="font-mono font-bold text-[#1E4D3B] dark:text-[#F5A524]" /> — move the slider, watch it morph</p>
             </div>
             <ProgressRing fraction={yearFractionLeft} size={62}>
@@ -638,30 +645,14 @@ export const Dashboard: React.FC = () => {
                           <span className="w-2 h-2 rounded-full bg-[#1E4D3B] animate-pulse" />
                         </div>
 
-                        {/* Dynamic Action Preview Bullets */}
+                        {/* Personal advice preview: engine ki pehli 3, jo bhara usi par */}
                         <div className="space-y-2 text-xs">
-                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
-                            <span>
-                              {taxResult && formData.income <= 1275000 
-                                ? '100% tax rebate under Section 87A (New Regime, up to ₹12.75L salary) pays ₹0 tax.'
-                                : `Corporate NPS (Sec 80CCD(2)): Restructure up to 10% of basic salary (14% in New Regime) into Employer NPS to legally shield extra tax.`}
-                            </span>
-                          </div>
-                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
-                            <span>
-                              {taxResult && taxResult.winner === 'Tie'
-                                ? 'Both regimes give exactly the same tax — New Regime needs no deduction proofs.'
-                                : taxResult && taxResult.winner === 'New Regime'
-                                ? `New Regime saves ₹${(taxResult.savings || 0).toLocaleString('en-IN')}. Old Regime requires extra deductions to break even.`
-                                : `Deduction claims exceed the break-even gap, locking in an Old Regime tax advantage.`}
-                            </span>
-                          </div>
-                          <div className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
-                            <span>Reinvest monthly tax surplus into index equity to build long-term wealth without lock-in.</span>
-                          </div>
+                          {(taxResult.optimization_suggestions?.slice(0, 3) ?? []).map((tip, i) => (
+                            <div key={i} className="flex items-start gap-2 text-slate-600 dark:text-[#B9CFC0] leading-relaxed">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] mt-1.5 shrink-0" />
+                              <span>{typeof tip === 'string' ? tip : tip.description || tip.title || ''}</span>
+                            </div>
+                          ))}
                         </div>
                       </div>
 
