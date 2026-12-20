@@ -208,8 +208,23 @@ export const Dashboard: React.FC = () => {
     setShowResult(false);
   };
 
+  const [counting, setCounting] = useState<{ amount: number; label: string } | null>(null);
+
   const handleCalculate = async () => {
-    playMoneySound(); // ATM note-counting awaaz, tap ke saath hi
+    if (counting) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      // ATM drama: pehle 2 sec gintee, phir verdict pop.
+      // Amount local engine se pehle hi pata hai — counter wahi ginta hai.
+      const preview = calculateTaxLocally(sanitizeTaxFormData(formData));
+      const amount = preview.savings > 0 ? preview.savings : Math.min(preview.old_regime_tax, preview.new_regime_tax);
+      const label = preview.savings > 0 ? 'Counting your savings' : 'Counting your tax';
+      playCountingSound(2000);
+      setCounting({ amount, label });
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      setCounting(null);
+    }
+    playMoneySound(); // cha-ching, verdict ke saath
     await runCalculation(formData);
     setCalcRun((n) => n + 1);
     setShowResult(true);
