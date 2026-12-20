@@ -42,40 +42,45 @@ export function playCoinTan() {
 }
 
 /**
- * ATM / cash-counting machine jaisi awaaz — Calculate dabate hi:
- * note ginne ki tez flutter (chhote filtered noise bursts), phir
- * aakhir mein sikke ki khanak. Kul ~0.6s, halki volume.
+ * Cash-register "cha-ching" + sikkon ki baarish — Calculate dabate hi.
+ * Pehle drawer ki ghanti (do tez ding), phir girte sikkon ki khanak
+ * jo dheere-dheere thandi padti hai. Kul ~0.8s, halki volume.
  */
 export function playMoneySound() {
   const ac = audio();
   if (!ac) return;
   try {
     const t = ac.currentTime;
-    const notes = 9;
-    const gap = 0.05;
-    // Ek hi chhota noise buffer, har note par dobara bajao
-    const buffer = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.04), ac.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < data.length; i++) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-    }
-    for (let i = 0; i < notes; i++) {
-      const src = ac.createBufferSource();
-      src.buffer = buffer;
-      const filter = ac.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.value = 1600 + i * 90; // gintee ke saath halki si pitch badhti hai
-      filter.Q.value = 1.1;
+    // Drawer ghanti: cha-ching
+    [1568, 2093].forEach((freq, i) => {
+      const osc = ac.createOscillator();
       const gain = ac.createGain();
-      const at = t + i * gap;
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const at = t + i * 0.09;
       gain.gain.setValueAtTime(0.0001, at);
-      gain.gain.exponentialRampToValueAtTime(0.11, at + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.042);
-      src.connect(filter).connect(gain).connect(ac.destination);
-      src.start(at);
+      gain.gain.exponentialRampToValueAtTime(0.09, at + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.35);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(at);
+      osc.stop(at + 0.4);
+    });
+    // Girte sikke: random unchi khanak, har sikka pehle se halka
+    const coins = 14;
+    for (let i = 0; i < coins; i++) {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 2400 + Math.random() * 2200;
+      const at = t + 0.12 + i * 0.045 + Math.random() * 0.02;
+      const vol = 0.045 * (1 - i / (coins + 4));
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(vol, at + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(at);
+      osc.stop(at + 0.2);
     }
-    // Gintee khatam — sikka gira
-    coinPartials(ac, t + notes * gap + 0.03, 0.05);
   } catch {
     /* audio na chale to chup-chaap aage badho */
   }

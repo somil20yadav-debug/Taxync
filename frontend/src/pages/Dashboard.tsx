@@ -315,7 +315,7 @@ export const Dashboard: React.FC = () => {
   useEffect(() => {
     if (!hasSeenOnboarding) {
       // Overlay reveal ke turant baad popup = atakna lagta tha; ab dashboard settle hone ke baad
-      const timer = setTimeout(() => setShowOnboarding(true), 2800);
+      const timer = setTimeout(() => setShowOnboarding(true), 1100);
       return () => clearTimeout(timer);
     }
   }, [hasSeenOnboarding]);
@@ -356,7 +356,7 @@ export const Dashboard: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: justLoggedIn ? 0.85 : 0.95, delay: justLoggedIn ? 0.05 : 0.08, ease: [0.22, 1, 0.36, 1] }}
          style={{ transform: `scale(${1 - heroShrink * 0.09}) translateY(${-heroShrink * 14}px)`, opacity: 1 - heroShrink * 0.45, transformOrigin: 'top center' }}
-        className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-colors duration-300"
+        className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#173A2B] p-4 sm:p-5 rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-[#1E4D3B]/10 hover:-translate-y-0.5"
       >
         {/* Title & Badge (Zero clipping, fully padded) */}
         <div className="space-y-0.5">
@@ -446,7 +446,7 @@ export const Dashboard: React.FC = () => {
       <div className="max-w-5xl mx-auto space-y-5 sm:space-y-7">
         {/* Zinda hero: curve saans leti hai, bindu chalta hai, March 31 ring */}
         <motion.section initial={{opacity:0,y:32}} animate={{opacity:1,y:0}} transition={{duration:justLoggedIn?0.85:1.1,delay:justLoggedIn?0.12:0.16,ease:[0.22,1,0.36,1]}} style={{willChange:'transform, opacity'}}
-          className="relative overflow-hidden rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#F5F2EB] dark:bg-[#0B1F16] px-4 pt-4 sm:px-6 sm:pt-5 shadow-sm">
+          className="relative overflow-hidden rounded-2xl border border-[#E7E2D7] dark:border-[#2F5D46] bg-[#F5F2EB] dark:bg-[#0B1F16] px-4 pt-4 sm:px-6 sm:pt-5 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-[#1E4D3B]/10 hover:border-[#D97706]/40">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="font-serif text-2xl sm:text-4xl font-semibold leading-tight text-[#1E4D3B] dark:text-[#F5F2EB]">Your tax, finally clear<span className="text-[#D97706]">.</span></p>
