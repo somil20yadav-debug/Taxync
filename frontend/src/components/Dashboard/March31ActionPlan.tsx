@@ -9,6 +9,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { TaxFormData, TaxResult } from '../../api';
+import { calculateOldRegimeTax, calculateTaxLocally } from '../../utils/taxCalculations';
 
 interface March31ActionPlanProps {
   formData: TaxFormData;
@@ -19,6 +20,7 @@ interface March31ActionPlanProps {
 
 export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
   formData,
+  taxResult,
   onUpdateField,
   hideHeader = false
 }) => {
@@ -57,6 +59,15 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
   // Approximate tax slab rate for savings estimates
   const estimatedSlabRate = (formData.income || 0) > 1500000 ? 0.312 : (formData.income || 0) > 1000000 ? 0.208 : 0.104;
 
+  // NPS 80CCD(1B) ka asli fayda: ₹50k extra Old-Regime deduction ke baad
+  // jo tax asal mein dena padega, usmein kitni kami aati hai. Best tax
+  // pehle se ₹0 ho (ya New Regime phir bhi jeete) to shield ₹0 hi hai.
+  const currentResult = taxResult ?? calculateTaxLocally(formData);
+  const usedDeductions = currentResult.used_deductions ?? calculateTaxLocally(formData).used_deductions;
+  const bestTaxNow = Math.min(currentResult.old_regime_tax, currentResult.new_regime_tax);
+  const oldTaxWithNps = calculateOldRegimeTax(formData.income || 0, usedDeductions + 50000);
+  const npsShield = Math.max(0, bestTaxNow - Math.min(oldTaxWithNps, currentResult.new_regime_tax));
+
   const tasks = [
     {
       id: 'task-80c',
@@ -75,17 +86,19 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
       category: 'Health',
       isUrgent: d80Gap > 0,
       description: d80Gap > 0
-        ? `You have ₹${d80Gap.toLocaleString()} left under Section 80D. Includes up to ₹5,000 for preventive annual health checkups for self & spouse.`
-        : 'Section 80D baseline (₹25,000) claimed.',
-      actionLabel: d80Gap > 0 ? `+ Claim ₹25k Limit` : undefined,
+        ? `You have ₹${d80Gap.toLocaleString('en-IN')} left to reach the ₹25,000 self/family Section 80D target (senior-citizen parents have a higher limit). Includes up to ₹5,000 for preventive annual health checkups for self & spouse.`
+        : 'Section 80D self/family target (₹25,000) claimed.',
+      actionLabel: d80Gap > 0 ? `+ Set ₹25k (self/family)` : undefined,
       onAction: () => onUpdateField('section80D', 25000)
     },
     {
       id: 'task-nps',
       title: 'Section 80CCD(1B) Tier-1 NPS Contribution',
       category: 'Retirement',
-      isUrgent: true,
-      description: `Invest up to ₹50,000 exclusively in NPS Tier-1 (over & above Section 80C). Shields ₹15,600 tax in the 30% slab while compounding for retirement.`,
+      isUrgent: npsShield > 0,
+      description: npsShield > 0
+        ? `Invest up to ₹50,000 exclusively in NPS Tier-1 (over & above Section 80C). At your current numbers it would cut the tax you actually pay by ₹${npsShield.toLocaleString('en-IN')} (Old Regime deduction), while compounding for retirement.`
+        : `Invest up to ₹50,000 exclusively in NPS Tier-1 (over & above Section 80C). At your current numbers it saves ₹0 extra tax — ${bestTaxNow === 0 ? 'your best-regime tax is already ₹0' : 'it does not beat your current best regime'} — so treat it purely as retirement investing.`,
       actionLabel: undefined,
       onAction: undefined
     },
@@ -95,8 +108,8 @@ export const March31ActionPlan: React.FC<March31ActionPlanProps> = ({
       category: 'Payroll',
       isUrgent: hraClaimed > 100000,
       description: hraClaimed > 100000
-        ? `Annual rent claimed is ₹${hraClaimed.toLocaleString()}. As rent exceeds ₹1 Lakh/yr, HR mandatory compliance requires Landlord's PAN and all 12 monthly rent receipts before employer cutoff.`
-        : 'Submit rent agreement and rent payment receipts to employer HR portal to prevent excess TDS deduction in February/March payroll.',
+        ? `HRA exemption claimed is ₹${hraClaimed.toLocaleString('en-IN')}, so rent paid is roughly at least that much (approx.). Rent above ₹1 Lakh/yr makes Landlord's PAN and all 12 monthly rent receipts mandatory before employer cutoff.`
+        : 'Submit rent agreement and rent payment receipts to employer HR portal to prevent excess TDS deduction in February/March payroll. If rent paid exceeds ₹1 Lakh/yr, Landlord PAN is mandatory too.',
       actionLabel: undefined,
       onAction: undefined
     },

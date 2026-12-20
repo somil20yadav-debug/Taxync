@@ -8,20 +8,20 @@ import {
   isPlausibleTaxResult,
 } from '../src/utils/taxCalculations.ts';
 
-// Sample deductions already in the code (Dashboard INITIAL_FORM):
-// income 18L, standardDeduction 50k, 80C 1.5L, HRA 1L, 80D 25k.
+// Sample deductions: income 18L, purana saved standardDeduction 50k
+// (engine kanooni 75k lagata hai), 80C 1.5L, HRA 1L, 80D 25k.
 const SAMPLE_18L = {
   income: 1800000, standardDeduction: 50000, section80C: 150000,
   hra: 100000, section80D: 25000, homeLoanInterest: 0,
   educationLoan: 0, donations: 0,
 };
 
-test('18L sample: New ~1,56,000 and Old ~2,65,200 (not both zero)', () => {
+test('18L sample: New 1,50,800 (75k std ded) and Old 2,65,200', () => {
   const r = calculateTaxLocally(SAMPLE_18L);
-  assert.equal(r.new_regime_tax, 156000);
+  assert.equal(r.new_regime_tax, 150800);
   assert.equal(r.old_regime_tax, 265200);
   assert.equal(r.winner, 'New Regime');
-  assert.equal(r.savings, 109200);
+  assert.equal(r.savings, 114400);
 });
 
 test('corrupt/huge standardDeduction cannot wipe New tax to 0 at 18L', () => {
@@ -41,7 +41,7 @@ test('string/comma/NaN state is sanitised, missing fields default to 0', () => {
 
 test('implausible both-zero result at 18L is rejected, real one accepted', () => {
   assert.equal(isPlausibleTaxResult({ old_regime_tax: 0, new_regime_tax: 0 }, 1800000), false);
-  assert.equal(isPlausibleTaxResult({ old_regime_tax: 265200, new_regime_tax: 156000 }, 1800000), true);
+  assert.equal(isPlausibleTaxResult({ old_regime_tax: 265200, new_regime_tax: 150800 }, 1800000), true);
   assert.equal(isPlausibleTaxResult({ old_regime_tax: 0, new_regime_tax: 0 }, 1200000), true);
   assert.equal(isPlausibleTaxResult(null, 1800000), false);
   assert.equal(isPlausibleTaxResult({ old_regime_tax: 'x', new_regime_tax: 0 }, 1800000), false);
@@ -62,9 +62,32 @@ test('surcharge >50L matches backend tax_engine.py (60L HNI case)', () => {
   assert.equal(r.old_regime_tax, 1827540);
 });
 
-test('missing standardDeduction defaults to backend default 75000, explicit 0 stays 0', () => {
+test('standardDeduction is statutory 75000 — purana saved 50000 bhi theek ho jata hai', () => {
   assert.equal(sanitizeTaxFormData({ income: 1800000 }).standardDeduction, 75000);
-  assert.equal(sanitizeTaxFormData({ income: 1800000, standardDeduction: 0 }).standardDeduction, 0);
+  assert.equal(sanitizeTaxFormData({ income: 1800000, standardDeduction: 50000 }).standardDeduction, 75000);
+  assert.equal(sanitizeTaxFormData({ income: 1800000, standardDeduction: 0 }).standardDeduction, 75000);
+});
+
+test('12.75L salary pays zero new-regime tax (12L taxable + 87A)', () => {
+  assert.equal(calculateTaxLocally({ income: 1275000 }).new_regime_tax, 0);
+  assert.equal(calculateNewRegimeTax(1275000, 75000), 0);
+});
+
+test('surcharge marginal relief: 50L taxable se 1 rupya upar lakhon ka jump nahi', () => {
+  const at = calculateNewRegimeTax(5075000, 75000);
+  const above = calculateNewRegimeTax(5075001, 75000);
+  assert.ok(above - at <= 10, `${at} -> ${above}`);
+  const oldAt = calculateOldRegimeTax(5050000, 50000);
+  const oldAbove = calculateOldRegimeTax(5050001, 50000);
+  assert.ok(oldAbove - oldAt <= 10, `${oldAt} -> ${oldAbove}`);
+});
+
+test('suggestion numbers are exact engine differences, not slab guesses', () => {
+  const r = calculateTaxLocally(SAMPLE_18L);
+  assert.ok(r.optimization_suggestions.some((s) => s.includes('3,66,651')), r.optimization_suggestions.join(' | '));
+  assert.ok(r.optimization_suggestions.some((s) => s.includes('Corporate NPS') && s.includes('16,850')), r.optimization_suggestions.join(' | '));
+  const zero = calculateTaxLocally({ income: 1000000 });
+  assert.ok(!zero.optimization_suggestions.some((s) => s.includes('shield')), zero.optimization_suggestions.join(' | '));
 });
 
 test('local result carries advisor suggestions (no server wait needed)', () => {

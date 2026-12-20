@@ -12,10 +12,15 @@ export const WealthCompoundingCard: React.FC<WealthCompoundingCardProps> = ({ an
 
   if (!annualSavings || annualSavings <= 0) return null;
 
-  // Future Value of Ordinary Annuity: P * [((1 + r)^n - 1) / r]
-  const r = rate / 100;
-  const futureWealth = Math.round(annualSavings * ((Math.pow(1 + r, years) - 1) / r));
-  const totalInvested = annualSavings * years;
+  // Baaki jagah wala hi assumption: har mahine ki shuruaat mein
+  // annualSavings/12 ka SIP, CAGR se effective monthly rate.
+  const monthlyDeposit = annualSavings / 12;
+  const monthlyRate = Math.pow(1 + rate / 100, 1 / 12) - 1;
+  const months = years * 12;
+  const futureWealth = Math.round(monthlyRate > 0
+    ? monthlyDeposit * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate)
+    : monthlyDeposit * months);
+  const totalInvested = Math.round(monthlyDeposit * months);
   const wealthGain = futureWealth - totalInvested;
 
   const inCrores = (futureWealth / 10000000).toFixed(2);
@@ -50,7 +55,7 @@ export const WealthCompoundingCard: React.FC<WealthCompoundingCardProps> = ({ an
             {futureWealth >= 10000000 ? `₹${inCrores} Crores` : `₹${inLakhs} Lakhs`}
           </div>
           <p className="text-[11px] text-slate-400 mt-1">
-            Investing ₹{annualSavings.toLocaleString('en-IN')}/year creates <span className="text-white font-semibold">₹{(wealthGain).toLocaleString('en-IN')} in pure profit</span>.
+            Investing ₹{Math.round(monthlyDeposit).toLocaleString('en-IN')} at the start of every month (₹{annualSavings.toLocaleString('en-IN')}/year of tax savings) creates <span className="text-white font-semibold">₹{(wealthGain).toLocaleString('en-IN')} in pure profit</span>, assuming {rate}% CAGR — returns are not guaranteed.
           </p>
         </div>
 
