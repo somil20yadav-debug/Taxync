@@ -80,7 +80,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
         initial={{ opacity: 0, scale: 1.06, rotate: -0.5, y: 20 }}
         whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
-        transition={{ type: 'spring', stiffness: 110, damping: 22, mass: 1 }}
+        transition={{ type: 'spring', stiffness: 220, damping: 26, mass: 1 }}
         className="relative overflow-hidden rounded-2xl p-4 sm:p-6 bg-gradient-to-r from-[#1E4D3B] to-[#D97706] text-white shadow-lg shadow-[#1E4D3B]/15"
       >
         <div className="pointer-events-none absolute inset-x-0 bottom-0 opacity-35" aria-hidden="true"><LivingCurve className="h-20 w-full" /></div>
@@ -103,7 +103,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                 'Equal Tax Liability'
               ) : (
                 <>
-                  Save <AnimatedCounter value={savings} durationMs={1700} delayMs={250} className="font-mono" /> with {isNewWinner ? 'New Regime' : 'Old Regime'}
+                  Save <AnimatedCounter value={savings} durationMs={650} delayMs={0} className="font-mono" /> with {isNewWinner ? 'New Regime' : 'Old Regime'}
                 </>
               )}
             </div>
@@ -155,7 +155,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-30px' }}
-          transition={{ duration: 1.05, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
           className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#173A2B] shadow-sm relative overflow-hidden group ${
             isOldWinner 
               ? 'border-[#D97706] ring-2 ring-[#D97706]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
@@ -171,7 +171,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                 <motion.span
                   initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.95 }}
+                  transition={{ type: 'spring', stiffness: 160, damping: 18, delay: 0.3 }}
                   className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30 flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" /> WINNER
@@ -182,7 +182,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
           <div className="text-2xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
-              value={oldTax} durationMs={1500} delayMs={350} 
+              value={oldTax} durationMs={600} delayMs={60} 
               className={isOldWinner ? 'text-[#1E4D3B] dark:text-[#F5A524]' : 'text-[#E07856]'}
             />
           </div>
@@ -200,7 +200,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-30px' }}
-          transition={{ duration: 1.05, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white dark:bg-[#173A2B] shadow-sm relative overflow-hidden group ${
             isNewWinner 
               ? 'border-[#D97706] ring-2 ring-[#D97706]/25 shadow-[0_0_20px_rgba(45,212,191,0.2)]' 
@@ -216,7 +216,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
                 <motion.span
                   initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 1.1 }}
+                  transition={{ type: 'spring', stiffness: 160, damping: 18, delay: 0.35 }}
                   className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D97706]/15 text-[#1E4D3B] dark:text-[#F5A524] border border-[#D97706]/30 flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" /> WINNER
@@ -227,7 +227,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
           <div className="text-2xl sm:text-4xl font-black font-mono mb-1 text-slate-900 dark:text-white">
             <AnimatedCounter 
-              value={newTax} durationMs={1500} delayMs={500} 
+              value={newTax} durationMs={600} delayMs={120} 
               className={isNewWinner ? 'text-[#1E4D3B] dark:text-[#F5A524]' : 'text-[#E07856]'}
             />
           </div>
@@ -258,7 +258,7 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: Math.min(100, Math.max(1, taxResult.optimization_score || 0)) / 100 }}
-            transition={{ duration: 1.4, delay: 0.5, ease: [0.22,1,0.36,1] }}
+            transition={{ duration: 0.6, delay: 0.15, ease: [0.22,1,0.36,1] }}
             style={{ transformOrigin: 'left center', willChange: 'transform' }}
             className="bg-[#D97706] h-full w-full rounded-full"
           />

@@ -29,7 +29,7 @@ export async function animateResultBeats(root: HTMLElement): Promise<Cleanup> {
     gsap.timeline({ defaults: { ease: 'power3.out' } }).fromTo(
       beats,
       { autoAlpha: 0, y: 36 },
-      { autoAlpha: 1, y: 0, duration: 1.05, stagger: 0.18, clearProps: 'transform,opacity,visibility' },
+      { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.05, clearProps: 'transform,opacity,visibility' },
     );
   }, root);
   return () => ctx.revert();
@@ -55,8 +55,8 @@ export async function animateTaxCurve(root: HTMLElement): Promise<Cleanup> {
         {
           strokeDashoffset: 0,
           ease: 'power2.out',
-          duration: 1.7,
-          delay: i * 0.15,
+          duration: 0.9,
+          delay: i * 0.08,
         },
       );
     });
@@ -69,8 +69,8 @@ export async function animateTaxCurve(root: HTMLElement): Promise<Cleanup> {
       gsap.to(state, {
         p: 1,
         ease: 'power2.out',
-        duration: 1.7,
-        delay: 0.15,
+        duration: 0.9,
+        delay: 0.08,
         onUpdate: () => {
           const pt = amber.getPointAtLength(state.p * len);
           dot.style.left = `${(pt.x / 500) * 100}%`;

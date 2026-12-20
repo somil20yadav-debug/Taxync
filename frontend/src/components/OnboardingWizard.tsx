@@ -193,7 +193,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
               <motion.div
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className={`w-16 h-16 mx-auto bg-gradient-to-r ${step.color} rounded-full flex items-center justify-center shadow-lg mb-4`}
               >
                 <Icon className="h-8 w-8 text-white" />
@@ -240,7 +240,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
               <motion.div
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className={`w-16 h-16 mx-auto bg-gradient-to-r ${step.color} rounded-full flex items-center justify-center shadow-lg mb-4`}
               >
                 <Icon className="h-8 w-8 text-white" />
@@ -294,7 +294,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
               <motion.div
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className={`w-16 h-16 mx-auto bg-gradient-to-r ${step.color} rounded-full flex items-center justify-center shadow-lg mb-4`}
               >
                 <Icon className="h-8 w-8 text-white" />
@@ -348,7 +348,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
               <motion.div
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className={`w-12 h-12 mx-auto bg-gradient-to-r ${step.color} rounded-2xl flex items-center justify-center shadow-md mb-2`}
               >
                 <Icon className="h-6 w-6 text-white" />
@@ -387,7 +387,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
             <motion.div
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className={`w-16 h-16 mx-auto bg-gradient-to-r ${step.color} rounded-2xl flex items-center justify-center shadow-lg`}
             >
               <Icon className="h-8 w-8 text-white" />
@@ -469,9 +469,9 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 </span>
                 <button
                   onClick={handleSkip}
-                  className="text-sm text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200 transition-colors duration-200"
+                  className="rounded-full border border-stone-300 dark:border-stone-600 px-3.5 py-1.5 text-sm font-semibold text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700 transition-colors duration-200 active:scale-95"
                 >
-                  Skip onboarding
+                  Skip ✕
                 </button>
               </div>
               <div className="w-full bg-stone-200 dark:bg-stone-700 rounded-full h-2">
@@ -491,7 +491,7 @@ export function OnboardingWizard({ isOpen, onComplete, onSkip }: OnboardingWizar
                 initial={{ opacity: 0, x: 24 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
                 {renderStepContent()}
               </motion.div>

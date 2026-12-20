@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Calculator,
   Home,
@@ -10,9 +10,12 @@ import {
   Check,
   AlertCircle,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { TaxFormData } from '../../api';
 import { AnimatedCounter } from '../AnimatedCounter';
+import { isMuted, playMoneySound, setMuted } from '../../utils/coinSound';
 
 interface TaxFormProps {
   formData: TaxFormData;
@@ -35,6 +38,13 @@ export const TaxForm: React.FC<TaxFormProps> = ({
   showAdvanced,
   setShowAdvanced,
 }) => {
+  const [muted, setMutedState] = useState(isMuted);
+  const toggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    setMutedState(next);
+    if (!next) playMoneySound(); // unmute par chhota preview
+  };
   const handleNumChange = (field: keyof TaxFormData, val: string) => {
     const raw = val.replace(/,/g, '');
     const num = Math.max(0, parseFloat(raw) || 0);
@@ -285,6 +295,16 @@ export const TaxForm: React.FC<TaxFormProps> = ({
             <span>Estimate for salaried income — enter eligible amounts only. *80EEB: loans sanctioned Apr 2019–Mar 2023.</span>
           </div>
 
+          <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={muted ? 'Unmute calculation sound' : 'Mute calculation sound'}
+            title={muted ? 'Sound off' : 'Sound on'}
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E7E2D7] dark:border-[#2F5D46] text-slate-500 dark:text-[#B9CFC0] transition-all active:scale-95"
+          >
+            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          </button>
           <button
             onClick={onCalculate}
             disabled={!formData.income}
@@ -294,6 +314,7 @@ export const TaxForm: React.FC<TaxFormProps> = ({
             <RefreshCw className={`h-4 w-4 ${isCalculating ? 'animate-spin text-white' : 'text-white/80'}`} />
             <span>{isCalculating ? 'Calculating...' : 'Calculate'}</span>
           </button>
+          </div>
         </div>
       </div>
     </div>
