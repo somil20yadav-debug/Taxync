@@ -3,7 +3,7 @@ import { CurveMark, LivingCurve, MiniBars, ProgressRing } from '../components/mo
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateTax as apiCalculateTax, exportPDF, warmBackend, TaxFormData, TaxResult } from '../api';
-import { analyticsConsent, fetchPublicStats, saveScenarioCloud, setAnalyticsConsent, trackAnonymous } from '../lib/cloud';
+import { analyticsConsent, fetchPublicStats, saveScenarioCloud, setAnalyticsConsent, submitRating, trackAnonymous } from '../lib/cloud';
 import { calculateOldRegimeTax, calculateTaxLocally, sanitizeTaxFormData } from '../utils/taxCalculations';
 import { playCountingSound, playMoneySound } from '../utils/coinSound';
 import { CountingOverlay } from '../components/Dashboard/CountingOverlay';
@@ -612,6 +612,8 @@ export const Dashboard: React.FC = () => {
             );
           })()}
 
+          <RatingStrip />
+
           <ResultCarousel
             slides={[
               { id: 'verdict', label: 'Verdict', node: (
@@ -777,3 +779,39 @@ export const Dashboard: React.FC = () => {
     </div>
   );
 };
+
+
+/** Calculation ke baad chhoti rating strip (2026-12-21).
+ *  Ek baar di to gayab, dobara nahi maangti. */
+function RatingStrip() {
+  const [done, setDone] = useState(() => {
+    try { return localStorage.getItem('taxync_rated') === 'yes'; } catch { return false; }
+  });
+  const [hover, setHover] = useState(0);
+  if (done) return null;
+  return (
+    <section className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#1E4D3B]/12 bg-white/60 dark:bg-white/5 px-4 py-3 text-sm font-bold text-[#1E4D3B] dark:text-[#F5F2EB]">
+      <span>Taxync kaisa laga?</span>
+      <span className="flex gap-1">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            type="button"
+            aria-label={`${n} star`}
+            onMouseEnter={() => setHover(n)}
+            onMouseLeave={() => setHover(0)}
+            onClick={async () => {
+              const ok = await submitRating(n);
+              try { localStorage.setItem('taxync_rated', 'yes'); } catch { /* ignore */ }
+              setDone(true);
+              if (!ok) { try { localStorage.removeItem('taxync_rated'); } catch { /* ignore */ } }
+            }}
+            className={`text-2xl leading-none transition-transform active:scale-90 ${n <= hover ? 'text-[#D97706]' : 'text-[#1E4D3B]/30 dark:text-white/30'}`}
+          >
+            ★
+          </button>
+        ))}
+      </span>
+    </section>
+  );
+}
