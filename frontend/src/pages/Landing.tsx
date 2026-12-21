@@ -25,7 +25,12 @@ export function Landing() {
       }
       sessionStorage.setItem('taxync_just_logged_in', '1');
     } catch { /* ignore */ }
-    window.location.assign('/');
+    // Login page wala hi animation: overlay morph, dashboard neeche khulta hai.
+    // Pehle full reload tha, isliye animation gayab tha (Somil, 2026-12-21).
+    window.dispatchEvent(new Event('storage'));
+    const detail = { handled: false };
+    window.dispatchEvent(new CustomEvent('taxync:login-transition', { detail }));
+    if (!detail.handled) window.location.assign('/');
   };
 
   return (
