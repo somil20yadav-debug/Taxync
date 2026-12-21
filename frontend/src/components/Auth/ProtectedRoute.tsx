@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
+import { Landing } from '../../pages/Landing';
 import { motion } from 'framer-motion';
 import { rememberSupabaseSession, supabase } from '../../lib/supabase';
 
@@ -8,6 +9,7 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
+  const location = useLocation();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -69,6 +71,9 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   }
 
   if (!isAuthenticated) {
+    // Main darwaza landing hai (2026-12-21): naya banda hook dekhe,
+    // andar ke page seedha kholne par login. Login wala dashboard jata hai.
+    if (location.pathname === '/') return <Landing />;
     return <Navigate to="/login" replace />;
   }
 
