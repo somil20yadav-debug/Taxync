@@ -67,6 +67,16 @@ export function Landing() {
             Try Demo — no signup <ArrowRight className="h-5 w-5" />
           </button>
 
+          {rating && rating.count > 0 && (
+            <p className="mt-6 flex items-center gap-2 text-base font-black">
+              <span className="text-[#D97706] tracking-tight">
+                {'★'.repeat(Math.round(rating.average))}{'☆'.repeat(5 - Math.round(rating.average))}
+              </span>
+              {rating.average.toFixed(1)}
+              <span className="text-[#1E4D3B]/65 font-bold text-sm">from {rating.count.toLocaleString('en-IN')} {rating.count === 1 ? 'rating' : 'ratings'}</span>
+            </p>
+          )}
+
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-[#1E4D3B]/70">
             <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4" /> No signup needed</span>
             <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4" /> 2-minute check</span>
