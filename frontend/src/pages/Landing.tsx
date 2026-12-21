@@ -54,9 +54,9 @@ export function Landing() {
           <h1 className="mt-6 font-serif text-6xl sm:text-7xl xl:text-8xl leading-[1.02] font-medium">
             Your tax,<br />finally clear<span className="text-[#D97706]">.</span>
           </h1>
-          <p className="mt-7 text-xl sm:text-2xl font-black">₹12.75 lakh salary par ₹0 tax.</p>
+          <p className="mt-7 text-xl sm:text-2xl font-black">₹12.75 lakh salary. ₹0 tax.</p>
           <p className="mt-1 text-lg sm:text-xl text-[#1E4D3B]/80 font-medium">
-            Apna regime <span className="underline decoration-[#D97706] decoration-2 underline-offset-4">2 minute</span> mein check karo.
+            Check your regime in <span className="underline decoration-[#D97706] decoration-2 underline-offset-4">2 minutes</span>.
           </p>
 
           <button
@@ -127,7 +127,7 @@ export function Landing() {
                 onClick={tryDemo}
                 className="rounded-full bg-[#1E4D3B] text-[#F5F2EB] px-5 py-2.5 text-sm font-black hover:bg-[#173D2E] transition-colors inline-flex items-center gap-1.5 shrink-0"
               >
-                See breakup <ArrowRight className="h-4 w-4" />
+                See breakdown <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -141,8 +141,8 @@ export function Landing() {
       <footer className="w-full max-w-7xl mx-auto px-5 sm:px-10 pb-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 border-t border-[#1E4D3B]/12 pt-6 text-sm">
           <div className="flex gap-3"><Zap className="h-5 w-5 shrink-0" /><p><span className="font-black block">Instant Regime Check</span><span className="text-[#1E4D3B]/65 font-medium">Old vs New, in seconds</span></p></div>
-          <div className="flex gap-3"><Home className="h-5 w-5 shrink-0" /><p><span className="font-black block">HRA &amp; Deductions</span><span className="text-[#1E4D3B]/65 font-medium">80C, 80D, home loan, sab</span></p></div>
-          <div className="flex gap-3"><FileText className="h-5 w-5 shrink-0" /><p><span className="font-black block">PDF Report</span><span className="text-[#1E4D3B]/65 font-medium">HR declaration ke saath</span></p></div>
+          <div className="flex gap-3"><Home className="h-5 w-5 shrink-0" /><p><span className="font-black block">HRA &amp; Deductions</span><span className="text-[#1E4D3B]/65 font-medium">80C, 80D, home loan & more</span></p></div>
+          <div className="flex gap-3"><FileText className="h-5 w-5 shrink-0" /><p><span className="font-black block">PDF Report</span><span className="text-[#1E4D3B]/65 font-medium">With HR declaration</span></p></div>
           <div className="flex gap-3"><Lock className="h-5 w-5 shrink-0" /><p><span className="font-black block">Private by design</span><span className="text-[#1E4D3B]/65 font-medium">No spam. No CA calls.</span></p></div>
         </div>
       </footer>

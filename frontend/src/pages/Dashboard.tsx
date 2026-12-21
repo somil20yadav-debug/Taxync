@@ -424,7 +424,7 @@ export const Dashboard: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowOnboarding(true)}
-            title="Tour dobara dekho"
+            title="Replay the tour"
             className="shrink-0 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] dark:bg-[#06120C] text-slate-800 dark:text-slate-200 border border-[#E7E2D7] dark:border-[#2F5D46] hover:border-[#1E4D3B] transition-all flex items-center gap-1.5 active:scale-95 shadow-sm"
           >
             <Compass className="h-3.5 w-3.5 text-[#173D2E] dark:text-[#7FC8A4]" />
@@ -604,10 +604,10 @@ export const Dashboard: React.FC = () => {
               >
                 <span className="text-sm font-semibold text-[#1E4D3B] dark:text-[#F5F2EB]">
                   {extraSaving > 0
-                    ? <>What-if: ₹50,000 aur lagao to <span className="font-mono font-black text-[#D97706]">₹{extraSaving.toLocaleString('en-IN')}</span> tax aur bachega</>
-                    : <>What-if: salary hike par tax kitna badhega? Slider ghuma ke dekho</>}
+                    ? <>What-if: invest ₹50,000 more, save <span className="font-mono font-black text-[#D97706]">₹{extraSaving.toLocaleString('en-IN')}</span> more in tax</>
+                    : <>What-if: how much more tax on a salary hike? Move the slider</>}
                 </span>
-                <span className="shrink-0 rounded-full bg-[#1E4D3B] px-3 py-1.5 text-xs font-bold text-white">Try karo →</span>
+                <span className="shrink-0 rounded-full bg-[#1E4D3B] px-3 py-1.5 text-xs font-bold text-white">Try it →</span>
               </button>
             );
           })()}
@@ -799,7 +799,7 @@ function RatingStrip() {
   };
   return (
     <section className="relative flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-3xl border border-[#1E4D3B]/12 bg-white/80 dark:bg-white/5 shadow-[0_14px_40px_rgba(30,77,59,0.10)] px-6 py-4 text-base font-black text-[#1E4D3B] dark:text-[#F5F2EB]">
-      <span>Taxync kaisa laga?</span>
+      <span>How was Taxync?</span>
       <span className="flex gap-1.5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
@@ -821,7 +821,7 @@ function RatingStrip() {
       </span>
       <button
         type="button"
-        aria-label="Band karo"
+        aria-label="Close"
         onClick={close}
         className="absolute right-3 top-2 text-sm font-black text-[#1E4D3B]/40 hover:text-[#1E4D3B] dark:text-white/40"
       >
