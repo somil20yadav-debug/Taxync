@@ -125,9 +125,6 @@ export function Landing() {
 
             <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#1E4D3B]/10 pt-5">
               <p className="text-sm font-bold leading-snug">
-                {rating && rating.count > 0 && (
-                  <span className="block text-[#D97706] font-black">★ {rating.average.toFixed(1)} <span className="text-[#1E4D3B]/70 font-bold">· {rating.count.toLocaleString('en-IN')} {rating.count === 1 ? 'rating' : 'ratings'}</span></span>
-                )}
                 {stats && stats.calculations > 0
                   ? <>{stats.calculations.toLocaleString('en-IN')} {stats.calculations === 1 ? 'calculation' : 'calculations'} ·<br />₹{Math.round(stats.totalSavings).toLocaleString('en-IN')} savings found</>
                   : <>Exact numbers,<br />engine-checked</>}
