@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, FileText, Home, Lock, Zap } from 'lucide-react';
-import { fetchPublicStats } from '../lib/cloud';
+import { fetchPublicStats, fetchRatingStats } from '../lib/cloud';
 
 // Landing page (2026-12-21, Option C lock): tagline hi hero hai.
 // Logo apna wordmark hi hai, koi nakli rating/user nahi — sirf asli counter.
 export function Landing() {
   const [stats, setStats] = useState<{ calculations: number; totalSavings: number } | null>(null);
+  const [rating, setRating] = useState<{ average: number; count: number } | null>(null);
 
   useEffect(() => {
     fetchPublicStats().then(setStats).catch(() => {});
+    fetchRatingStats().then(setRating).catch(() => {});
   }, []);
 
   const tryDemo = () => {
@@ -108,6 +110,9 @@ export function Landing() {
 
             <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#1E4D3B]/10 pt-5">
               <p className="text-sm font-bold leading-snug">
+                {rating && rating.count > 0 && (
+                  <span className="block text-[#D97706] font-black">★ {rating.average.toFixed(1)} <span className="text-[#1E4D3B]/70 font-bold">· {rating.count.toLocaleString('en-IN')} {rating.count === 1 ? 'rating' : 'ratings'}</span></span>
+                )}
                 {stats && stats.calculations > 0
                   ? <>{stats.calculations.toLocaleString('en-IN')} {stats.calculations === 1 ? 'calculation' : 'calculations'} ·<br />₹{Math.round(stats.totalSavings).toLocaleString('en-IN')} savings found</>
                   : <>Exact numbers,<br />engine-checked</>}

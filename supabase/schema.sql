@@ -50,3 +50,22 @@ language sql security definer set search_path = public as $$
   from public.analytics_events;
 $$;
 grant execute on function public.get_public_stats() to anon, authenticated;
+
+-- Rating (2026-12-21): banda khud star deta hai, naam nahi.
+create table if not exists public.ratings (
+  id bigint generated always as identity primary key,
+  stars int not null check (stars between 1 and 5),
+  created_at timestamptz not null default now()
+);
+alter table public.ratings enable row level security;
+drop policy if exists "anyone can rate" on public.ratings;
+create policy "anyone can rate" on public.ratings for insert to anon, authenticated with check (true);
+grant insert on public.ratings to anon, authenticated;
+grant insert on public.analytics_events to anon, authenticated;
+
+create or replace function public.get_rating_stats()
+returns table (average numeric, count bigint)
+language sql security definer set search_path = public as $$
+  select coalesce(round(avg(stars)::numeric, 1), 0), count(*) from public.ratings;
+$$;
+grant execute on function public.get_rating_stats() to anon, authenticated;

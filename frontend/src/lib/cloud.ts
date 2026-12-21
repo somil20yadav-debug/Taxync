@@ -68,3 +68,23 @@ export async function saveScenarioCloud(form: unknown, result: unknown) {
   } catch { /* ignore */ }
 }
 
+
+/** Rating: banda khud star dabata hai, wahi uski marzi hai. Naam nahi jata. */
+export async function submitRating(stars: number): Promise<boolean> {
+  if (!supabase || stars < 1 || stars > 5) return false;
+  try {
+    const { error } = await supabase.from('ratings').insert({ stars });
+    return !error;
+  } catch { return false; }
+}
+
+/** Public rating average + ginti. */
+export async function fetchRatingStats(): Promise<{ average: number; count: number } | null> {
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.rpc('get_rating_stats');
+    if (error || !data) return null;
+    const row = Array.isArray(data) ? data[0] : data;
+    return { average: Number(row?.average ?? 0), count: Number(row?.count ?? 0) };
+  } catch { return null; }
+}
