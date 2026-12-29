@@ -12,7 +12,7 @@ import { CountingOverlay } from '../components/Dashboard/CountingOverlay';
 import { TaxForm } from '../components/Dashboard/TaxForm';
 import { TaxSummaryCards } from '../components/Dashboard/TaxSummaryCards';
 import { TaxAnalytics } from '../components/Dashboard/TaxAnalytics';
-import { animateResultBeats } from '../components/Dashboard/gsapMotion';
+import { animateResultBeats } from '../components/Dashboard/motion';
 
 import { TaxSimulator } from '../components/Dashboard/TaxSimulator';
 import { WealthCompoundingCard } from '../components/Dashboard/WealthCompoundingCard';

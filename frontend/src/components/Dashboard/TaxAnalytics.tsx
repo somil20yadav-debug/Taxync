@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart3, PieChart as PieIcon, LineChart as LineIcon, Lightbulb } from 'lucide-react';
 import { TaxResult, TaxFormData } from '../../api';
-import { animateTaxCurve } from './gsapMotion';
+import { animateTaxCurve } from './motion';
 import { calculateNewRegimeTax, calculateOldRegimeTax, calculateTaxLocally } from '../../utils/taxCalculations';
 
 interface TaxAnalyticsProps {

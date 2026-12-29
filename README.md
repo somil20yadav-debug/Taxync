@@ -16,6 +16,10 @@
 
 ---
 
+## Architecture
+
+Code ka naksha [ARCHITECTURE.md](ARCHITECTURE.md) mein hai — konsi file kahan hai aur konsa niyam todna nahi.
+
 ## What it is
 
 Taxync is a mobile-first tax calculator for salaried Indians. You enter

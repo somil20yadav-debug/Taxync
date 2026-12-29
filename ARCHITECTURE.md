@@ -38,11 +38,10 @@ backend sirf PDF/Excel/share ke liye hai, Supabase sirf login + counter + rating
 
 ## Animation
 
-Framer Motion har jagah hai (31 file). GSAP sirf 3 file mein hai
-(`gsapMotion.ts`, Dashboard, TaxAnalytics) — agli badi safai mein GSAP
-hata kar Framer par le aana hai, taaki ek hi animation library rahe.
-Abhi isliye nahi hataya: chalti site par animation badalna bina visual
-check ke risk hai.
+Ek hi animation library hai: Framer Motion. Dashboard ke result beats
+aur tax curve `motion.ts` mein browser ke apne animation (WAAPI) se
+chalte hain — GSAP 2026-12-29 ko hata diya gaya, doosri library ka
+bojh bekar tha.
 
 ## Deploy
 
