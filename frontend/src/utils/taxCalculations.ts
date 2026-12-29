@@ -180,7 +180,7 @@ function generateSuggestions(
   // Personal advice: jo bhara, usi par baat. Shield = us deduction ke
   // bina Old tax kitna zyada hota, engine se exact.
   const shieldOf = (amount: number) =>
-    amount > 0 ? oldTax - calculateOldRegimeTax(f.income, Math.max(0, totalDeductions - amount)) : 0;
+    amount > 0 ? calculateOldRegimeTax(f.income, Math.max(0, totalDeductions - amount)) - oldTax : 0;
   if (f.educationLoan > 0) {
     actionItems.push(`Education Loan (Sec 80E): Your ${inr(f.educationLoan)} interest has no cap and shields ${inr(shieldOf(f.educationLoan))} in Old Regime. Claimable for up to 8 years from when repayment starts — keep the bank interest certificate.`);
   }

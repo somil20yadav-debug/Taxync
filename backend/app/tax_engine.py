@@ -131,7 +131,7 @@ def generate_suggestions(req: TaxCalculationRequest, total_deductions: float,
 
     # Personal advice: jo bhara, usi par baat (frontend mirror).
     def shield_of(amount: float) -> float:
-        return old_tax - calculate_old_regime_tax(income, max(0.0, total_deductions - amount)) if amount > 0 else 0.0
+        return calculate_old_regime_tax(income, max(0.0, total_deductions - amount)) - old_tax if amount > 0 else 0.0
     if req.edu_loan_interest > 0:
         action_items.append(f"Education Loan (Sec 80E): Your {_inr(req.edu_loan_interest)} interest has no cap and shields {_inr(shield_of(req.edu_loan_interest))} in Old Regime. Claimable for up to 8 years from when repayment starts — keep the bank interest certificate.")
     if req.home_loan_interest > 0:
