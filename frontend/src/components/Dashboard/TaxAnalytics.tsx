@@ -211,7 +211,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               <div className="mt-3 h-10 text-center">
                 <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Old Regime</span>
                 {isOldWinner && (
-                  <span className="text-[10px] font-black text-[#1E4D3B] dark:text-[#F5A524] uppercase">WINNER</span>
+                  <span className="mt-1 inline-block rounded-full bg-[#1E4D3B] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#F5F2EB] dark:bg-[#F5A524] dark:text-[#1E4D3B]">Winner</span>
                 )}
                 {isTie && (
                   <span className="text-[10px] font-black text-slate-500 dark:text-[#B9CFC0] uppercase">TIE</span>
@@ -254,7 +254,7 @@ export const TaxAnalytics: React.FC<TaxAnalyticsProps> = ({ taxResult, formData 
               <div className="mt-3 h-10 text-center">
                 <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">New Regime</span>
                 {isNewWinner && (
-                  <span className="text-[10px] font-black text-[#1E4D3B] dark:text-[#F5A524] uppercase">WINNER</span>
+                  <span className="mt-1 inline-block rounded-full bg-[#1E4D3B] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#F5F2EB] dark:bg-[#F5A524] dark:text-[#1E4D3B]">Winner</span>
                 )}
                 {isTie && (
                   <span className="text-[10px] font-black text-slate-500 dark:text-[#B9CFC0] uppercase">TIE</span>

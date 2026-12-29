@@ -50,9 +50,8 @@ export const TaxSummaryCards: React.FC<TaxSummaryCardsProps> = ({ taxResult, for
 
   // Monthly In-Hand Cash
   const winningTax = Math.min(oldTax, newTax);
-  const monthlyGross = Math.round(income / 12);
-  const monthlyTax = Math.round(winningTax / 12);
-  const monthlyTakeHome = Math.max(0, monthlyGross - monthlyTax);
+  // Ek hi rounding — do jagah round karne se ₹1 ka farak aata tha.
+  const monthlyTakeHome = Math.max(0, Math.round((income - winningTax) / 12));
 
   // 87A badge sirf tab jab rebate hi zero tax ki wajah ho: salary basic
   // exemption (₹4L) se upar ho aur taxable (income - ₹75k std ded) ₹12L ke andar.
