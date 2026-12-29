@@ -18,7 +18,7 @@
 
 ## Architecture
 
-Code ka naksha [ARCHITECTURE.md](ARCHITECTURE.md) mein hai — konsi file kahan hai aur konsa niyam todna nahi.
+The code map lives in [ARCHITECTURE.md](ARCHITECTURE.md) — where each file sits and which rules must not break.
 
 ## What it is
 
